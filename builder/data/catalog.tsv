@@ -103,6 +103,7 @@ read|publishers|Ediciones Palabra|https://www.palabra.es/|ES|Spanish publisher o
 read|publishers|Biblioteca de Autores Cristianos|https://bac-editorial.es/|ES|Spain's library of Christian authors.
 read|publishers|Paulus Editora|https://www.paulus.com.br/|BR|Brazilian Catholic publisher of the Paulines.
 read|publishers|Wydawnictwo WAM|https://wydawnictwowam.pl/|PL|Jesuit publishing house in Kraków.
+read|publishers|Saint Mary's Press|https://www.smp.org/|US|Bibles and religion texts for young people.
 
 read|booksellers|Loome Theological Booksellers|https://www.loomebooks.com/|US|Seller of used and rare Catholic and theological books.
 read|booksellers|Catholic Home and Church|https://catholichomeandchurch.com/|US|Catholic gifts, books and church supplies.
@@ -119,6 +120,7 @@ read|booksellers|La Procure|https://www.laprocure.com/|FR|France's leading relig
 read|booksellers|Libreria Editrice Vaticana|https://www.libreriaeditricevaticana.va/|VA|The Vatican's own publishing house and bookshop.
 read|booksellers|Paulinas|https://www.paulinas.com.br/|BR|Catholic books and media across Brazil.
 read|booksellers|Buena Prensa|https://www.buenaprensa.com/|MX|Jesuit publisher and bookshops in Mexico.
+read|booksellers|Catholic Book Store at St. Paul Center|https://stpaulcenter.com/store/|US|Emmaus Road books and Bible studies.
 
 read|bible|USCCB Bible|https://bible.usccb.org/bible||The New American Bible, Revised Edition, with the daily readings.
 read|bible|Word on Fire Bible|https://bible.wordonfire.org/||Scripture with commentary from the Fathers, the saints and Bishop Barron.
@@ -289,23 +291,10 @@ learn|documents|New Advent|https://www.newadvent.org/||The Catholic Encyclopedia
 learn|documents|Papal Encyclicals Online|https://www.papalencyclicals.net/||Papal and conciliar documents collected in one place.
 learn|documents|Aquinas.cc|https://aquinas.cc/||The works of St. Thomas Aquinas in Latin and English.
 
-learn|universities|Franciscan University of Steubenville|https://www.franciscan.edu/|US|Catholic university in Steubenville, Ohio.
-learn|universities|The Catholic University of America|https://www.catholic.edu/|US|The national university of the Church in the United States, in Washington, D.C.
 learn|universities|University of Notre Dame|https://www.nd.edu/|US|Catholic research university in Indiana, founded by the Congregation of Holy Cross.
-learn|universities|Christendom College|https://www.christendom.edu/|US|Catholic liberal arts college in Front Royal, Virginia.
-learn|universities|Thomas Aquinas College|https://www.thomasaquinas.edu/|US|Great books college with campuses in California and Massachusetts.
-learn|universities|Ave Maria University|https://www.avemaria.edu/|US|Catholic university in southwest Florida.
-learn|universities|University of Dallas|https://udallas.edu/|US|Catholic university known for its core curriculum and Rome program.
-learn|universities|Benedictine College|https://www.benedictine.edu/|US|Benedictine liberal arts college in Atchison, Kansas.
-learn|universities|Belmont Abbey College|https://belmontabbeycollege.edu/|US|Benedictine college in Belmont, North Carolina.
-learn|universities|Wyoming Catholic College|https://wyomingcatholic.edu/|US|Great books college with an outdoor leadership program.
-learn|universities|University of Mary|https://www.umary.edu/|US|Benedictine university in Bismarck, North Dakota.
-learn|universities|University of St. Thomas, Houston|https://www.stthom.edu/|US|Catholic university founded by the Basilian Fathers.
-learn|universities|Holy Apostles College and Seminary|https://holyapostles.edu/|US|College and seminary in Connecticut with large online programs.
 learn|universities|John Paul II Institute|https://www.johnpaulii.edu/|US|Graduate studies on marriage and family in Washington, D.C.
 learn|universities|The Newman Guide|https://cardinalnewmansociety.org/the-newman-guide/|US|The Cardinal Newman Society's guide to faithful Catholic colleges.
 learn|universities|Pontifical Gregorian University|https://www.unigre.it/en/|IT|The Jesuit pontifical university in Rome.
-learn|universities|Pontifical University of St. Thomas Aquinas|https://angelicum.it/|IT|The Dominican university in Rome, known as the Angelicum.
 learn|universities|Pontifical Oriental Institute|https://orientale.it/en/|IT|Rome's institute for the study of the Christian East.
 learn|universities|University of Santo Tomas|https://www.ust.edu.ph/|PH|The pontifical Dominican university in Manila.
 learn|universities|Ateneo de Manila University|https://www.ateneo.edu/|PH|Jesuit university in the Philippines.
@@ -477,6 +466,7 @@ gather|young-adults|Pure in Heart|https://pureinheart.ie/|IE|Young adult communi
 gather|young-adults|Holy Family Mission|https://holyfamilymission.ie/|IE|Residential formation year for young adults in Ireland.
 gather|young-adults|Jesus Youth|https://www.jesusyouth.org/|IN|International Catholic youth movement that began in Kerala.
 gather|young-adults|Lednica 2000|https://lednica2000.pl/|PL|Annual gathering of young people at Lednica in Poland.
+gather|young-adults|Leonine Forum|https://www.leonineforum.org/|US|Formation in Catholic social teaching for young professionals.
 
 gather|campus|FOCUS|https://www.focus.org/|US|Fellowship of Catholic University Students, with missionaries on college campuses.
 gather|campus|Newman Connection|https://connection.newmanministry.com/|US|Connects students with the Catholic campus ministry at their college.
@@ -609,6 +599,13 @@ church|holy-see|Vatican Apostolic Library|https://www.vaticanlibrary.va/en/|VA|T
 church|holy-see|Peter's Pence|https://www.obolodisanpietro.va/en.html|VA|The faithful's offering in support of the Pope's mission and charity.
 church|holy-see|United States Conference of Catholic Bishops|https://www.usccb.org/|US|The bishops of the United States, with the daily readings and teaching documents.
 church|holy-see|Catholic Bishops' Conference of the Philippines|https://cbcponline.net/|PH|The bishops of the Philippines.
+church|holy-see|Dicastery for Evangelization|https://www.evangelizatio.va/|VA|The Holy See's office for evangelization.
+church|holy-see|Dicastery for Culture and Education|https://www.dce.va/|VA|The Holy See's office for schools, universities and culture.
+church|holy-see|Dicastery for the Causes of Saints|https://www.causesanti.va/|VA|The Holy See's office for beatifications and canonizations.
+church|holy-see|Synod of Bishops|https://www.synod.va/|VA|The General Secretariat of the Synod.
+church|holy-see|Vatican Observatory|https://www.vaticanobservatory.org/|VA|The Pope's astronomers.
+church|holy-see|Pontifical Academy for Life|https://www.academyforlife.va/|VA|The Holy See's academy for bioethics.
+church|holy-see|Pontifical Academy of Sciences|https://www.pas.va/|VA|The Holy See's academy of scientists.
 
 church|orders|Society of Jesus|https://www.jesuits.global/||The Jesuits.
 church|orders|Order of Preachers|https://www.op.org/||The Dominicans.
@@ -661,3 +658,49 @@ church|reference|CELAM|https://celam.org/||Council of the bishops' conferences o
 church|reference|SECAM|https://secam.org/||Symposium of the bishops' conferences of Africa and Madagascar.
 church|reference|AMECEA|https://amecea.org/||Association of the bishops' conferences of Eastern Africa.
 church|reference|FABC|https://fabc.org/||Federation of Asian Bishops' Conferences.
+
+# church|usccb
+church|usccb|Daily Readings|https://bible.usccb.org/|US|The Mass readings for every day, in text, audio and video.
+church|usccb|Find a diocese|https://www.usccb.org/about/bishops-and-dioceses/all-dioceses|US|Every diocese and eparchy in the United States.
+church|usccb|Divine Worship|https://www.usccb.org/committees/divine-worship|US|The bishops' liturgy office: the Mass, the calendar and the rites.
+church|usccb|Liturgical calendar|https://www.usccb.org/committees/divine-worship/liturgical-calendar|US|The calendar for the dioceses of the United States.
+church|usccb|Evangelization and Catechesis|https://www.usccb.org/committees/evangelization-catechesis|US|The bishops' committee on handing on the faith.
+church|usccb|Justice, Peace and Human Development|https://www.usccb.org/offices/justice-peace-human-development|US|Catholic social teaching in public life.
+church|usccb|Catholic Campaign for Human Development|https://www.usccb.org/committees/catholic-campaign-human-development|US|The bishops' anti-poverty program.
+church|usccb|Religious Liberty|https://www.usccb.org/committees/religious-liberty|US|The bishops' committee for religious freedom.
+church|usccb|Clergy, Consecrated Life and Vocations|https://www.usccb.org/committees/clergy-consecrated-life-vocations|US|Vocations to the priesthood and religious life.
+church|usccb|Laity, Marriage, Family Life and Youth|https://www.usccb.org/committees/laity-marriage-family-life-youth|US|The bishops' committee for families, laity and young people.
+church|usccb|Ecumenical and Interreligious Affairs|https://www.usccb.org/committees/ecumenical-interreligious-affairs|US|Dialogue with other Christians and other religions.
+
+# learn|institutes
+learn|institutes|de Nicola Center for Ethics and Culture|https://ethicscenter.nd.edu/|US|Notre Dame's center for the Catholic moral and intellectual tradition.
+learn|institutes|Collegium Institute|https://collegiuminstitute.org/|US|Catholic thought and culture at the University of Pennsylvania.
+learn|institutes|Institute for Human Ecology|https://ihe.catholic.edu/|US|Research institute at the Catholic University of America.
+learn|institutes|The Aquinas Institute|https://aquinasinstitute.org/|US|Publishes the works of St. Thomas Aquinas in Latin and English.
+learn|institutes|Catholic Information Center|https://cicdc.org/|US|Talks, a bookstore and a chapel in downtown Washington, D.C.
+learn|institutes|Sheen Center for Thought and Culture|https://www.sheencenter.org/|US|Arts and ideas center of the Archdiocese of New York.
+
+# learn|newman
+learn|newman|Campion College|https://www.campion.edu.au/|AU|Sydney, Australia. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Catholic International University|https://catholiciu.edu/|US|Online. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Franciscan University of Steubenville|https://franciscan.edu/|US|Steubenville, Ohio. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Holy Angel University|https://www.hau.edu.ph/|PH|Angeles City, Philippines. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|ITI Catholic University|https://iti.ac.at/|AT|Trumau, Austria. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|John Paul the Great Catholic University|https://jpcatholic.edu/|US|Escondido, California. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Our Lady Seat of Wisdom College|https://www.seatofwisdom.ca/|CA|Barry's Bay, Ontario. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Thomas More College of Liberal Arts|https://thomasmorecollege.edu/|US|Merrimack, New Hampshire. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Walsh University|https://www.walsh.edu/|US|North Canton, Ohio. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Catholic Institute of Technology|https://catholic.tech/|IT|Castel Gandolfo, Italy. Provisional recognition in the Newman Guide.
+learn|newman|College of St. Joseph the Worker|https://www.collegeofstjoseph.com/|US|Steubenville, Ohio. Provisional recognition in the Newman Guide.
+learn|newman|The Catholic University of America|https://www.catholic.edu/|US|Washington, D.C. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Christendom College|https://www.christendom.edu/|US|Front Royal, Virginia. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Thomas Aquinas College|https://www.thomasaquinas.edu/|US|Santa Paula, California, and Northfield, Massachusetts. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Ave Maria University|https://www.avemaria.edu/|US|Ave Maria, Florida. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|University of Dallas|https://udallas.edu/|US|Irving, Texas. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Benedictine College|https://www.benedictine.edu/|US|Atchison, Kansas. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Belmont Abbey College|https://belmontabbeycollege.edu/|US|Belmont, North Carolina. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Wyoming Catholic College|https://wyomingcatholic.edu/|US|Lander, Wyoming. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|University of Mary|https://www.umary.edu/|US|Bismarck, North Dakota. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|University of St. Thomas, Houston|https://www.stthom.edu/|US|Houston, Texas. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Holy Apostles College and Seminary|https://holyapostles.edu/|US|Cromwell, Connecticut, and online. Recommended in the Newman Guide for 2026 to 2027.
+learn|newman|Pontifical University of St. Thomas Aquinas|https://angelicum.it/|IT|Rome. The Angelicum. Recommended in the Newman Guide for 2026 to 2027.

@@ -6,9 +6,9 @@
     <p class="crumbs"><a href="{{ base }}read/">Read</a></p>
     <h1>Books</h1>
     <p class="lede">{{ books | length }} books Catholics are reading, giving and arguing about, sorted into shelves. Tap a cover to find a copy to buy or borrow.</p>
-    <nav class="jump" aria-label="Shelves">{% for name in shelves %}<a href="#{{ name | lower | replace(' ', '-') | replace(',', '') }}">{{ name }}</a>{% endfor %}</nav>
+    <nav class="jump" aria-label="Shelves">{% for name in shelves if not name.startswith('From ') %}<a href="#{{ name | lower | replace(' ', '-') | replace(',', '') }}">{{ name }}</a>{% endfor %}<a href="#publishers">From the publishers</a></nav>
 {% endcall %}
-{% for name, items in shelves.items() %}
+{% for name, items in shelves.items() if not name.startswith('From ') %}
 <section class="band{% if loop.index is even %} band-tint{% endif %}" id="{{ name | lower | replace(' ', '-') | replace(',', '') }}">
   <div class="wrap">
     <div class="band-head"><h2>{{ name }}</h2></div>
@@ -16,6 +16,15 @@
   </div>
 </section>
 {% endfor %}
+<section class="band band-tint" id="publishers">
+  <div class="wrap">
+    <div class="band-head"><h2>From the publishers</h2><a class="more" href="{{ base }}read/#publishers">All publishers</a></div>
+    {% for name, items in shelves.items() if name.startswith('From ') %}
+    <h3 class="sub">{{ name[5:] }} <span class="n">{{ items | length }}</span></h3>
+    <ul class="row row-books">{% for b in items %}{{ bookcard(b) }}{% endfor %}</ul>
+    {% endfor %}
+  </div>
+</section>
 <section class="band">
   <div class="wrap">
     <p class="muted small">Covers come from <a href="https://openlibrary.org/">Open Library</a>, and each book links to its page there. For shops and publishers, see <a href="{{ base }}read/#booksellers">booksellers</a> and <a href="{{ base }}read/#publishers">publishers</a>.</p>

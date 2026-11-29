@@ -784,3 +784,7 @@ button,.btn{font-family:var(--sans)}
 
 html{overflow-x:clip}
 .plain-cols li{overflow-wrap:anywhere}
+
+.vid-poster .vid-bg{position:absolute;inset:-12%;width:124%;height:124%;max-width:none;object-fit:cover;filter:blur(22px) brightness(.5) saturate(1.2)}
+.vid-poster .vid-cover{position:relative;width:38%;aspect-ratio:1;object-fit:cover;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.vid-poster .vid-src{position:relative;color:#fff;font-weight:600}

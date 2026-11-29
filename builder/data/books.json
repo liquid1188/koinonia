@@ -481,5 +481,797 @@
 "url": "https://openlibrary.org/works/OL24388182W",
 "cover": "https://covers.openlibrary.org/b/id/10923386-M.jpg",
 "shelf": "Big ideas"
+},
+{
+"title": "An Exorcist Tells His Story",
+"author": "Gabriele Amorth",
+"url": "https://openlibrary.org/works/OL2028990W",
+"cover": "https://covers.openlibrary.org/b/id/698340-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "Saint Thomas Aquinas",
+"author": "Gilbert Keith Chesterton",
+"url": "https://openlibrary.org/works/OL76412W",
+"cover": "https://covers.openlibrary.org/b/id/9256946-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "Life Is Worth Living",
+"author": "Fulton J. Sheen",
+"url": "https://openlibrary.org/works/OL111066W",
+"cover": "https://covers.openlibrary.org/b/id/698287-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "A Shorter Summa",
+"author": "Thomas Aquinas",
+"url": "https://openlibrary.org/works/OL546702W",
+"cover": "https://covers.openlibrary.org/b/id/698181-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "The World's First Love",
+"author": "Fulton J. Sheen",
+"url": "https://openlibrary.org/works/OL111063W",
+"cover": "https://covers.openlibrary.org/b/id/698276-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "Edmund Campion",
+"author": "Evelyn Waugh",
+"url": "https://openlibrary.org/works/OL5721469W",
+"cover": "https://covers.openlibrary.org/b/id/707315-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "Catholicism and Fundamentalism",
+"author": "Karl Keating",
+"url": "https://openlibrary.org/works/OL540631W",
+"cover": "https://covers.openlibrary.org/b/id/698077-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "The Path to Rome",
+"author": "Hilaire Belloc",
+"url": "https://openlibrary.org/works/OL2131995W",
+"cover": "https://covers.openlibrary.org/b/id/314373-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "The Ballad of the White Horse",
+"author": "Gilbert Keith Chesterton",
+"url": "https://openlibrary.org/works/OL76455W",
+"cover": "https://covers.openlibrary.org/b/id/698488-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "Love Is Stronger Than Death",
+"author": "Peter Kreeft",
+"url": "https://openlibrary.org/works/OL540775W",
+"cover": "https://covers.openlibrary.org/b/id/698157-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "Lay Siege to Heaven",
+"author": "Louis De Wohl",
+"url": "https://openlibrary.org/works/OL2774064W",
+"cover": "https://covers.openlibrary.org/b/id/698149-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "Introduction to Christianity",
+"author": "Joseph Ratzinger",
+"url": "https://openlibrary.org/works/OL19362677W",
+"cover": "https://covers.openlibrary.org/b/id/8478791-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "Dear and Glorious Physician",
+"author": "Taylor Caldwell",
+"url": "https://openlibrary.org/works/OL5362134W",
+"cover": "https://covers.openlibrary.org/b/id/7144397-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "What's Wrong with the World",
+"author": "Gilbert Keith Chesterton",
+"url": "https://openlibrary.org/works/OL76479W",
+"cover": "https://covers.openlibrary.org/b/id/8246105-M.jpg",
+"shelf": "From Ignatius Press",
+"pub": true
+},
+{
+"title": "My Life on the Rock",
+"author": "Jeff Cavins",
+"url": "https://openlibrary.org/works/OL8804844W",
+"cover": "https://covers.openlibrary.org/b/id/1706098-M.jpg",
+"shelf": "From Ascension",
+"pub": true
+},
+{
+"title": "The Love That Satisfies",
+"author": "Christopher West",
+"url": "https://openlibrary.org/works/OL24840800W",
+"cover": "https://covers.openlibrary.org/b/id/2131694-M.jpg",
+"shelf": "From Ascension",
+"pub": true
+},
+{
+"title": "I'm Not Being Fed",
+"author": "Jeff Cavins",
+"url": "https://openlibrary.org/works/OL8804842W",
+"cover": "https://covers.openlibrary.org/b/id/960223-M.jpg",
+"shelf": "From Ascension",
+"pub": true
+},
+{
+"title": "Inside the Passion",
+"author": "John Bartunek",
+"url": "https://openlibrary.org/works/OL8956626W",
+"cover": "https://covers.openlibrary.org/b/id/960231-M.jpg",
+"shelf": "From Ascension",
+"pub": true
+},
+{
+"title": "Noise",
+"author": "Teresa Tomeo",
+"url": "https://openlibrary.org/works/OL8957486W",
+"cover": "https://covers.openlibrary.org/b/id/2127813-M.jpg",
+"shelf": "From Ascension",
+"pub": true
+},
+{
+"title": "Food for the Soul",
+"author": "Peter Kreeft",
+"url": "https://openlibrary.org/works/OL26119394W",
+"cover": "https://covers.openlibrary.org/b/id/13332745-M.jpg",
+"shelf": "From Word on Fire",
+"pub": true
+},
+{
+"title": "Tolkien's Faith",
+"author": "Holly Ordway",
+"url": "https://openlibrary.org/works/OL28746320W",
+"cover": "https://covers.openlibrary.org/b/id/14850177-M.jpg",
+"shelf": "From Word on Fire",
+"pub": true
+},
+{
+"title": "An Introduction to Prayer",
+"author": "Robert Barron",
+"url": "https://openlibrary.org/works/OL44101385W",
+"cover": "https://covers.openlibrary.org/b/id/15152633-M.jpg",
+"shelf": "From Word on Fire",
+"pub": true
+},
+{
+"title": "Catholics and Contempt",
+"author": "John L. Allen",
+"url": "https://openlibrary.org/works/OL28753804W",
+"cover": "https://covers.openlibrary.org/b/id/14827309-M.jpg",
+"shelf": "From Word on Fire",
+"pub": true
+},
+{
+"title": "Way of Beauty",
+"author": "Daniel McInerny",
+"url": "https://openlibrary.org/works/OL28695228W",
+"cover": "https://covers.openlibrary.org/b/id/14750091-M.jpg",
+"shelf": "From Word on Fire",
+"pub": true
+},
+{
+"title": "Tolkien's Modern Reading",
+"author": "Holly Ordway",
+"url": "https://openlibrary.org/works/OL24168276W",
+"cover": "https://covers.openlibrary.org/b/id/10583768-M.jpg",
+"shelf": "From Word on Fire",
+"pub": true
+},
+{
+"title": "Word on Fire Bible",
+"author": "Robert E. Barron",
+"url": "https://openlibrary.org/works/OL26693441W",
+"cover": "https://covers.openlibrary.org/b/id/14377308-M.jpg",
+"shelf": "From Word on Fire",
+"pub": true
+},
+{
+"title": "Eucharist",
+"author": "Robert E. Barron",
+"url": "https://openlibrary.org/works/OL26813269W",
+"cover": "https://covers.openlibrary.org/b/id/13164190-M.jpg",
+"shelf": "From Word on Fire",
+"pub": true
+},
+{
+"title": "Great Story of Israel",
+"author": "Robert E. Barron",
+"url": "https://openlibrary.org/works/OL27935892W",
+"cover": "https://covers.openlibrary.org/b/id/13164194-M.jpg",
+"shelf": "From Word on Fire",
+"pub": true
+},
+{
+"title": "Redeemer in the Womb",
+"author": "John Saward",
+"url": "https://openlibrary.org/works/OL2766497W",
+"cover": "https://covers.openlibrary.org/b/id/4011225-M.jpg",
+"shelf": "From Word on Fire",
+"pub": true
+},
+{
+"title": "Power of the Cross",
+"author": "Raniero Cantalamessa",
+"url": "https://openlibrary.org/works/OL26693440W",
+"cover": "https://covers.openlibrary.org/b/id/14853595-M.jpg",
+"shelf": "From Word on Fire",
+"pub": true
+},
+{
+"title": "Tales of Faith",
+"author": "Holly Ordway",
+"url": "https://openlibrary.org/works/OL26693446W",
+"cover": "https://covers.openlibrary.org/b/id/13182067-M.jpg",
+"shelf": "From Word on Fire",
+"pub": true
+},
+{
+"title": "The Fulfillment of All Desire",
+"author": "Ralph Martin",
+"url": "https://openlibrary.org/works/OL534967W",
+"cover": "https://covers.openlibrary.org/b/id/2120044-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "Catholic for a Reason",
+"author": "Scott Hahn",
+"url": "https://openlibrary.org/works/OL16447145W",
+"cover": "https://covers.openlibrary.org/b/id/731073-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "Answering the New Atheism",
+"author": "Scott Hahn",
+"url": "https://openlibrary.org/works/OL15004816W",
+"cover": "https://covers.openlibrary.org/b/id/12187720-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "The Creed",
+"author": "Scott Hahn",
+"url": "https://openlibrary.org/works/OL27709859W",
+"cover": "https://covers.openlibrary.org/b/id/12835835-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "Understanding \"Our Father\"",
+"author": "Scott Hahn",
+"url": "https://openlibrary.org/works/OL15004883W",
+"cover": "https://covers.openlibrary.org/b/id/955729-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "Queen Mother",
+"author": "Edward Sri",
+"url": "https://openlibrary.org/works/OL8952214W",
+"cover": "https://covers.openlibrary.org/b/id/955733-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "Scripture Matters",
+"author": "Scott Hahn",
+"url": "https://openlibrary.org/works/OL15004868W",
+"cover": "https://covers.openlibrary.org/b/id/955730-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "How to Be Happy",
+"author": "Matt Fradd",
+"url": "https://openlibrary.org/works/OL25919734W",
+"cover": "https://covers.openlibrary.org/b/id/13885392-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "Integrity Restored",
+"author": "Peter C. Kleponis",
+"url": "https://openlibrary.org/works/OL22312286W",
+"cover": "https://covers.openlibrary.org/b/id/12684300-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "Sacraments in Scripture",
+"author": "Tim Gray",
+"url": "https://openlibrary.org/works/OL2029237W",
+"cover": "https://covers.openlibrary.org/b/id/955723-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "The Pope, the Council, and the Mass",
+"author": "James Likoudis",
+"url": "https://openlibrary.org/works/OL554765W",
+"cover": "https://covers.openlibrary.org/b/id/13210186-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "The Pope & the CEO",
+"author": "Andreas Widmer",
+"url": "https://openlibrary.org/works/OL16606860W",
+"cover": "https://covers.openlibrary.org/b/id/11697029-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "The Eucharist",
+"author": "Lawrence Feingold",
+"url": "https://openlibrary.org/works/OL20179513W",
+"cover": "https://covers.openlibrary.org/b/id/8826986-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "Personal Prayer",
+"author": "Thomas Acklin",
+"url": "https://openlibrary.org/works/OL22160603W",
+"cover": "https://covers.openlibrary.org/b/id/14538104-M.jpg",
+"shelf": "From Emmaus Road",
+"pub": true
+},
+{
+"title": "The Art of Living",
+"author": "Edward Sri",
+"url": "https://openlibrary.org/works/OL24829953W",
+"cover": "https://covers.openlibrary.org/b/id/11643000-M.jpg",
+"shelf": "From Augustine Institute",
+"pub": true
+},
+{
+"title": "Literature",
+"author": "Joseph Chilton Pearce",
+"url": "https://openlibrary.org/works/OL20228889W",
+"cover": "https://covers.openlibrary.org/b/id/8882558-M.jpg",
+"shelf": "From Augustine Institute",
+"pub": true
+},
+{
+"title": "The Fathers Know Best",
+"author": "Jimmy Akin",
+"url": "https://openlibrary.org/works/OL18163455W",
+"cover": "https://covers.openlibrary.org/b/id/8328147-M.jpg",
+"shelf": "From Catholic Answers Press",
+"pub": true
+},
+{
+"title": "Mass Confusion",
+"author": "James Akin",
+"url": "https://openlibrary.org/works/OL4775279W",
+"cover": "https://covers.openlibrary.org/b/id/936920-M.jpg",
+"shelf": "From Catholic Answers Press",
+"pub": true
+},
+{
+"title": "Answering Atheism",
+"author": "Trent Horn",
+"url": "https://openlibrary.org/works/OL20366485W",
+"cover": "https://covers.openlibrary.org/b/id/9033294-M.jpg",
+"shelf": "From Catholic Answers Press",
+"pub": true
+},
+{
+"title": "The Salvation Controversy",
+"author": "James Akin",
+"url": "https://openlibrary.org/works/OL4775281W",
+"cover": "https://covers.openlibrary.org/b/id/936929-M.jpg",
+"shelf": "From Catholic Answers Press",
+"pub": true
+},
+{
+"title": "Nothing But the Truth",
+"author": "Karl Keating",
+"url": "https://openlibrary.org/works/OL540629W",
+"cover": "https://covers.openlibrary.org/b/id/936926-M.jpg",
+"shelf": "From Catholic Answers Press",
+"pub": true
+},
+{
+"title": "Where We Got the Bible",
+"author": "Henry G. Graham",
+"url": "https://openlibrary.org/works/OL8632405W",
+"cover": "https://covers.openlibrary.org/b/id/936919-M.jpg",
+"shelf": "From Catholic Answers Press",
+"pub": true
+},
+{
+"title": "How Not to Share Your Faith",
+"author": "Mark Brumley",
+"url": "https://openlibrary.org/works/OL8907193W",
+"cover": "https://covers.openlibrary.org/b/id/936933-M.jpg",
+"shelf": "From Catholic Answers Press",
+"pub": true
+},
+{
+"title": "Theology and Sanity",
+"author": "Frank J. Sheed",
+"url": "https://openlibrary.org/works/OL3970140W",
+"cover": "https://covers.openlibrary.org/b/id/675702-M.jpg",
+"shelf": "From Our Sunday Visitor",
+"pub": true
+},
+{
+"title": "Padre Pio: The True Story",
+"author": "Bernard Ruffin",
+"url": "https://openlibrary.org/works/OL525662W",
+"cover": "https://covers.openlibrary.org/b/id/675625-M.jpg",
+"shelf": "From Our Sunday Visitor",
+"pub": true
+},
+{
+"title": "The Divine Romance",
+"author": "Fulton J. Sheen",
+"url": "https://openlibrary.org/works/OL111062W",
+"cover": "https://covers.openlibrary.org/b/id/5127519-M.jpg",
+"shelf": "From Our Sunday Visitor",
+"pub": true
+},
+{
+"title": "The Apostles",
+"author": "Joseph Ratzinger",
+"url": "https://openlibrary.org/works/OL534827W",
+"cover": "https://covers.openlibrary.org/b/id/9250195-M.jpg",
+"shelf": "From Our Sunday Visitor",
+"pub": true
+},
+{
+"title": "In the Beginning..",
+"author": "Joseph Ratzinger",
+"url": "https://openlibrary.org/works/OL268065W",
+"cover": "https://covers.openlibrary.org/b/id/572591-M.jpg",
+"shelf": "From Our Sunday Visitor",
+"pub": true
+},
+{
+"title": "The Fathers",
+"author": "Joseph Ratzinger",
+"url": "https://openlibrary.org/works/OL534830W",
+"cover": "https://covers.openlibrary.org/b/id/12186109-M.jpg",
+"shelf": "From Our Sunday Visitor",
+"pub": true
+},
+{
+"title": "The Mass of the Early Christians",
+"author": "Mike Aquilina",
+"url": "https://openlibrary.org/works/OL539630W",
+"cover": "https://covers.openlibrary.org/b/id/1981659-M.jpg",
+"shelf": "From Our Sunday Visitor",
+"pub": true
+},
+{
+"title": "A Man for Others",
+"author": "Patricia Treece",
+"url": "https://openlibrary.org/works/OL2995779W",
+"cover": "https://covers.openlibrary.org/b/id/9741402-M.jpg",
+"shelf": "From Our Sunday Visitor",
+"pub": true
+},
+{
+"title": "Spiritual Theology",
+"author": "Jordan Aumann",
+"url": "https://openlibrary.org/works/OL4103302W",
+"cover": "https://covers.openlibrary.org/b/id/675593-M.jpg",
+"shelf": "From Our Sunday Visitor",
+"pub": true
+},
+{
+"title": "Can You Drink the Cup?",
+"author": "Henri J. M. Nouwen",
+"url": "https://openlibrary.org/works/OL1913409W",
+"cover": "https://covers.openlibrary.org/b/id/5503442-M.jpg",
+"shelf": "From Ave Maria Press",
+"pub": true
+},
+{
+"title": "With Open Hands",
+"author": "Henri J. M. Nouwen",
+"url": "https://openlibrary.org/works/OL1913397W",
+"cover": "https://covers.openlibrary.org/b/id/672249-M.jpg",
+"shelf": "From Ave Maria Press",
+"pub": true
+},
+{
+"title": "Out of Solitude",
+"author": "Henri J. M. Nouwen",
+"url": "https://openlibrary.org/works/OL1913404W",
+"cover": "https://covers.openlibrary.org/b/id/5485652-M.jpg",
+"shelf": "From Ave Maria Press",
+"pub": true
+},
+{
+"title": "Behold the Beauty of the Lord",
+"author": "Henri J. M. Nouwen",
+"url": "https://openlibrary.org/works/OL1913379W",
+"cover": "https://covers.openlibrary.org/b/id/672221-M.jpg",
+"shelf": "From Ave Maria Press",
+"pub": true
+},
+{
+"title": "When the Well Runs Dry",
+"author": "Thomas H. Green",
+"url": "https://openlibrary.org/works/OL8509654W",
+"cover": "https://covers.openlibrary.org/b/id/1991904-M.jpg",
+"shelf": "From Ave Maria Press",
+"pub": true
+},
+{
+"title": "Weeds Among the Wheat",
+"author": "Thomas H. Green",
+"url": "https://openlibrary.org/works/OL540622W",
+"cover": "https://covers.openlibrary.org/b/id/4198745-M.jpg",
+"shelf": "From Ave Maria Press",
+"pub": true
+},
+{
+"title": "Opening to God",
+"author": "Thomas H. Green",
+"url": "https://openlibrary.org/works/OL540624W",
+"cover": "https://covers.openlibrary.org/b/id/4420935-M.jpg",
+"shelf": "From Ave Maria Press",
+"pub": true
+},
+{
+"title": "Let Nothing Disturb You",
+"author": "Teresa of Avila",
+"url": "https://openlibrary.org/works/OL7981825W",
+"cover": "https://covers.openlibrary.org/b/id/13784759-M.jpg",
+"shelf": "From Ave Maria Press",
+"pub": true
+},
+{
+"title": "The Jeweller's Shop",
+"author": "John Paul II",
+"url": "https://openlibrary.org/works/OL15091918W",
+"cover": "https://covers.openlibrary.org/b/id/5444544-M.jpg",
+"shelf": "From Ave Maria Press",
+"pub": true
+},
+{
+"title": "In the School of the Holy Spirit",
+"author": "Jacques Philippe",
+"url": "https://openlibrary.org/works/OL9159537W",
+"cover": "https://covers.openlibrary.org/b/id/1988745-M.jpg",
+"shelf": "From Scepter",
+"pub": true
+},
+{
+"title": "Called to Life",
+"author": "Jacques Philippe",
+"url": "https://openlibrary.org/works/OL15703083W",
+"cover": "https://covers.openlibrary.org/b/id/9689805-M.jpg",
+"shelf": "From Scepter",
+"pub": true
+},
+{
+"title": "The Faith Explained",
+"author": "Leo J. Trese",
+"url": "https://openlibrary.org/works/OL5854477W",
+"cover": "https://covers.openlibrary.org/b/id/937469-M.jpg",
+"shelf": "From Scepter",
+"pub": true
+},
+{
+"title": "Friends of God",
+"author": "Josemaría Escrivá",
+"url": "https://openlibrary.org/works/OL26197150W",
+"cover": "https://covers.openlibrary.org/b/id/12183784-M.jpg",
+"shelf": "From Scepter",
+"pub": true
+},
+{
+"title": "Christ Is Passing By",
+"author": "Josemaría Escrivá",
+"url": "https://openlibrary.org/works/OL3112127W",
+"cover": "https://covers.openlibrary.org/b/id/12886759-M.jpg",
+"shelf": "From Scepter",
+"pub": true
+},
+{
+"title": "The Sadness of Christ",
+"author": "Thomas More",
+"url": "https://openlibrary.org/works/OL1090169W",
+"cover": "https://covers.openlibrary.org/b/id/712873-M.jpg",
+"shelf": "From Scepter",
+"pub": true
+},
+{
+"title": "Difficulties in Mental Prayer",
+"author": "Eugene Boylan",
+"url": "https://openlibrary.org/works/OL193027W",
+"cover": "https://covers.openlibrary.org/b/id/4801937-M.jpg",
+"shelf": "From Scepter",
+"pub": true
+},
+{
+"title": "Frequent Confession",
+"author": "Benedict Baur",
+"url": "https://openlibrary.org/works/OL8673205W",
+"cover": "https://covers.openlibrary.org/b/id/937463-M.jpg",
+"shelf": "From Scepter",
+"pub": true
+},
+{
+"title": "The Navarre Bible: Gospels & Acts (The Navarre Bible: New Testament)",
+"author": "Navarre U Theological Faculty",
+"url": "https://openlibrary.org/works/OL8312558W",
+"cover": "https://covers.openlibrary.org/b/id/937467-M.jpg",
+"shelf": "From Scepter",
+"pub": true
+},
+{
+"title": "Diary of Saint Maria Faustina Kowalska",
+"author": "Santa Faustina Kowalska",
+"url": "https://openlibrary.org/works/OL3279586W",
+"cover": "https://covers.openlibrary.org/b/id/10156769-M.jpg",
+"shelf": "From Marian Press",
+"pub": true
+},
+{
+"title": "Consoling the Heart of Jesus",
+"author": "Michael E. Gaitley",
+"url": "https://openlibrary.org/works/OL16470723W",
+"cover": "https://covers.openlibrary.org/b/id/12758626-M.jpg",
+"shelf": "From Marian Press",
+"pub": true
+},
+{
+"title": "The One Thing Is Three",
+"author": "Michael E. Gaitley",
+"url": "https://openlibrary.org/works/OL20935414W",
+"cover": "https://covers.openlibrary.org/b/id/10302960-M.jpg",
+"shelf": "From Marian Press",
+"pub": true
+},
+{
+"title": "Man and Woman He Created Them",
+"author": "John Paul II",
+"url": "https://openlibrary.org/works/OL15091976W",
+"cover": "https://covers.openlibrary.org/b/id/8504407-M.jpg",
+"shelf": "From Pauline Books and Media",
+"pub": true
+},
+{
+"title": "Theology of the Body Explained",
+"author": "West, Christopher",
+"url": "https://openlibrary.org/works/OL221807W",
+"cover": "https://covers.openlibrary.org/b/id/5468718-M.jpg",
+"shelf": "From Pauline Books and Media",
+"pub": true
+},
+{
+"title": "Evangelium Vitae",
+"author": "John Paul II",
+"url": "https://openlibrary.org/works/OL645533W",
+"cover": "https://covers.openlibrary.org/b/id/4653749-M.jpg",
+"shelf": "From Pauline Books and Media",
+"pub": true
+},
+{
+"title": "Five Loaves & Two Fish",
+"author": "Francis Xavier Nguyen Van Thuan",
+"url": "https://openlibrary.org/works/OL9216748W",
+"cover": "https://covers.openlibrary.org/b/id/1555087-M.jpg",
+"shelf": "From Pauline Books and Media",
+"pub": true
+},
+{
+"title": "Theology of the Body Made Simple",
+"author": "Anthony Percy",
+"url": "https://openlibrary.org/works/OL9621184W",
+"cover": "https://covers.openlibrary.org/b/id/2652272-M.jpg",
+"shelf": "From Pauline Books and Media",
+"pub": true
+},
+{
+"title": "Of Human Life",
+"author": "Paul VI",
+"url": "https://openlibrary.org/works/OL24289614W",
+"cover": "https://covers.openlibrary.org/b/id/10792640-M.jpg",
+"shelf": "From Pauline Books and Media",
+"pub": true
+},
+{
+"title": "The Idea of a University",
+"author": "John Henry Newman",
+"url": "https://openlibrary.org/works/OL1144814W",
+"cover": "https://covers.openlibrary.org/b/id/153405-M.jpg",
+"shelf": "From Loyola Press",
+"pub": true
+},
+{
+"title": "The Edge of Sadness",
+"author": "Edwin O'Connor",
+"url": "https://openlibrary.org/works/OL4652269W",
+"cover": "https://covers.openlibrary.org/b/id/631964-M.jpg",
+"shelf": "From Loyola Press",
+"pub": true
+},
+{
+"title": "The Keys of the Kingdom",
+"author": "A. J. Cronin",
+"url": "https://openlibrary.org/works/OL4189752W",
+"cover": "https://covers.openlibrary.org/b/id/631979-M.jpg",
+"shelf": "From Loyola Press",
+"pub": true
+},
+{
+"title": "Inner Compass",
+"author": "Margaret Silf",
+"url": "https://openlibrary.org/works/OL56911W",
+"cover": "https://covers.openlibrary.org/b/id/631854-M.jpg",
+"shelf": "From Loyola Press",
+"pub": true
+},
+{
+"title": "Five for Sorrow, Ten for Joy",
+"author": "Rumer Godden",
+"url": "https://openlibrary.org/works/OL9272118W",
+"cover": "https://covers.openlibrary.org/b/id/631990-M.jpg",
+"shelf": "From Loyola Press",
+"pub": true
+},
+{
+"title": "Vipers' Tangle (The Loyola Classics Series)",
+"author": "François Mauriac",
+"url": "https://openlibrary.org/works/OL15725171W",
+"cover": "https://covers.openlibrary.org/b/id/631976-M.jpg",
+"shelf": "From Loyola Press",
+"pub": true
+},
+{
+"title": "The Man on a Donkey",
+"author": "H. F. M. (Hilda Frances Margaret) Prescott",
+"url": "https://openlibrary.org/works/OL6048681W",
+"cover": "https://covers.openlibrary.org/b/id/4935352-M.jpg",
+"shelf": "From Loyola Press",
+"pub": true
+},
+{
+"title": "Heroic Leadership",
+"author": "Chris Lowney",
+"url": "https://openlibrary.org/works/OL8005685W",
+"cover": "https://covers.openlibrary.org/b/id/631959-M.jpg",
+"shelf": "From Loyola Press",
+"pub": true
+},
+{
+"title": "God Help Me! These People Are Driving Me Nuts",
+"author": "Gregory K. Popcak",
+"url": "https://openlibrary.org/works/OL539794W",
+"cover": "https://covers.openlibrary.org/b/id/631888-M.jpg",
+"shelf": "From Loyola Press",
+"pub": true
 }
 ]

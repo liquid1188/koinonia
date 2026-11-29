@@ -1,33 +1,343 @@
 [
-  {"id": "read", "label": "Read", "blurb": "News, magazines, Substacks, publishers",
-   "lede": "News, magazines, Substacks, publishers and booksellers. New writing comes first, and every piece links to its writer's own site.",
-   "cats": [["news", "News"], ["magazines", "Magazines and journals"], ["substacks", "Substacks"], ["publishers", "Publishers"], ["booksellers", "Booksellers"], ["bible", "The Bible"]]},
-  {"id": "watch", "label": "Watch", "blurb": "Video channels, streaming, live Mass",
-   "lede": "Catholic video channels, streaming services, television and live Mass.",
-   "cats": [["channels", "Video channels"], ["streaming", "Streaming and film"], ["tv", "Television"], ["live", "Live Mass"]]},
-  {"id": "listen", "label": "Listen", "blurb": "Podcasts, radio, sacred music",
-   "lede": "Podcasts, radio, sacred music and Catholic musicians.",
-   "cats": [["podcasts", "Podcasts"], ["radio", "Radio"], ["sacred-music", "Sacred music"], ["music", "Catholic musicians"]]},
-  {"id": "pray", "label": "Pray", "blurb": "Prayer, the Hours, shrines, retreats",
-   "lede": "Prayer apps, the Liturgy of the Hours, devotions, retreats and shrines.",
-   "cats": [["apps", "Prayer apps"], ["hours", "Liturgy of the Hours"], ["devotions", "Rosary and devotions"], ["retreats", "Retreats and spiritual direction"], ["shrines", "Shrines and pilgrimage"]]},
-  {"id": "learn", "label": "Learn", "blurb": "Becoming Catholic, catechesis, schools",
-   "lede": "Becoming Catholic, catechesis, apologetics, the Church's own documents, universities, schools and resources for children.",
-   "cats": [["becoming", "Becoming Catholic"], ["catechesis", "Catechesis and courses"], ["apologetics", "Apologetics"], ["documents", "Church documents and reference"], ["universities", "Universities and institutes"], ["schools", "Schools and homeschooling"], ["youth", "Children and youth"], ["arts", "Art, architecture and culture"]]},
-  {"id": "life", "label": "Life", "blurb": "Dating, marriage, family, work, health",
-   "lede": "Help for every stage of life: dating, marriage, family, vocations, health, work, home and grief.",
-   "note": "Koinonia points to qualified people and organizations. It does not give medical, legal or counselling advice.",
-   "cats": [["dating", "Dating"], ["marriage", "Engagement and marriage"], ["nfp", "Sexuality and natural family planning"], ["pregnancy", "Pregnancy and loss"], ["parenting", "Parenting and family life"], ["vocations", "Vocations"], ["men", "Men"], ["women", "Women"], ["health", "Health and counseling"], ["work", "Work and money"], ["jobs", "Jobs"], ["home", "Home and table"], ["grief", "Grief and funerals"]]},
-  {"id": "gather", "label": "Gather", "blurb": "Young adults, campus, movements",
-   "lede": "Conversation online is good. Friendship in person is better. Find a group near you, a movement to belong to, or an event to travel for.",
-   "cats": [["young-adults", "Young adults"], ["campus", "Campus ministry"], ["movements", "Movements and communities"], ["events", "Conferences and events"], ["fraternal", "Fraternal and lay organizations"]]},
-  {"id": "serve", "label": "Serve", "blurb": "Charity, missions, parish renewal",
-   "lede": "Charity, missions, parish renewal, the defense of life, volunteering and Catholic social teaching.",
-   "cats": [["charity", "Charity and relief"], ["missions", "Missions and evangelization"], ["parish", "Parish renewal"], ["prolife", "Life and human dignity"], ["volunteer", "Volunteer"], ["public", "Public life and social teaching"]]},
-  {"id": "shop", "label": "Shop", "blurb": "Catholic makers, monastery goods",
-   "lede": "Catholic makers and shops: gifts, art, clothing, monastery food and goods for children. For books, see Read.",
-   "cats": [["gifts", "Gifts and sacramentals"], ["art", "Art and prints"], ["clothing", "Clothing"], ["food", "Monastery food and drink"], ["kids", "For children"], ["liturgical", "Liturgical goods"]]},
-  {"id": "church", "label": "Church", "blurb": "Holy See, orders, Eastern Churches",
-   "lede": "The Holy See, religious orders, the Eastern Churches, the work of Christian unity and reference tools. For dioceses, see Near you.",
-   "cats": [["holy-see", "The Holy See and the bishops"], ["orders", "Religious orders and communities"], ["eastern", "Eastern Churches and ordinariates"], ["ecumenism", "Christian unity"], ["reference", "Directories and data"]]}
+ {
+  "id": "read",
+  "label": "Read",
+  "blurb": "News, magazines, Substacks, publishers",
+  "lede": "News, magazines, Substacks, publishers and booksellers. New writing comes first, and every piece links to its writer's own site.",
+  "cats": [
+   [
+    "news",
+    "News"
+   ],
+   [
+    "magazines",
+    "Magazines and journals"
+   ],
+   [
+    "substacks",
+    "Substacks"
+   ],
+   [
+    "publishers",
+    "Publishers"
+   ],
+   [
+    "booksellers",
+    "Booksellers"
+   ],
+   [
+    "bible",
+    "The Bible"
+   ]
+  ]
+ },
+ {
+  "id": "watch",
+  "label": "Watch",
+  "blurb": "Video channels, streaming, live Mass",
+  "lede": "Catholic video channels, streaming services, television and live Mass.",
+  "cats": [
+   [
+    "channels",
+    "Video channels"
+   ],
+   [
+    "streaming",
+    "Streaming and film"
+   ],
+   [
+    "tv",
+    "Television"
+   ],
+   [
+    "live",
+    "Live Mass"
+   ]
+  ]
+ },
+ {
+  "id": "listen",
+  "label": "Listen",
+  "blurb": "Podcasts, radio, sacred music",
+  "lede": "Podcasts, radio, sacred music and Catholic musicians.",
+  "cats": [
+   [
+    "podcasts",
+    "Podcasts"
+   ],
+   [
+    "radio",
+    "Radio"
+   ],
+   [
+    "sacred-music",
+    "Sacred music"
+   ],
+   [
+    "music",
+    "Catholic musicians"
+   ]
+  ]
+ },
+ {
+  "id": "pray",
+  "label": "Pray",
+  "blurb": "Prayer, the Hours, shrines, retreats",
+  "lede": "Prayer apps, the Liturgy of the Hours, devotions, retreats and shrines.",
+  "cats": [
+   [
+    "apps",
+    "Prayer apps"
+   ],
+   [
+    "hours",
+    "Liturgy of the Hours"
+   ],
+   [
+    "devotions",
+    "Rosary and devotions"
+   ],
+   [
+    "retreats",
+    "Retreats and spiritual direction"
+   ],
+   [
+    "shrines",
+    "Shrines and pilgrimage"
+   ]
+  ]
+ },
+ {
+  "id": "learn",
+  "label": "Learn",
+  "blurb": "Becoming Catholic, catechesis, schools",
+  "lede": "Becoming Catholic, catechesis, apologetics, the Church's own documents, universities, schools and resources for children.",
+  "cats": [
+   [
+    "becoming",
+    "Becoming Catholic"
+   ],
+   [
+    "catechesis",
+    "Catechesis and courses"
+   ],
+   [
+    "apologetics",
+    "Apologetics"
+   ],
+   [
+    "documents",
+    "Church documents and reference"
+   ],
+   [
+    "universities",
+    "Universities"
+   ],
+   [
+    "newman",
+    "Newman Guide colleges"
+   ],
+   [
+    "institutes",
+    "Institutes and study centers"
+   ],
+   [
+    "schools",
+    "Schools and homeschooling"
+   ],
+   [
+    "youth",
+    "Children and youth"
+   ],
+   [
+    "arts",
+    "Art, architecture and culture"
+   ]
+  ]
+ },
+ {
+  "id": "life",
+  "label": "Life",
+  "blurb": "Dating, marriage, family, work, health",
+  "lede": "Help for every stage of life: dating, marriage, family, vocations, health, work, home and grief.",
+  "note": "Koinonia points to qualified people and organizations. It does not give medical, legal or counselling advice.",
+  "cats": [
+   [
+    "dating",
+    "Dating"
+   ],
+   [
+    "marriage",
+    "Engagement and marriage"
+   ],
+   [
+    "nfp",
+    "Sexuality and natural family planning"
+   ],
+   [
+    "pregnancy",
+    "Pregnancy and loss"
+   ],
+   [
+    "parenting",
+    "Parenting and family life"
+   ],
+   [
+    "vocations",
+    "Vocations"
+   ],
+   [
+    "men",
+    "Men"
+   ],
+   [
+    "women",
+    "Women"
+   ],
+   [
+    "health",
+    "Health and counseling"
+   ],
+   [
+    "work",
+    "Work and money"
+   ],
+   [
+    "jobs",
+    "Jobs"
+   ],
+   [
+    "home",
+    "Home and table"
+   ],
+   [
+    "grief",
+    "Grief and funerals"
+   ]
+  ]
+ },
+ {
+  "id": "gather",
+  "label": "Gather",
+  "blurb": "Young adults, campus, movements",
+  "lede": "Conversation online is good. Friendship in person is better. Find a group near you, a movement to belong to, or an event to travel for.",
+  "cats": [
+   [
+    "young-adults",
+    "Young adults"
+   ],
+   [
+    "campus",
+    "Campus ministry"
+   ],
+   [
+    "movements",
+    "Movements and communities"
+   ],
+   [
+    "events",
+    "Conferences and events"
+   ],
+   [
+    "fraternal",
+    "Fraternal and lay organizations"
+   ]
+  ]
+ },
+ {
+  "id": "serve",
+  "label": "Serve",
+  "blurb": "Charity, missions, parish renewal",
+  "lede": "Charity, missions, parish renewal, the defense of life, volunteering and Catholic social teaching.",
+  "cats": [
+   [
+    "charity",
+    "Charity and relief"
+   ],
+   [
+    "missions",
+    "Missions and evangelization"
+   ],
+   [
+    "parish",
+    "Parish renewal"
+   ],
+   [
+    "prolife",
+    "Life and human dignity"
+   ],
+   [
+    "volunteer",
+    "Volunteer"
+   ],
+   [
+    "public",
+    "Public life and social teaching"
+   ]
+  ]
+ },
+ {
+  "id": "shop",
+  "label": "Shop",
+  "blurb": "Catholic makers, monastery goods",
+  "lede": "Catholic makers and shops: gifts, art, clothing, monastery food and goods for children. For books, see Read.",
+  "cats": [
+   [
+    "gifts",
+    "Gifts and sacramentals"
+   ],
+   [
+    "art",
+    "Art and prints"
+   ],
+   [
+    "clothing",
+    "Clothing"
+   ],
+   [
+    "food",
+    "Monastery food and drink"
+   ],
+   [
+    "kids",
+    "For children"
+   ],
+   [
+    "liturgical",
+    "Liturgical goods"
+   ]
+  ]
+ },
+ {
+  "id": "church",
+  "label": "Church",
+  "blurb": "Holy See, orders, Eastern Churches",
+  "lede": "The Holy See, religious orders, the Eastern Churches, the work of Christian unity and reference tools. For dioceses, see Near you.",
+  "cats": [
+   [
+    "holy-see",
+    "The Holy See"
+   ],
+   [
+    "usccb",
+    "The bishops of the United States"
+   ],
+   [
+    "orders",
+    "Religious orders and communities"
+   ],
+   [
+    "eastern",
+    "Eastern Churches and ordinariates"
+   ],
+   [
+    "ecumenism",
+    "Christian unity"
+   ],
+   [
+    "reference",
+    "Directories and data"
+   ]
+  ]
+ }
 ]

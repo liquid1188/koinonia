@@ -45,6 +45,8 @@ KINDS = [("cathedrals", "Cathedrals", "church"), ("basilicas", "Basilicas", "chu
          ("universities", "Universities and colleges", "learn"), ("seminaries", "Seminaries", "learn"), ("schools", "Schools", "learn")]
 # one hue per room: the colour says where you are
 HUES = {"read": 255, "watch": 25, "listen": 300, "pray": 160, "learn": 80, "life": 350, "gather": 200, "serve": 50, "shop": 130, "church": 275, "near": 225, "guide": 185}
+CHANNEL_SHOW = {"Bishop Robert Barron": "The Word on Fire Show", "Ascension Presents": "The Fr. Mike Schmitz Catholic Podcast", "Jimmy Akin": "The Jimmy Akin Podcast",
+                "Real Life Catholic": "Chris Stefanick Catholic Show", "St. Paul Center": "The Road to Emmaus", "Augustine Institute": "Catholic Bible Study", "EWTN": "Called to Communion"}
 COLLECTIONS = [("New to the faith", "A guide to becoming Catholic, and where to ask your questions.", "learn/becoming-catholic/", "guide"),
                ("Getting married", "Preparation, natural family planning and help for couples.", "life/#marriage", "life"),
                ("Raising a family", "Parenting, schools, and faith for children.", "life/#parenting", "learn"),
@@ -186,6 +188,15 @@ def build_sections(entries, feeds):
         e["places"] = ", ".join(country_name(c) for c in e["cc"])
         e["m"] = monogram(e["name"])
         e["img"] = (e.get("art") or covers.get(e["name"], "")) if e["cat"] == "podcasts" else ""
+    # a channel that also has a show takes that show's cover
+    allcov = {**{p["name"]: p["art"] for p in PODS}, **{k: v for k, v in covers.items() if v}}
+    def show_cover(name):
+        key = CHANNEL_SHOW.get(name, name)
+        return allcov.get(key) or next((v for k, v in allcov.items() if k.lower().startswith(key.lower()) or key.lower() in k.lower()), "")
+    for e in allent:
+        if e["cat"] == "channels":
+            e["img"] = show_cover(e["name"])
+            e["person"] = not e["img"]
         e["person"] = e["cat"] in ("channels", "substacks")
         e["photo"] = portrait(e["name"]) if e["person"] else ""
     sections = []
@@ -454,9 +465,11 @@ def build():
         "season": "", "also": [], "readings": "https://bible.usccb.org/"}
     writing = sorted(feeds["substacks"] + feeds["journals"], key=lambda i: i.get("date") or "", reverse=True)
     season_key = {"Advent": "advent", "Christmas": "christmas", "Lent": "lent", "Easter": "easter"}.get(today.get("season"), "ordinary")
+    chan_img = {e["name"]: e["img"] for e in allent if e["cat"] == "channels"}
     for v in feeds["videos"]:
         v.setdefault("vid", ytid(v["link"]))
         v["m"] = monogram(v["source"])
+        v["cover"] = chan_img.get(v["source"], "")
     for e in episodes:
         e["m"] = monogram(e["source"])
     total = len(allent)
