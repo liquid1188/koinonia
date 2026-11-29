@@ -1,263 +1,263 @@
 {
- "built": "2026-11-29T03:46:50.216016+00:00",
+ "built": "2026-11-29T03:47:13.183101+00:00",
  "sources": [
   {
    "name": "The Pillar",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Where Peter Is",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Tradition & Renewal",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Lamp",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Matt Fradd's Terrifying Ruminations",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Scandal of Reading",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "SDG's Dailies & Sundays",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Other Feminisms",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Third Space",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Social Catholic",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Chris Damian writes",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Brett Salkeld",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Catholic Manhood",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Catholic Conversations with TCA",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Vatican News",
    "group": "news",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "EWTN News",
    "group": "news",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "OSV News",
    "group": "news",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Crux",
    "group": "news",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "National Catholic Reporter",
    "group": "news",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Catholic World Report",
    "group": "news",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Angelus",
    "group": "news",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Aleteia",
    "group": "news",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "First Things",
    "group": "journals",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "America",
    "group": "journals",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Commonweal",
    "group": "journals",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Catholic Thing",
    "group": "journals",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Word on Fire",
    "group": "journals",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Bible in a Year",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Catechism in a Year",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Bishop Barron's Sunday Sermons",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Word on Fire Show",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Pints With Aquinas",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Pillar Podcast",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Gospel Simplicity",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Thomistic Institute",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Godsplaining",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Clerically Speaking",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Catholic Stuff You Should Know",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Catholic Answers Focus",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Catholic Talk Show",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Every Knee Shall Bow",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Abiding Together",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Restore the Glory",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   }
  ]
 }
