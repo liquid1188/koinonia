@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import story, episode, askbox %}
+{% from "macros.html" import story, episode, video %}
 {% block main %}
 <section class="today">
   <div class="wrap today-in">
@@ -7,12 +7,13 @@
       <p class="rubric today-date">{{ today.pretty }}{% if today.season %}, {{ today.season }}{% endif %}</p>
       <h1 class="today-title">{{ today.title }}</h1>
       {% if today.also %}<p class="today-also">Also {{ today.also | join(', ') }}</p>{% endif %}
+      {% if saint %}<p class="today-saint">Saint of the day: <a href="{{ saint.link }}">{{ saint.name }}</a> <span class="muted small">from {{ saint.source }}</span></p>{% endif %}
       <ul class="today-links">
         <li><a href="{{ today.readings }}">Read today's Mass readings</a></li>
         <li><a href="https://universalis.com/">Pray the Liturgy of the Hours</a></li>
         <li><a href="{{ base }}pray/">Prayers for today</a></li>
       </ul>
-      <p class="vestment"><span class="swatch" aria-hidden="true"></span>The Church wears {{ today.colour_name | lower }} today.</p>
+      <p class="vestment"><span class="swatch" aria-hidden="true"></span>The Church wears {{ today.colour_name | lower }} today.{% if week %} <span class="tomorrow">Tomorrow, {{ week[0].title }}.</span>{% endif %}</p>
     </div>
     {% if week %}
     <aside class="week" aria-label="The coming week">
@@ -27,11 +28,38 @@
   </div>
 </section>
 
-<section class="band band-ask">
-  <div class="wrap narrow">{{ askbox(base) }}</div>
+<section class="band band-find">
+  <div class="wrap">
+    <div class="find-head">
+      <h2>Everything Catholic, in one place</h2>
+      <p class="find-sub">{{ num(total) }} sites, apps, groups, schools, charities and shops, and {{ num(dioceses) }} dioceses in {{ n_countries }} countries.</p>
+    </div>
+    <form class="find" action="{{ base }}directory/" method="get" role="search">
+      <label class="sr-only" for="findq">Search Koinonia</label>
+      <input id="findq" name="q" type="search" placeholder="Search for anything Catholic" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <ul class="tiles">
+      {% for s in sections %}
+      <li><a class="tile" href="{{ base }}{{ s.id }}/"><span class="tile-name">{{ s.label }}</span><span class="tile-count">{{ s.count }} listed</span><span class="tile-blurb">{{ s.blurb }}</span></a></li>
+      {% endfor %}
+      <li><a class="tile" href="{{ base }}near/"><span class="tile-name">Near you</span><span class="tile-count">{{ num(dioceses) }} dioceses</span><span class="tile-blurb">Your country's dioceses and Catholic life</span></a></li>
+      <li><a class="tile" href="{{ base }}learn/becoming-catholic/"><span class="tile-name">Becoming Catholic</span><span class="tile-count">Guide</span><span class="tile-blurb">The way in, step by step</span></a></li>
+    </ul>
+  </div>
 </section>
 
-<section class="band">
+<section class="band band-near">
+  <div class="wrap near-panel">
+    <div data-near>
+      <h2>The Church near you</h2>
+      <p>Dioceses, bishops' conferences and Catholic life in {{ n_countries }} countries.</p>
+      <p class="near-links"><a href="{{ base }}near/">Choose your country</a><a href="https://www.masstimes.org/">Find a Mass</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band band-tint">
   <div class="wrap">
     <div class="band-head">
       <h2>Worth reading today</h2>
@@ -48,10 +76,10 @@
   </div>
 </section>
 
-<section class="band band-tint">
+<section class="band">
   <div class="wrap split">
     <div>
-      <div class="band-head"><h2>From the news</h2><a class="more" href="{{ base }}read/#news">More news</a></div>
+      <div class="band-head"><h2>From the news</h2><a class="more" href="{{ base }}read/#latest-news">More news</a></div>
       <ul class="headlines">
         {% for i in front_news %}
         <li><p class="rubric">{{ i.source }}<span class="when">{{ ago(i.date) }}</span></p><a href="{{ i.link }}">{{ i.title }}</a></li>
@@ -61,31 +89,10 @@
     <div>
       <div class="band-head"><h2>New to listen to</h2><a class="more" href="{{ base }}listen/">All podcasts</a></div>
       <ul class="eps">{% for e in front_episodes %}{{ episode(e, ago) }}{% endfor %}</ul>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap split split-uneven">
-    <div class="gather-teaser">
-      <h2>Talk it over</h2>
-      {% if forum.threads %}
-      <ul class="threads">
-        {% for t in forum.threads[:4] %}
-        <li><a href="{{ t.url }}">{{ t.title }}</a><span class="muted small"> {{ t.replies }} repl{{ 'y' if t.replies == 1 else 'ies' }}, {{ t.category }}</span></li>
-        {% endfor %}
-      </ul>
-      {% else %}
-      <p>The Koinonia forum is open and still quiet. Start the first conversation on a book, a homily, or a question you have been carrying.</p>
+      {% if most_watched %}
+      <div class="band-head band-head-2"><h2>Most watched this week</h2><a class="more" href="{{ base }}watch/">All video</a></div>
+      <ul class="headlines">{% for v in most_watched[:4] %}{{ video(v, ago, views) }}{% endfor %}</ul>
       {% endif %}
-      <p><a class="button" href="{{ base }}gather/">Go to the forum</a></p>
-    </div>
-    <div class="dir-teaser">
-      <h2>Find your way around the Church online</h2>
-      <p>{{ directory | length }} Catholic universities, publishers, journals, apostolates and communities, described in a sentence each.</p>
-      <ul class="cat-links">
-        {% for c in cats %}<li><a href="{{ base }}directory/#{{ c | lower | replace(' ', '-') }}">{{ c }}</a></li>{% endfor %}
-      </ul>
     </div>
   </div>
 </section>

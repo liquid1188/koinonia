@@ -1,53 +1,245 @@
 {
   "substacks": [
-    {"name": "The Pillar", "feed": "https://www.pillarcatholic.com/feed", "site": "https://www.pillarcatholic.com", "note": "Investigative reporting on the Church"},
-    {"name": "Where Peter Is", "feed": "https://wherepeteris.com/feed/", "site": "https://wherepeteris.com", "note": "Commentary in union with the Pope"},
-    {"name": "Tradition & Renewal", "feed": "https://traditionandrenewal.substack.com/feed", "site": "https://traditionandrenewal.substack.com", "note": "Catholic culture and the intellectual life"},
-    {"name": "The Lamp", "feed": "https://thelampmagazine.substack.com/feed", "site": "https://thelampmagazine.substack.com", "note": "A Catholic literary magazine"},
-    {"name": "Matt Fradd's Terrifying Ruminations", "feed": "https://mattfradd.substack.com/feed", "site": "https://mattfradd.substack.com", "note": "From the host of Pints With Aquinas"},
-    {"name": "The Scandal of Reading", "feed": "https://jessicahootenwilson.substack.com/feed", "site": "https://jessicahootenwilson.substack.com", "note": "Jessica Hooten Wilson on books and holy wisdom"},
-    {"name": "SDG's Dailies & Sundays", "feed": "https://greydanus.substack.com/feed", "site": "https://greydanus.substack.com", "note": "Steven Greydanus on film and the Sunday readings"},
-    {"name": "Other Feminisms", "feed": "https://otherfeminisms.substack.com/feed", "site": "https://otherfeminisms.substack.com", "note": "Leah Libresco Sargeant on women, work and family"},
-    {"name": "Third Space", "feed": "https://popefrancisgeneration.substack.com/feed", "site": "https://popefrancisgeneration.substack.com", "note": "Paul Fahey, co-founder of Where Peter Is"},
-    {"name": "The Social Catholic", "feed": "https://socialcatholic.substack.com/feed", "site": "https://socialcatholic.substack.com", "note": "Catholic social teaching in daily life"},
-    {"name": "Chris Damian writes", "feed": "https://chrisdamian.substack.com/feed", "site": "https://chrisdamian.substack.com", "note": "Essays on faith, friendship and the law"},
-    {"name": "Brett Salkeld", "feed": "https://brettsalkeld.substack.com/feed", "site": "https://brettsalkeld.substack.com", "note": "A theologian on the Eucharist and ecumenism"},
-    {"name": "Catholic Manhood", "feed": "https://catholicmanhood.substack.com/feed", "site": "https://catholicmanhood.substack.com", "note": "Virtue and vocation for Catholic men"},
-    {"name": "Catholic Conversations with TCA", "feed": "https://catholicassociation.substack.com/feed", "site": "https://catholicassociation.substack.com", "note": "Daily from The Catholic Association"}
+    {
+      "name": "The Pillar",
+      "feed": "https://www.pillarcatholic.com/feed",
+      "site": "https://www.pillarcatholic.com",
+      "note": "Investigative reporting on the Church"
+    },
+    {
+      "name": "Where Peter Is",
+      "feed": "https://wherepeteris.com/feed/",
+      "site": "https://wherepeteris.com",
+      "note": "Commentary in union with the Pope"
+    },
+    {
+      "name": "Tradition & Renewal",
+      "feed": "https://traditionandrenewal.substack.com/feed",
+      "site": "https://traditionandrenewal.substack.com",
+      "note": "Catholic culture and the intellectual life"
+    },
+    {
+      "name": "The Lamp",
+      "feed": "https://thelampmagazine.substack.com/feed",
+      "site": "https://thelampmagazine.substack.com",
+      "note": "A Catholic literary magazine"
+    },
+    {
+      "name": "Matt Fradd's Terrifying Ruminations",
+      "feed": "https://mattfradd.substack.com/feed",
+      "site": "https://mattfradd.substack.com",
+      "note": "From the host of Pints With Aquinas"
+    },
+    {
+      "name": "The Scandal of Reading",
+      "feed": "https://jessicahootenwilson.substack.com/feed",
+      "site": "https://jessicahootenwilson.substack.com",
+      "note": "Jessica Hooten Wilson on books and holy wisdom"
+    },
+    {
+      "name": "SDG's Dailies & Sundays",
+      "feed": "https://greydanus.substack.com/feed",
+      "site": "https://greydanus.substack.com",
+      "note": "Steven Greydanus on film and the Sunday readings"
+    },
+    {
+      "name": "Other Feminisms",
+      "feed": "https://otherfeminisms.substack.com/feed",
+      "site": "https://otherfeminisms.substack.com",
+      "note": "Leah Libresco Sargeant on women, work and family"
+    },
+    {
+      "name": "Third Space",
+      "feed": "https://popefrancisgeneration.substack.com/feed",
+      "site": "https://popefrancisgeneration.substack.com",
+      "note": "Paul Fahey, co-founder of Where Peter Is"
+    },
+    {
+      "name": "The Social Catholic",
+      "feed": "https://socialcatholic.substack.com/feed",
+      "site": "https://socialcatholic.substack.com",
+      "note": "Catholic social teaching in daily life"
+    },
+    {
+      "name": "Chris Damian writes",
+      "feed": "https://chrisdamian.substack.com/feed",
+      "site": "https://chrisdamian.substack.com",
+      "note": "Essays on faith, friendship and the law"
+    },
+    {
+      "name": "Brett Salkeld",
+      "feed": "https://brettsalkeld.substack.com/feed",
+      "site": "https://brettsalkeld.substack.com",
+      "note": "A theologian on the Eucharist and ecumenism"
+    },
+    {
+      "name": "Catholic Manhood",
+      "feed": "https://catholicmanhood.substack.com/feed",
+      "site": "https://catholicmanhood.substack.com",
+      "note": "Virtue and vocation for Catholic men"
+    },
+    {
+      "name": "Catholic Conversations with TCA",
+      "feed": "https://catholicassociation.substack.com/feed",
+      "site": "https://catholicassociation.substack.com",
+      "note": "Daily from The Catholic Association"
+    }
   ],
   "news": [
-    {"name": "Vatican News", "feed": "https://www.vaticannews.va/en.rss.xml", "site": "https://www.vaticannews.va/en.html"},
-    {"name": "EWTN News", "feed": "https://www.catholicnewsagency.com/rss/news.xml", "site": "https://www.ewtnnews.com"},
-    {"name": "OSV News", "feed": "https://www.osvnews.com/feed/", "site": "https://www.osvnews.com"},
-    {"name": "Crux", "feed": "https://cruxnow.com/feed", "site": "https://cruxnow.com"},
-    {"name": "National Catholic Reporter", "feed": "https://www.ncronline.org/rss.xml", "site": "https://www.ncronline.org"},
-    {"name": "Catholic World Report", "feed": "https://www.catholicworldreport.com/feed/", "site": "https://www.catholicworldreport.com"},
-    {"name": "Angelus", "feed": "https://angelusnews.com/feed/", "site": "https://angelusnews.com"},
-    {"name": "Aleteia", "feed": "https://aleteia.org/feed/", "site": "https://aleteia.org"}
+    {
+      "name": "Vatican News",
+      "feed": "https://www.vaticannews.va/en.rss.xml",
+      "site": "https://www.vaticannews.va/en.html"
+    },
+    {
+      "name": "EWTN News",
+      "feed": "https://www.catholicnewsagency.com/rss/news.xml",
+      "site": "https://www.ewtnnews.com"
+    },
+    {
+      "name": "OSV News",
+      "feed": "https://www.osvnews.com/feed/",
+      "site": "https://www.osvnews.com"
+    },
+    {
+      "name": "Crux",
+      "feed": "https://cruxnow.com/feed",
+      "site": "https://cruxnow.com"
+    },
+    {
+      "name": "Catholic World Report",
+      "feed": "https://www.catholicworldreport.com/feed/",
+      "site": "https://www.catholicworldreport.com"
+    },
+    {
+      "name": "Angelus",
+      "feed": "https://angelusnews.com/feed/",
+      "site": "https://angelusnews.com"
+    },
+    {
+      "name": "Aleteia",
+      "feed": "https://aleteia.org/feed/",
+      "site": "https://aleteia.org"
+    }
   ],
   "journals": [
-    {"name": "First Things", "feed": "https://www.firstthings.com/feed", "site": "https://www.firstthings.com"},
-    {"name": "America", "feed": "https://www.americamagazine.org/feed", "site": "https://www.americamagazine.org"},
-    {"name": "Commonweal", "feed": "https://www.commonwealmagazine.org/rss.xml", "site": "https://www.commonwealmagazine.org"},
-    {"name": "The Catholic Thing", "feed": "https://www.thecatholicthing.org/feed/", "site": "https://www.thecatholicthing.org"},
-    {"name": "Word on Fire", "feed": "https://www.wordonfire.org/feed/", "site": "https://www.wordonfire.org"}
+    {
+      "name": "First Things",
+      "feed": "https://www.firstthings.com/feed",
+      "site": "https://www.firstthings.com"
+    },
+    {
+      "name": "America",
+      "feed": "https://www.americamagazine.org/feed",
+      "site": "https://www.americamagazine.org"
+    },
+    {
+      "name": "The Catholic Thing",
+      "feed": "https://www.thecatholicthing.org/feed/",
+      "site": "https://www.thecatholicthing.org"
+    },
+    {
+      "name": "Word on Fire",
+      "feed": "https://www.wordonfire.org/feed/",
+      "site": "https://www.wordonfire.org"
+    }
   ],
   "podcasts": [
-    {"name": "The Bible in a Year", "host": "Fr. Mike Schmitz, Ascension", "feed": "https://feeds.fireside.fm/bibleinayear/rss", "kind": "Scripture"},
-    {"name": "The Catechism in a Year", "host": "Fr. Mike Schmitz, Ascension", "feed": "https://feeds.fireside.fm/catechisminayear/rss", "kind": "Catechesis"},
-    {"name": "Bishop Barron's Sunday Sermons", "host": "Word on Fire", "feed": "https://feed.podbean.com/wordonfire/feed.xml", "kind": "Homilies"},
-    {"name": "The Word on Fire Show", "host": "Bishop Robert Barron", "feed": "https://rss.libsyn.com/shows/71279/destinations/302449.xml", "kind": "Faith and culture"},
-    {"name": "Pints With Aquinas", "host": "Matt Fradd", "feed": "https://feeds.megaphone.fm/BVDWV3128780668", "kind": "Philosophy and apologetics"},
-    {"name": "The Pillar Podcast", "host": "JD Flynn and Ed Condon", "feed": "https://api.substack.com/feed/podcast/228030/s/56488.rss", "kind": "News"},
-    {"name": "Gospel Simplicity", "host": "Austin Suggs", "feed": "https://rss.buzzsprout.com/1497538.rss", "kind": "Conversations"},
-    {"name": "The Thomistic Institute", "host": "Dominican Friars", "feed": "https://feeds.cohostpodcasting.com/8dluqp75", "kind": "Lectures"},
-    {"name": "Godsplaining", "host": "Dominican Friars, Province of St. Joseph", "feed": "https://feed.podbean.com/godsplaining/feed.xml", "kind": "Theology"},
-    {"name": "Clerically Speaking", "host": "Fr. Harrison Ayre and Fr. Anthony Jamieson", "feed": "https://feeds.soundcloud.com/users/soundcloud:users:494752227/sounds.rss", "kind": "Priests in conversation"},
-    {"name": "Catholic Stuff You Should Know", "host": "J. 10 Initiative", "feed": "https://pinecast.com/feed/catholicstuff", "kind": "Catechesis"},
-    {"name": "Catholic Answers Focus", "host": "Catholic Answers", "feed": "https://www.catholic.com/focus/podcast", "kind": "Apologetics"},
-    {"name": "The Catholic Talk Show", "host": "Ryan Scheel, Ryan DellaCrosse, Fr. Michael Nixon", "feed": "https://feeds.megaphone.fm/KM5671060902", "kind": "Culture"},
-    {"name": "Every Knee Shall Bow", "host": "Ascension", "feed": "https://feeds.fireside.fm/everykneeshallbow/rss", "kind": "Evangelization"},
-    {"name": "Abiding Together", "host": "Heather Khym, Michelle Benzinger, Sr. Miriam James Heidland", "feed": "https://rss.libsyn.com/shows/94321/destinations/478599.xml", "kind": "Spiritual life"},
-    {"name": "Restore the Glory", "host": "Jake Khym and Bob Schuchts", "feed": "https://rss.libsyn.com/shows/258695/destinations/1961180.xml", "kind": "Healing and wholeness"}
+    {
+      "name": "The Bible in a Year",
+      "host": "Fr. Mike Schmitz, Ascension",
+      "feed": "https://feeds.fireside.fm/bibleinayear/rss",
+      "kind": "Scripture"
+    },
+    {
+      "name": "The Catechism in a Year",
+      "host": "Fr. Mike Schmitz, Ascension",
+      "feed": "https://feeds.fireside.fm/catechisminayear/rss",
+      "kind": "Catechesis"
+    },
+    {
+      "name": "Bishop Barron's Sunday Sermons",
+      "host": "Word on Fire",
+      "feed": "https://feed.podbean.com/wordonfire/feed.xml",
+      "kind": "Homilies"
+    },
+    {
+      "name": "The Word on Fire Show",
+      "host": "Bishop Robert Barron",
+      "feed": "https://rss.libsyn.com/shows/71279/destinations/302449.xml",
+      "kind": "Faith and culture"
+    },
+    {
+      "name": "Pints With Aquinas",
+      "host": "Matt Fradd",
+      "feed": "https://feeds.megaphone.fm/BVDWV3128780668",
+      "kind": "Philosophy and apologetics"
+    },
+    {
+      "name": "The Pillar Podcast",
+      "host": "JD Flynn and Ed Condon",
+      "feed": "https://api.substack.com/feed/podcast/228030/s/56488.rss",
+      "kind": "News"
+    },
+    {
+      "name": "Gospel Simplicity",
+      "host": "Austin Suggs",
+      "feed": "https://rss.buzzsprout.com/1497538.rss",
+      "kind": "Conversations"
+    },
+    {
+      "name": "The Thomistic Institute",
+      "host": "Dominican Friars",
+      "feed": "https://feeds.cohostpodcasting.com/8dluqp75",
+      "kind": "Lectures"
+    },
+    {
+      "name": "Godsplaining",
+      "host": "Dominican Friars, Province of St. Joseph",
+      "feed": "https://feed.podbean.com/godsplaining/feed.xml",
+      "kind": "Theology"
+    },
+    {
+      "name": "Clerically Speaking",
+      "host": "Fr. Harrison Ayre and Fr. Anthony Jamieson",
+      "feed": "https://feeds.soundcloud.com/users/soundcloud:users:494752227/sounds.rss",
+      "kind": "Priests in conversation"
+    },
+    {
+      "name": "Catholic Stuff You Should Know",
+      "host": "J. 10 Initiative",
+      "feed": "https://pinecast.com/feed/catholicstuff",
+      "kind": "Catechesis"
+    },
+    {
+      "name": "Catholic Answers Focus",
+      "host": "Catholic Answers",
+      "feed": "https://www.catholic.com/focus/podcast",
+      "kind": "Apologetics"
+    },
+    {
+      "name": "The Catholic Talk Show",
+      "host": "Ryan Scheel, Ryan DellaCrosse, Fr. Michael Nixon",
+      "feed": "https://feeds.megaphone.fm/KM5671060902",
+      "kind": "Culture"
+    },
+    {
+      "name": "Every Knee Shall Bow",
+      "host": "Ascension",
+      "feed": "https://feeds.fireside.fm/everykneeshallbow/rss",
+      "kind": "Evangelization"
+    },
+    {
+      "name": "Abiding Together",
+      "host": "Heather Khym, Michelle Benzinger, Sr. Miriam James Heidland",
+      "feed": "https://rss.libsyn.com/shows/94321/destinations/478599.xml",
+      "kind": "Spiritual life"
+    },
+    {
+      "name": "Restore the Glory",
+      "host": "Jake Khym and Bob Schuchts",
+      "feed": "https://rss.libsyn.com/shows/258695/destinations/1961180.xml",
+      "kind": "Healing and wholeness"
+    }
   ]
 }

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block description %}The Catholic Church in {{ c.the }}: the bishops' conference, {{ c.dioceses | length }} dioceses, universities and Catholic life.{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="rubric"><a href="{{ base }}near/">Near you</a></p>
+    <h1>The Church in {{ c.the }}</h1>
+    <p class="lede">{{ c.dioceses | length }} dioceses{% if c.universities %}, {{ c.universities | length }} Catholic universit{{ 'y' if c.universities | length == 1 else 'ies' }}{% endif %}{% if c.listed %} and {{ c.listed }} listing{{ '' if c.listed == 1 else 's' }} from across Koinonia{% endif %}.</p>
+    <nav class="jump" aria-label="On this page">
+      {% if c.conferences %}<a href="#bishops">Bishops</a>{% endif %}
+      {% for g in c.groups %}<a href="#in-{{ g.id }}">{{ g.label }}</a>{% endfor %}
+      {% if c.dioceses %}<a href="#dioceses">Dioceses</a>{% endif %}
+      {% if c.universities %}<a href="#universities">Universities</a>{% endif %}
+    </nav>
+    <p class="small"><button type="button" class="linkish" data-make-home="{{ c.cc }}">Make this my country</button></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <section class="dir-cat" id="bishops">
+      <h2>Start here</h2>
+      <ul class="dir-list">
+        {% for b in c.conferences %}
+        <li class="dir-item">{% if b.url %}<a href="{{ b.url }}">{{ b.name }}</a>{% else %}<span class="nolink">{{ b.name }}</span>{% endif %}<p>The bishops' conference.</p></li>
+        {% endfor %}
+        <li class="dir-item"><a href="https://www.masstimes.org/">Find a Mass, confession or adoration</a><p>Parish times anywhere in the world, at MassTimes.org.</p></li>
+        <li class="dir-item"><a href="https://gcatholic.org/dioceses/country/{{ c.cc }}.htm">{{ c.name }} at GCatholic</a><p>Every diocese, bishop and cathedral, kept current.</p></li>
+      </ul>
+    </section>
+    {% for g in c.groups %}
+    <section class="dir-cat" id="in-{{ g.id }}">
+      <h2>{{ g.label }}</h2>
+      <ul class="dir-list">
+        {% for e in g.entries %}
+        <li class="dir-item"><a href="{{ e.url }}">{{ e.name }}</a><p>{{ e.desc }}</p></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    {% if c.dioceses %}
+    <section class="dir-cat" id="dioceses">
+      <h2>Dioceses and eparchies</h2>
+      <ul class="plain-cols">
+        {% for d in c.dioceses %}
+        <li>{% if d.url %}<a href="{{ d.url }}">{{ d.name }}</a>{% else %}{{ d.name }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% if c.universities %}
+    <section class="dir-cat" id="universities">
+      <h2>Catholic universities</h2>
+      <ul class="plain-cols">
+        {% for u in c.universities %}
+        <li>{% if u.url %}<a href="{{ u.url }}">{{ u.name }}</a>{% else %}{{ u.name }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    <p class="muted small">Dioceses, conferences and universities come from <a href="https://www.wikidata.org/">Wikidata</a>, an open database, last drawn on {{ world_fetched[:10] }}. The list may be incomplete. <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Tell us what is missing in {{ c.the }}</a>.</p>
+  </div>
+</section>
+{% endblock %}

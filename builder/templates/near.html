@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block description %}The Catholic Church in {{ n_countries }} countries: bishops' conferences, {{ dioceses }} dioceses, universities and Catholic life near you.{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Near you</h1>
+    <p class="lede">The Church is one, and it is also local. Choose a country to see its bishops' conference, its dioceses, its universities and the Catholic life listed there.</p>
+    <div class="near-current" data-near-current hidden>
+      <p>Your country is set to <strong data-country-name></strong>. <a data-country-link href="#">Open its page</a> or choose another below. Koinonia guesses this from your device's time zone and keeps it on this device only.</p>
+      <button type="button" class="linkish" data-country-clear>Forget my country</button>
+    </div>
+    <div class="dir-search">
+      <label for="ccq" class="sr-only">Find a country</label>
+      <input id="ccq" type="search" placeholder="Find a country" data-country-search autocomplete="off">
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <ul class="countries">
+      {% for cc, c in countries.items() %}
+      <li data-country="{{ c.name | lower }}"><a href="{{ base }}near/{{ c.slug }}/"><span class="c-name">{{ c.name }}</span><span class="c-count">{{ c.dioceses | length }} dioceses{% if c.listed %}, {{ c.listed }} listed{% endif %}</span></a></li>
+      {% endfor %}
+    </ul>
+    <p class="muted small">Diocese, conference and university lists come from <a href="https://www.wikidata.org/">Wikidata</a>, an open database, and were last drawn on {{ world_fetched[:10] }}. Some countries are incomplete. To find a Mass anywhere, use <a href="https://www.masstimes.org/">MassTimes.org</a>.</p>
+  </div>
+</section>
+{% endblock %}

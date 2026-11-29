@@ -3,28 +3,37 @@
 <section class="page-head">
   <div class="wrap narrow">
     <h1>About Koinonia</h1>
-    <p class="lede">Koinonia, from the Greek κοινωνία, means fellowship and communion: the bond that makes many believers one Body in Christ. This site is a small attempt to give that bond a home on the web.</p>
+    <p class="lede">Koinonia, from the Greek κοινωνία, means fellowship and communion, the bond that makes many believers one Body in Christ. This site is a home base for everything Catholic, sorted so you can find what you need and what is near you.</p>
   </div>
 </section>
 <section class="band">
   <div class="wrap narrow prose">
     <h2>What it is for</h2>
-    <p>Catholic life online is scattered across hundreds of Substacks, podcasts, journals, apps and forums. Koinonia gathers the best of it around the one thing every Catholic shares, the liturgical day, so you can open one page each morning and find the readings, something worth reading, something worth hearing, an answer to a question, and other people to talk with.</p>
-    <h2>What it is not</h2>
-    <p>It is not a news outlet and it does not publish its own opinion. Every story, essay and episode links to the person who made it. Sources come from across the Church, and including one is not an endorsement of every view it publishes.</p>
+    <p>Catholic life online is scattered across thousands of sites, apps, channels, groups and shops. Koinonia gathers them in one place. It opens on the liturgical day, then leads to ten rooms: Read, Watch, Listen, Pray, Learn, Life, Gather, Serve, Shop and Church. It lists {{ total }} places today, along with {{ dioceses }} dioceses in {{ n_countries }} countries.</p>
+    <p>It is not a social network and it is not a video platform. It does not publish its own opinion. Every story, episode, video and listing links to the people who made it.</p>
+
+    <h2 id="standard">What we list, and what we do not</h2>
+    <p>Koinonia lists what is Catholic and in line with the Magisterium. That is a wide field. It takes in news, scholarship, devotion, family life, charity, art, food and business, from many countries and from both the Latin Church and the Eastern Catholic Churches.</p>
+    <p>We do not list work that promotes dissent from Church teaching or resistance to the Pope and the bishops in communion with him. A love of tradition in liturgy, art or music is welcome here. Rejecting the Church's living teaching authority is not. A listing means the work is useful and Catholic. It does not mean Koinonia agrees with every word its authors have published.</p>
+    <p>If you think something listed here does not belong, or something missing does, <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">tell us</a>.</p>
+
+    <h2>How Near you works</h2>
+    <p>Your device knows its time zone, and from that Koinonia guesses your country. It then lifts listings from your country to the top of each page and links you to your country's dioceses. The guess is made on your device and stays there. Nothing is sent to us. You can change or clear your country on the <a href="{{ base }}near/">Near you</a> page.</p>
+
     <h2 id="sources">How it works</h2>
-    <p>Every few hours Koinonia reads the public feeds of {{ sources_count }} publications and {{ shows | length }} podcasts, checks the Roman calendar for the coming week, and rebuilds these pages. If a source is unreachable, its last good copy stays up until it returns. No analytics or tracking scripts run here, and the only thing stored on your device is your own list of intentions and where you stopped in a podcast.</p>
+    <p>Every three hours a program reads the public feeds of {{ sources_count }} publications, {{ shows | length }} podcasts and {{ channels | length }} video channels, checks the Roman calendar for the coming week, and rebuilds these pages. If a source cannot be reached, its last good copy stays up. Lists of dioceses, bishops' conferences and universities come from <a href="https://www.wikidata.org/">Wikidata</a>, an open database, and have gaps in some countries. The daily calendar comes from the <a href="http://calapi.inadiutorium.cz/">Church Calendar API</a> and the saint of the day from Franciscan Media.</p>
+    <p>No analytics or tracking scripts run here. The only things kept on your device are your country, your list of intentions and your place in a podcast.</p>
     <table class="status">
-      <caption class="sr-only">Sources and their status</caption>
+      <caption class="sr-only">Feeds and their status</caption>
       <thead><tr><th scope="col">Source</th><th scope="col">Kind</th><th scope="col">Items</th></tr></thead>
       <tbody>
       {% for s in status %}
-        <tr><td>{{ s.name }}</td><td>{{ {'substacks': 'Substack', 'news': 'News', 'journals': 'Journal', 'podcasts': 'Podcast'}[s.group] }}</td><td>{{ s.count }}{% if not s.fresh %} <span class="muted">(saved copy)</span>{% endif %}</td></tr>
+        <tr><td>{{ s.name }}</td><td>{{ {'substacks': 'Substack', 'news': 'News', 'journals': 'Journal', 'podcasts': 'Podcast', 'videos': 'Video'}[s.group] }}</td><td>{{ s.count }}{% if not s.fresh %} <span class="muted">(saved copy)</span>{% endif %}</td></tr>
       {% endfor %}
       </tbody>
     </table>
     <h2>Who keeps it</h2>
-    <p>Koinonia is an initiative of the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>, a Catholic research institute in Baltimore devoted to the unity of the Churches, East and West, in the tradition of the apologist James Likoudis. Suggestions for writers, podcasts and institutions are welcome on the <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">forum</a>.</p>
+    <p>Koinonia is an initiative of the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>, a Catholic research institute in Baltimore devoted to the unity of the Churches, East and West, in the tradition of the apologist James Likoudis.</p>
   </div>
 </section>
 {% endblock %}

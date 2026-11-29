@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "macros.html" import shelf, localbar %}
 {% block description %}Today's readings, the Liturgy of the Hours, the Rosary mysteries for today, the traditional prayers of the Church, and a place to keep your intentions.{% endblock %}
 {% block main %}
 {% set wd = today.weekday if today.weekday is defined else '' %}
@@ -15,15 +16,21 @@
   <div class="wrap">
     <h1>Pray</h1>
     <p class="lede">{{ today.title }}. Begin with the readings of the day, pray an hour of the Divine Office, or take up one of the prayers the Church has kept for centuries.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#today">Today's prayer</a><a href="#week">The coming week</a><a href="#prayers">Prayers</a><a href="#intentions-head">Your intentions</a>
+      <a href="#listings">All {{ sec.count }} listings</a>
+    </nav>
+    {{ localbar(base) }}
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="today">
   <div class="wrap pray-grid">
     <div class="pray-col">
       <h2>The day's prayer</h2>
       <ul class="sources">
         <li><a href="{{ today.readings }}">Mass readings for today</a><span>From the USCCB, in the lectionary used in the United States.</span></li>
+        <li><a href="https://universalis.com/mass.htm">Mass readings at Universalis</a><span>With local calendars for many other countries.</span></li>
         <li><a href="https://universalis.com/">Liturgy of the Hours at Universalis</a><span>Morning, evening and night prayer, with the Office of Readings.</span></li>
         <li><a href="https://divineoffice.org/">Divine Office audio</a><span>Pray the hours along with a recording.</span></li>
         <li><a href="https://www.masstimes.org/">Find a Mass, confession or adoration</a><span>Times for parishes near you.</span></li>
@@ -36,10 +43,22 @@
     </div>
   </div>
 </section>
+{% if week %}
+<section class="band band-week" id="week">
+  <div class="wrap">
+    <div class="band-head"><h2>The coming week</h2></div>
+    <ol class="week-row">
+      {% for d in week %}
+      <li style="--c:{{ d.hex }}"><span class="week-day">{{ d.short }}</span><span class="week-title">{{ d.title }}</span><a class="small" href="{{ d.readings }}">Readings</a></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
 
 <section class="band band-tint">
   <div class="wrap">
-    <div class="band-head"><h2>Prayers of the Church</h2></div>
+    <div class="band-head" id="prayers"><h2>Prayers of the Church</h2></div>
     <div class="prayers">
       <div class="prayer-tabs" role="tablist" aria-label="Prayers">
         {% for key, name in [('angelus', 'The Angelus'), ('michael', 'St. Michael'), ('memorare', 'Memorare'), ('anima', 'Anima Christi'), ('suscipe', 'Suscipe'), ('profundis', 'De Profundis'), ('unity', 'For Christian unity')] %}
@@ -84,7 +103,7 @@
 
 <section class="band">
   <div class="wrap narrow">
-    <h2>Your intentions</h2>
+    <h2 id="intentions-head">Your intentions</h2>
     <p>Write down the people and needs you are carrying. Intentions stay private on this device; nothing is sent anywhere.</p>
     <form class="intent-form" data-intentions>
       <label for="intent" class="sr-only">An intention</label>
@@ -101,6 +120,11 @@
       <li>For peace in the world</li>
       <li>For the sick, the dying, and the souls in Purgatory</li>
     </ul>
+  </div>
+</section>
+<section class="band band-tint">
+  <div class="wrap">
+    {{ shelf(sec) }}
   </div>
 </section>
 {% endblock %}

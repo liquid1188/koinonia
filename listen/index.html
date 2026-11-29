@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Listen | Koinonia, a Catholic home on the web</title>
-<meta name="description" content="The newest episodes from Catholic podcasts, playable right on the page.">
+<title>Listen | Koinonia, the Catholic home base</title>
+<meta name="description" content="The newest episodes from Catholic podcasts, playable on the page, with Catholic radio, sacred music and musicians.">
 <meta name="theme-color" content="#2E6B3F">
-<link rel="canonical" href="https://liquid1188.github.io/koinonia/listen/">
-<meta property="og:title" content="Koinonia, a Catholic home on the web">
-<meta property="og:description" content="Saturday of the Thirty-Fourth Week of Ordinary Time. Today's readings, writing, podcasts and prayer, gathered for Catholics.">
+<meta property="og:title" content="Koinonia, the Catholic home base">
+<meta property="og:description" content="Saturday of the Thirty-Fourth Week of Ordinary Time. Everything Catholic in one place, sorted by what you need and where you are.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/style.css?v=5">
 <style>:root{--lit:#2E6B3F;--lit-tint:#EEF5F0}</style>
+<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}</style></noscript>
 </head>
-<body class="page-listen">
+<body class="page-listen" data-base="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead-in">
@@ -25,14 +25,21 @@
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M8 13h24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="13" r="5.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       <span class="brand-word">Koinonia</span>
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
       <a href="../">Today</a>
       <a href="../read/">Read</a>
+      <a href="../watch/">Watch</a>
       <a href="../listen/" aria-current="page">Listen</a>
-      <a href="../ask/">Ask</a>
       <a href="../pray/">Pray</a>
+      <a href="../learn/">Learn</a>
+      <a href="../life/">Life</a>
       <a href="../gather/">Gather</a>
-      <a href="../directory/">Directory</a>
+      <a href="../serve/">Serve</a>
+      <a href="../shop/">Shop</a>
+      <a href="../church/">Church</a>
+      <a href="../near/">Near you</a>
+      <a href="../directory/">Search</a>
     </nav>
   </div>
   <div class="litband" title="Liturgical colour of the day: Green"></div>
@@ -42,12 +49,18 @@
 <section class="page-head">
   <div class="wrap">
     <h1>Listen</h1>
-    <p class="lede">The newest episodes from 16 Catholic podcasts. Press play and keep scrolling. The player sits at the bottom of the screen and remembers where you stopped if you open another page.</p>
+    <p class="lede">The newest episodes from 16 Catholic podcasts, then radio, sacred music and musicians. Press play and keep scrolling. The player stays at the bottom of the screen.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#episodes">New episodes</a>
+      <a href="#listings">All 55 listings</a>
+    </nav>
+    <p class="localbar small" data-localbar hidden>Showing what is in <strong data-country-name></strong> first. <a href="../near/">Change country</a></p>
+
   </div>
 </section>
-<section class="band">
+<section class="band" id="episodes">
   <div class="wrap shows">
-    <article class="show" id="the-bible-in-a-year">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/c/c6354d0d-bd10-4eed-b811-1bb569d46efd/cover.jpg?v=3" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Scripture</p>
@@ -61,7 +74,7 @@
   </button>
   <div class="ep-text">
     <p class="ep-title"><a href="https://bibleinayear.fireside.fm/day-332-2026">Day 332: Barnabas and Paul On Mission (2026)</a></p>
-<p class="ep-meta muted small">19 hours ago, 24:52</p>  </div>
+<p class="ep-meta muted small">15 hours ago, 24:52</p>  </div>
 </li>
 <li class="ep">
   <button class="play" type="button" data-audio="https://dts.podtrac.com/redirect.mp3/aphid.fireside.fm/d/1437767933/c6354d0d-bd10-4eed-b811-1bb569d46efd/3f93070e-579d-4fce-9a8e-ee8e867dd126.mp3" data-title="Day 331: Peter Preaches to the Gentiles (2026)" data-show="The Bible in a Year" data-art="https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/c/c6354d0d-bd10-4eed-b811-1bb569d46efd/cover.jpg?v=3" aria-label="Play Day 331: Peter Preaches to the Gentiles (2026)">
@@ -79,17 +92,9 @@
     <p class="ep-title"><a href="https://bibleinayear.fireside.fm/day-330-2026">Day 330: Saul&#39;s Conversion (2026)</a></p>
 <p class="ep-meta muted small">2 days ago, 20:59</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://dts.podtrac.com/redirect.mp3/aphid.fireside.fm/d/1437767933/c6354d0d-bd10-4eed-b811-1bb569d46efd/414a9e20-6da9-4c23-a9e8-2cb58da94cdc.mp3" data-title="Day 329: The Ethiopian Eunuch (2026)" data-show="The Bible in a Year" data-art="https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/c/c6354d0d-bd10-4eed-b811-1bb569d46efd/cover.jpg?v=3" aria-label="Play Day 329: The Ethiopian Eunuch (2026)">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://bibleinayear.fireside.fm/day-329-2026">Day 329: The Ethiopian Eunuch (2026)</a></p>
-<p class="ep-meta muted small">3 days ago, 21:07</p>  </div>
-</li>
 </ul>
     </article>
-    <article class="show" id="the-catechism-in-a-year">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/c/cdfbae20-3944-4880-bb6c-5860a901b00a/cover.jpg?v=1" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Catechesis</p>
@@ -103,7 +108,7 @@
   </button>
   <div class="ep-text">
     <p class="ep-title"><a href="https://catechisminayear.fireside.fm/day-332-2026">Day 332: Prayer Converts Our Heart (2026)</a></p>
-<p class="ep-meta muted small">19 hours ago, 18:41</p>  </div>
+<p class="ep-meta muted small">15 hours ago, 18:41</p>  </div>
 </li>
 <li class="ep">
   <button class="play" type="button" data-audio="https://dts.podtrac.com/redirect.mp3/aphid.fireside.fm/d/1437767933/cdfbae20-3944-4880-bb6c-5860a901b00a/a097f772-69d6-4b27-b1f1-ab0e0cf3de05.mp3" data-title="Day 331: The Foundations of Prayer (2026)" data-show="The Catechism in a Year" data-art="https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/c/cdfbae20-3944-4880-bb6c-5860a901b00a/cover.jpg?v=1" aria-label="Play Day 331: The Foundations of Prayer (2026)">
@@ -121,17 +126,9 @@
     <p class="ep-title"><a href="https://catechisminayear.fireside.fm/day-330-2026">Day 330: The Revelation of Prayer (2026)</a></p>
 <p class="ep-meta muted small">2 days ago, 21:38</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://dts.podtrac.com/redirect.mp3/aphid.fireside.fm/d/1437767933/cdfbae20-3944-4880-bb6c-5860a901b00a/d97b5f30-0441-45e9-9ede-2919e1a6081b.mp3" data-title="Day 329: The Gift of Prayer (2026)" data-show="The Catechism in a Year" data-art="https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/c/cdfbae20-3944-4880-bb6c-5860a901b00a/cover.jpg?v=1" aria-label="Play Day 329: The Gift of Prayer (2026)">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://catechisminayear.fireside.fm/day-329-2026">Day 329: The Gift of Prayer (2026)</a></p>
-<p class="ep-meta muted small">3 days ago, 21:41</p>  </div>
-</li>
 </ul>
     </article>
-    <article class="show" id="bishop-barrons-sunday-sermons">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://pbcdn1.podbean.com/imglogo/ep-logo/pbblog1224144/o-come-o-come-emmanuel-isnurtfv-square.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Homilies</p>
@@ -145,7 +142,7 @@
   </button>
   <div class="ep-text">
     <p class="ep-title"><a href="https://wordonfire.podbean.com/e/o-come-o-come-emmanuel-1795468356/">O Come, O Come, Emmanuel!</a></p>
-<p class="ep-meta muted small">3 days ago, 14:48</p>  </div>
+<p class="ep-meta muted small">2 days ago, 14:48</p>  </div>
 </li>
 <li class="ep">
   <button class="play" type="button" data-audio="https://mcdn.podbean.com/mf/web/93wuqvapv3b6xkfn/20261113_Feast_of_Christ_the_King_November_22_-_v2_-_Mixed_English_Audio_Master96v0l.mp3" data-title="The King on the Cross" data-show="Bishop Barron&#39;s Sunday Sermons" data-art="https://pbcdn1.podbean.com/imglogo/image-logo/1224144/Bishop_Barrons_Sunday_Sermon_Podcast_2022_bssyd8.jpg" aria-label="Play The King on the Cross">
@@ -163,17 +160,9 @@
     <p class="ep-title"><a href="https://wordonfire.podbean.com/e/growth-requires-risk/">Growth Requires Risk</a></p>
 <p class="ep-meta muted small">Nov 11, 14:30</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://mcdn.podbean.com/mf/web/ky5qgbbm5kj6js8u/20261030_32nd_OT_Nov_8_-_v1_-_Mixed_English_Audio_Master6hu2g.mp3" data-title="Wisdom Is Seeking You Out" data-show="Bishop Barron&#39;s Sunday Sermons" data-art="https://pbcdn1.podbean.com/imglogo/image-logo/1224144/Bishop_Barrons_Sunday_Sermon_Podcast_2022_bssyd8.jpg" aria-label="Play Wisdom Is Seeking You Out">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://wordonfire.podbean.com/e/wisdom-is-seeking-you-out/">Wisdom Is Seeking You Out</a></p>
-<p class="ep-meta muted small">Nov 6, 15:04</p>  </div>
-</li>
 </ul>
     </article>
-    <article class="show" id="the-word-on-fire-show">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://static.libsyn.com/p/assets/4/5/5/7/45572c803260f9f25f2e77a3093c12a1/2203_WOF_show_podcast_copy.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Faith and culture</p>
@@ -205,17 +194,9 @@
     <p class="ep-title"><a href="https://wordonfire.libsyn.com/wof-547-fraud-a-scourge-on-the-common-good">WOF 547: Fraud: a Scourge on the Common Good</a></p>
 <p class="ep-meta muted small">Oct 26, 31:53</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://traffic.libsyn.com/secure/wordonfire/Word_on_Fire_Show_-_546_-_v2_-_Mixed_English_Audio_Master.mp3?dest-id=302449" data-title="WOF 546: Do You Listen to Your Conscience?" data-show="The Word on Fire Show" data-art="https://static.libsyn.com/p/assets/4/5/5/7/45572c803260f9f25f2e77a3093c12a1/2203_WOF_show_podcast_copy.jpg" aria-label="Play WOF 546: Do You Listen to Your Conscience?">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://wordonfire.libsyn.com/wof-546-do-you-listen-to-your-conscience">WOF 546: Do You Listen to Your Conscience?</a></p>
-<p class="ep-meta muted small">Oct 12, 36:49</p>  </div>
-</li>
 </ul>
     </article>
-    <article class="show" id="pints-with-aquinas">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://megaphone-images.spotifycdn.com/podcasts/690fb412-d080-11f0-95d5-2bd7a59460fd/image/4d72a28e532671bf0798760a193c31d6.png?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Philosophy and apologetics</p>
@@ -247,17 +228,9 @@
     <p class="ep-title"><a href="None">Malcolm Guite Ranks the Greatest Novels of All Time | Last Call Ep. 41</a></p>
 <p class="ep-meta muted small">Nov 19, 30:47</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/pfx.vpixl.com/kb0yJ/claritaspod.com/measure/mgln.ai/e/121/traffic.megaphone.fm/BVDWV4176012696.mp3" data-title="We Need to Talk About Trent Horn + a BIG Announcement" data-show="Pints With Aquinas" data-art="https://megaphone-images.spotifycdn.com/podcasts/690fb412-d080-11f0-95d5-2bd7a59460fd/image/4d72a28e532671bf0798760a193c31d6.png?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress" aria-label="Play We Need to Talk About Trent Horn + a BIG Announcement">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="None">We Need to Talk About Trent Horn + a BIG Announcement</a></p>
-<p class="ep-meta muted small">Nov 19, 40:32</p>  </div>
-</li>
 </ul>
     </article>
-    <article class="show" id="the-pillar-podcast">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://substackcdn.com/feed/podcast/228030/post/226253627/45f95b07f57137e59422bfa8150edcaf.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">News</p>
@@ -279,7 +252,7 @@
   </button>
   <div class="ep-text">
     <p class="ep-title"><a href="https://www.pillarcatholic.com/p/ep-286-moving-mountains-running-the">Ep. 286: Moving mountains, running the table, and the ganache</a></p>
-<p class="ep-meta muted small">Nov 20, 1:12:02</p>  </div>
+<p class="ep-meta muted small">Nov 21, 1:12:02</p>  </div>
 </li>
 <li class="ep">
   <button class="play" type="button" data-audio="https://api.substack.com/feed/podcast/224662736/d8653657a7d4d6230a472795bffc8b56.mp3" data-title="Listening in color, with Archbishop Cordileone" data-show="The Pillar Podcast" data-art="https://substackcdn.com/feed/podcast/228030/post/224662736/bc462b76079c0bbf82fee5f87ecc92a9.jpg" aria-label="Play Listening in color, with Archbishop Cordileone">
@@ -289,17 +262,9 @@
     <p class="ep-title"><a href="https://www.pillarcatholic.com/p/listening-in-color-with-archbishop">Listening in color, with Archbishop Cordileone</a></p>
 <p class="ep-meta muted small">Nov 13, 52:06</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://api.substack.com/feed/podcast/224185252/1f83067e385bbac2339d23b9d12e865a.mp3" data-title="Organizing a papal visit, with Yago de la Cierva" data-show="The Pillar Podcast" data-art="https://substackcdn.com/feed/podcast/228030/post/224185252/721a61294fb422444ca3bec48ed3779c.jpg" aria-label="Play Organizing a papal visit, with Yago de la Cierva">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://www.pillarcatholic.com/p/organizing-a-papal-visit-with-yago">Organizing a papal visit, with Yago de la Cierva</a></p>
-<p class="ep-meta muted small">Nov 9, 49:46</p>  </div>
-</li>
 </ul>
     </article>
-    <article class="show" id="gospel-simplicity">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://storage.buzzsprout.com/0363eibdfx1oz7dvykzkabl2o4ma?.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Conversations</p>
@@ -331,17 +296,9 @@
     <p class="ep-title"><a href="None">Tertullian of Carthage: Godfather of Trinitarian Theology or Heretical Subordinationist?</a></p>
 <p class="ep-meta muted small">Nov 21, 23:29</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://www.buzzsprout.com/1497538/episodes/20126088-can-protestants-catholics-and-orthodox-agree-on-justification-dr-gerald-hiestand.mp3" data-title="Can Protestants, Catholics, and Orthodox Agree on Justification? | Dr. Gerald Hiestand" data-show="Gospel Simplicity" data-art="https://storage.buzzsprout.com/0363eibdfx1oz7dvykzkabl2o4ma?.jpg" aria-label="Play Can Protestants, Catholics, and Orthodox Agree on Justification? | Dr. Gerald Hiestand">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="None">Can Protestants, Catholics, and Orthodox Agree on Justification? | Dr. Gerald Hiestand</a></p>
-<p class="ep-meta muted small">Nov 16, 1:04:46</p>  </div>
-</li>
 </ul>
     </article>
-    <article class="show" id="the-thomistic-institute">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://files.cohostpodcasting.com/cohost/1ec23f95-40fe-429d-a0f3-244bca6fbb8f/shows/fedb9eb7-b992-446b-be01-01cd62afd823/episodes/5c86506c-0065-4cbc-b848-ccf75f450de7/8c09f45ee8.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Lectures</p>
@@ -373,17 +330,9 @@
     <p class="ep-title"><a href="https://podcast.thomisticinstitute.org">Fearing Well, All the Way Down - Sr. Anna Wray, O.P.</a></p>
 <p class="ep-meta muted small">3 days ago, 44:47</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://audio.cohostcdn.com/show/fedb9eb7-b992-446b-be01-01cd62afd823/episode/2bea4fcd-b8a7-4567-83d0-bcf6d2d582ea/episode_82dd1790fad9d5cfcdb765d0aea1d80f.mp3" data-title="He That Glories, Let Him Glory in the Lord - Fr. Dominic Verner, O.P." data-show="The Thomistic Institute" data-art="https://files.cohostpodcasting.com/cohost/1ec23f95-40fe-429d-a0f3-244bca6fbb8f/shows/fedb9eb7-b992-446b-be01-01cd62afd823/episodes/2bea4fcd-b8a7-4567-83d0-bcf6d2d582ea/5559b3b573.jpg" aria-label="Play He That Glories, Let Him Glory in the Lord - Fr. Dominic Verner, O.P.">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://podcast.thomisticinstitute.org">He That Glories, Let Him Glory in the Lord - Fr. Dominic Verner, O.P.</a></p>
-<p class="ep-meta muted small">4 days ago, 49:16</p>  </div>
-</li>
 </ul>
     </article>
-    <article class="show" id="godsplaining">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://pbcdn1.podbean.com/imglogo/ep-logo/pbblog15097508/Bonus_119_3_bfr1p.png" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Theology</p>
@@ -397,7 +346,7 @@
   </button>
   <div class="ep-text">
     <p class="ep-title"><a href="https://godsplaining.podbean.com/e/first-sunday-of-advent-god-is-closer-than-you-think/">First Sunday of Advent | God Is Closer Than You Think</a></p>
-<p class="ep-meta muted small">18 hours ago, 35:04</p>  </div>
+<p class="ep-meta muted small">14 hours ago, 35:04</p>  </div>
 </li>
 <li class="ep">
   <button class="play" type="button" data-audio="https://mcdn.podbean.com/mf/web/f8eccey2f9chrd8j/382_-_Can_Catholics_be_Ambitious9gsdk.mp3" data-title="Ambition vs. Holiness: Can You Have Both?" data-show="Godsplaining" data-art="https://pbcdn1.podbean.com/imglogo/ep-logo/pbblog15097508/EP_382bpp78.png" aria-label="Play Ambition vs. Holiness: Can You Have Both?">
@@ -415,17 +364,9 @@
     <p class="ep-title"><a href="https://godsplaining.podbean.com/e/chris-stefanick-on-the-secret-to-lasting-joy/">Chris Stefanick on Why Following Jesus Changes Everything</a></p>
 <p class="ep-meta muted small">5 days ago, 35:47</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://mcdn.podbean.com/mf/web/2cnf8t64bung9kvm/381_-_Martin_Heidegger9esjy.mp3" data-title="Martin Heidegger Explained: Being, Time, and God" data-show="Godsplaining" data-art="https://pbcdn1.podbean.com/imglogo/ep-logo/pbblog15097508/EP_381a2z17.png" aria-label="Play Martin Heidegger Explained: Being, Time, and God">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://godsplaining.podbean.com/e/martin-heidegger-has-technology-made-us-less-human/">Martin Heidegger Explained: Being, Time, and God</a></p>
-<p class="ep-meta muted small">Nov 19, 33:14</p>  </div>
-</li>
 </ul>
     </article>
-    <article class="show" id="clerically-speaking">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://i1.sndcdn.com/avatars-000490313013-akvh8u-original.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Priests in conversation</p>
@@ -455,19 +396,11 @@
   </button>
   <div class="ep-text">
     <p class="ep-title"><a href="https://soundcloud.com/user-931742388/e259-pope-leo-pokemon-pope-francis">E259: Pope Leo / Pokemon / Pope Francis</a></p>
-<p class="ep-meta muted small">Jun 2, 00:56:58</p>  </div>
-</li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://feeds.soundcloud.com/stream/2074817404-user-931742388-e258-democratic-socialism-ahhhhhhhh.mp3" data-title="E258: DEMOCRATIC SOCIALISM! AHHHHHHHH!!!!!!!" data-show="Clerically Speaking" data-art="https://i1.sndcdn.com/avatars-000490313013-akvh8u-original.jpg" aria-label="Play E258: DEMOCRATIC SOCIALISM! AHHHHHHHH!!!!!!!">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://soundcloud.com/user-931742388/e258-democratic-socialism-ahhhhhhhh">E258: DEMOCRATIC SOCIALISM! AHHHHHHHH!!!!!!!</a></p>
-<p class="ep-meta muted small">Apr 9, 00:58:31</p>  </div>
+<p class="ep-meta muted small">Jun 3, 00:56:58</p>  </div>
 </li>
 </ul>
     </article>
-    <article class="show" id="catholic-stuff-you-should-know">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://storage.pinecast.net/podcasts/covers/d7d151bb-faba-490a-bd4e-2c5e01f42ff4/CatholicStuff_logo_1920_R_white.png" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Catechesis</p>
@@ -489,7 +422,7 @@
   </button>
   <div class="ep-text">
     <p class="ep-title"><a href="https://catholicstuffpodcast.com/podcast/2026/11/19/a-road-trip-to-heaven.html">A Road Trip to Heaven</a></p>
-<p class="ep-meta muted small">Nov 19, 00:55:36</p>  </div>
+<p class="ep-meta muted small">Nov 20, 00:55:36</p>  </div>
 </li>
 <li class="ep">
   <button class="play" type="button" data-audio="https://pinecast.com/listen/0523a476-89ad-4cf1-8195-fa0213fed818.mp3?source=rss&amp;ext=asset.mp3" data-title="The Master and his Emissary" data-show="Catholic Stuff You Should Know" data-art="https://storage.pinecast.net/podcasts/covers/d7d151bb-faba-490a-bd4e-2c5e01f42ff4/CatholicStuff_logo_1920_R_white.png" aria-label="Play The Master and his Emissary">
@@ -497,19 +430,11 @@
   </button>
   <div class="ep-text">
     <p class="ep-title"><a href="https://catholicstuffpodcast.com/podcast/2026/11/12/the-master-and-his-emissary.html">The Master and his Emissary</a></p>
-<p class="ep-meta muted small">Nov 12, 00:51:59</p>  </div>
-</li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://pinecast.com/listen/ad93e1dc-8f3e-4d04-be25-bbae78078086.mp3?source=rss&amp;ext=asset.mp3" data-title="Faith, Law and Politics" data-show="Catholic Stuff You Should Know" data-art="https://storage.pinecast.net/podcasts/covers/d7d151bb-faba-490a-bd4e-2c5e01f42ff4/CatholicStuff_logo_1920_R_white.png" aria-label="Play Faith, Law and Politics">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://catholicstuffpodcast.com/podcast/2026/11/05/faith-law-and-politics.html">Faith, Law and Politics</a></p>
-<p class="ep-meta muted small">Nov 5, 01:05:12</p>  </div>
+<p class="ep-meta muted small">Nov 13, 00:51:59</p>  </div>
 </li>
 </ul>
     </article>
-    <article class="show" id="catholic-answers-focus">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://www.catholic.com/images/podcasts/caf_podcast_img_1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Apologetics</p>
@@ -541,17 +466,9 @@
     <p class="ep-title"><a href="https://www.catholic.com/audio/caf/good-news-god-is-father">#534 Good News: God Is Father - Fr. Mark-Mary Ames CFR</a></p>
 <p class="ep-meta muted small">Apr 10</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://dts.podtrac.com/redirect.mp3/cdn.catholic.com/wp-content/uploads/CAF-Karlo-is-belief-in-eucharist-absurd.mp3" data-title="#533 Is Belief in the Eucharist Absurd? - Karlo Broussard" data-show="Catholic Answers Focus" data-art="https://www.catholic.com/images/podcasts/caf_podcast_img_1.jpg" aria-label="Play #533 Is Belief in the Eucharist Absurd? - Karlo Broussard">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://www.catholic.com/audio/caf/is-belief-in-the-eucharist-absurd">#533 Is Belief in the Eucharist Absurd? - Karlo Broussard</a></p>
-<p class="ep-meta muted small">Apr 3</p>  </div>
-</li>
 </ul>
     </article>
-    <article class="show" id="the-catholic-talk-show">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://megaphone-images.spotifycdn.com/podcasts/4384ac72-ffc5-11e8-838c-c30a86564140/image/c764bbea806bd3c180a1224867f93801.png?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Culture</p>
@@ -583,17 +500,9 @@
     <p class="ep-title"><a href="https://catholictalkshow.com/25-funny-things-about-being-a-catholic-priest/">25 Funny Things About Being A Catholic Priest</a></p>
 <p class="ep-meta muted small">Nov 9, 47:32</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://www.podtrac.com/pts/redirect.mp3/traffic.megaphone.fm/FUZ1750994431.mp3" data-title="6 Catholic Miracles Science Can&#39;t Explain (With Fr. Robert Spitzer)" data-show="The Catholic Talk Show" data-art="https://megaphone-images.spotifycdn.com/podcasts/4384ac72-ffc5-11e8-838c-c30a86564140/image/c764bbea806bd3c180a1224867f93801.png?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress" aria-label="Play 6 Catholic Miracles Science Can&#39;t Explain (With Fr. Robert Spitzer)">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://catholictalkshow.com/6-catholic-miracles-science-cant-explain/">6 Catholic Miracles Science Can&#39;t Explain (With Fr. Robert Spitzer)</a></p>
-<p class="ep-meta muted small">Nov 2, 1:10:56</p>  </div>
-</li>
 </ul>
     </article>
-    <article class="show" id="every-knee-shall-bow">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/14291fdc-7ca1-4b7b-88f4-00b524e350c7/cover.jpg?v=3" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Evangelization</p>
@@ -625,17 +534,9 @@
     <p class="ep-title"><a href="https://everykneeshallbow.fireside.fm/365">What Makes a Catholic University Truly Catholic? (with Dr. Roger Nutt)</a></p>
 <p class="ep-meta muted small">Nov 11, 52:12</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://aphid.fireside.fm/d/1437767933/14291fdc-7ca1-4b7b-88f4-00b524e350c7/48fd4238-e7e7-4369-a415-c369970dc622.mp3" data-title="Venite Ad Me: A Wake-Up Call for the Church" data-show="Every Knee Shall Bow" data-art="https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/1/14291fdc-7ca1-4b7b-88f4-00b524e350c7/cover.jpg?v=3" aria-label="Play Venite Ad Me: A Wake-Up Call for the Church">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://everykneeshallbow.fireside.fm/364">Venite Ad Me: A Wake-Up Call for the Church</a></p>
-<p class="ep-meta muted small">Nov 4, 37:31</p>  </div>
-</li>
 </ul>
     </article>
-    <article class="show" id="abiding-together">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://static.libsyn.com/p/assets/4/0/c/5/40c59dc4a6c4ce85/Podcast_Cover_v03.png" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Spiritual life</p>
@@ -667,17 +568,9 @@
     <p class="ep-title"><a href="https://abidingtogether.libsyn.com/s19-e7-sacred-elements-wine">S19 E7 - Sacred Elements: Wine</a></p>
 <p class="ep-meta muted small">Nov 9, 35:08</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://traffic.libsyn.com/secure/abidingtogether/AT_S19_E6_Oil_mixdown.mp3?dest-id=478599" data-title="S19 E6 - Sacred Elements: Oil" data-show="Abiding Together" data-art="https://static.libsyn.com/p/assets/4/0/c/5/40c59dc4a6c4ce85/Podcast_Cover_v03.png" aria-label="Play S19 E6 - Sacred Elements: Oil">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://abidingtogether.libsyn.com/s19-e6-sacred-elements-oil">S19 E6 - Sacred Elements: Oil</a></p>
-<p class="ep-meta muted small">Nov 2, 37:44</p>  </div>
-</li>
 </ul>
     </article>
-    <article class="show" id="restore-the-glory">
+    <article class="show">
       <header class="show-head">
 <img class="show-art" src="https://static.libsyn.com/p/assets/4/4/2/c/442cc88306bab5a7/02-R2.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">        <div>
           <p class="rubric">Healing and wholeness</p>
@@ -709,16 +602,107 @@
     <p class="ep-title"><a href="https://restoretheglorypodcast.libsyn.com/healing-in-women-part-1-w-carrie-schuchts-daunt">Healing in Women (Part 1) w/ Carrie Schuchts Daunt</a></p>
 <p class="ep-meta muted small">Oct 28, 01:01:42</p>  </div>
 </li>
-<li class="ep">
-  <button class="play" type="button" data-audio="https://traffic.libsyn.com/secure/restoretheglorypodcast/RTG_E164_mixdown.mp3?dest-id=1961180" data-title="Restoring Our Image of God" data-show="Restore the Glory" data-art="https://static.libsyn.com/p/assets/4/4/2/c/442cc88306bab5a7/02-R2.jpg" aria-label="Play Restoring Our Image of God">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-  </button>
-  <div class="ep-text">
-    <p class="ep-title"><a href="https://restoretheglorypodcast.libsyn.com/restoring-our-image-of-god">Restoring Our Image of God</a></p>
-<p class="ep-meta muted small">Oct 14, 55:54</p>  </div>
-</li>
 </ul>
     </article>
+  </div>
+</section>
+<section class="band band-tint">
+  <div class="wrap">
+    <div class="shelf" id="listings">
+  <nav class="rail" aria-label="Listen categories">
+    <p class="rubric">In Listen</p>
+    <ul>
+      <li><a href="#podcasts"><span>Podcasts</span><span class="n">21</span></a></li>
+      <li><a href="#radio"><span>Radio</span><span class="n">17</span></a></li>
+      <li><a href="#sacred-music"><span>Sacred music</span><span class="n">11</span></a></li>
+      <li><a href="#music"><span>Catholic musicians</span><span class="n">6</span></a></li>
+    </ul>
+  </nav>
+  <div class="shelf-main">
+    <div class="shelf-filter">
+      <label for="dirq" class="sr-only">Filter the Listen listings</label>
+      <input id="dirq" type="search" placeholder="Filter these 55 listings" data-dir-search autocomplete="off">
+      <p class="small muted" id="dircount" aria-live="polite"></p>
+    </div>
+    <section class="dir-cat" id="podcasts">
+  <h2>Podcasts</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item"><a href="https://bibleinayear.fireside.fm">The Bible in a Year</a><p>Scripture, with Fr. Mike Schmitz, Ascension.</p></li>
+    <li class="dir-item"><a href="https://catechisminayear.fireside.fm">The Catechism in a Year</a><p>Catechesis, with Fr. Mike Schmitz, Ascension.</p></li>
+    <li class="dir-item"><a href="http://www.wordonfire.org/resources/homily/">Bishop Barron&#39;s Sunday Sermons</a><p>Homilies, with Word on Fire.</p></li>
+    <li class="dir-item"><a href="http://wordonfireshow.com">The Word on Fire Show</a><p>Faith and culture, with Bishop Robert Barron.</p></li>
+    <li class="dir-item"><a href="http://pintswithaquinas.com">Pints With Aquinas</a><p>Philosophy and apologetics, with Matt Fradd.</p></li>
+    <li class="dir-item"><a href="https://www.pillarcatholic.com/s/the-pillar-podcast">The Pillar Podcast</a><p>News, with JD Flynn and Ed Condon.</p></li>
+    <li class="dir-item"><a href="https://www.buzzsprout.com/1497538">Gospel Simplicity</a><p>Conversations, with Austin Suggs.</p></li>
+    <li class="dir-item"><a href="https://podcast.thomisticinstitute.org">The Thomistic Institute</a><p>Lectures, with Dominican Friars.</p></li>
+    <li class="dir-item"><a href="https://godsplaining.podbean.com">Godsplaining</a><p>Theology, with Dominican Friars, Province of St. Joseph.</p></li>
+    <li class="dir-item"><a href="https://soundcloud.com/user-931742388">Clerically Speaking</a><p>Priests in conversation, with Fr. Harrison Ayre and Fr. Anthony Jamieson.</p></li>
+    <li class="dir-item"><a href="https://catholicstuffpodcast.com">Catholic Stuff You Should Know</a><p>Catechesis, with J. 10 Initiative.</p></li>
+    <li class="dir-item"><a href="https://www.catholic.com/audio/caf">Catholic Answers Focus</a><p>Apologetics, with Catholic Answers.</p></li>
+    <li class="dir-item"><a href="https://catholictalkshow.com/">The Catholic Talk Show</a><p>Culture, with Ryan Scheel, Ryan DellaCrosse, Fr. Michael Nixon.</p></li>
+    <li class="dir-item"><a href="https://media.ascensionpress.com/everykneeshallbow">Every Knee Shall Bow</a><p>Evangelization, with Ascension.</p></li>
+    <li class="dir-item"><a href="https://www.abidingtogetherpodcast.com/">Abiding Together</a><p>Spiritual life, with Heather Khym, Michelle Benzinger, Sr. Miriam James Heidland.</p></li>
+    <li class="dir-item"><a href="http://restoretheglorypodcast.com">Restore the Glory</a><p>Healing and wholeness, with Jake Khym and Bob Schuchts.</p></li>
+    <li class="dir-item"><a href="https://www.catholic.com/audio/cal">Catholic Answers Live</a><p>Daily call-in radio show answering questions about the faith.</p></li>
+    <li class="dir-item"><a href="https://www.catholic.com/audio/cot">The Counsel of Trent</a><p>Trent Horn&#39;s apologetics podcast from Catholic Answers.</p></li>
+    <li class="dir-item"><a href="https://sqpn.com/podcasts/jimmy-akins-mysterious-world/">Jimmy Akin&#39;s Mysterious World</a><p>Jimmy Akin examines mysteries from the perspectives of faith and reason.</p></li>
+    <li class="dir-item"><a href="https://sqpn.com/">SQPN</a><p>Network of Catholic podcasts on faith and popular culture.</p></li>
+    <li class="dir-item"><a href="https://www.discerninghearts.com/">Discerning Hearts</a><p>Podcasts on prayer and the spiritual life.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="radio">
+  <h2>Radio</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item" data-cc="US"><a href="https://relevantradio.com/">Relevant Radio</a> <span class="place">United States</span><p>Catholic talk radio network across the United States.</p></li>
+    <li class="dir-item"><a href="https://www.ewtn.com/radio">EWTN Radio</a><p>Catholic radio network and programs from EWTN.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://avemariaradio.net/">Ave Maria Radio</a> <span class="place">United States</span><p>Catholic radio based in Ann Arbor, Michigan.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://grnonline.com/">Guadalupe Radio Network</a> <span class="place">United States</span><p>Catholic radio in English and Spanish across the southern United States.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://spiritcatholicradio.com/">Spirit Catholic Radio</a> <span class="place">United States</span><p>Catholic radio network in Nebraska and neighboring states.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://ourcatholicradio.org/">Covenant Network</a> <span class="place">United States</span><p>Catholic radio network based in St. Louis.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://materdeiradio.com/">Mater Dei Radio</a> <span class="place">United States</span><p>Catholic radio in Oregon.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.siriusxm.com/channels/the-catholic-channel">The Catholic Channel</a> <span class="place">United States</span><p>The Archdiocese of New York&#39;s channel on SiriusXM.</p></li>
+    <li class="dir-item"><a href="https://www.radiomaria.org/">Radio Maria</a><p>Worldwide family of Catholic radio stations.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://radiomaria.us/">Radio Maria USA</a> <span class="place">United States</span><p>The American station of the Radio Maria family.</p></li>
+    <li class="dir-item" data-cc="GB"><a href="https://radiomariaengland.uk/">Radio Maria England</a> <span class="place">United Kingdom</span><p>Catholic radio in England.</p></li>
+    <li class="dir-item" data-cc="IE"><a href="https://www.radiomaria.ie/">Radio Maria Ireland</a> <span class="place">Ireland</span><p>Catholic radio in Ireland.</p></li>
+    <li class="dir-item"><a href="https://www.rvasia.org/">Radio Veritas Asia</a><p>Catholic radio and digital media for Asia.</p></li>
+    <li class="dir-item" data-cc="PH"><a href="https://www.veritas846.ph/">Radyo Veritas 846</a> <span class="place">Philippines</span><p>The Catholic radio station of Manila.</p></li>
+    <li class="dir-item" data-cc="DE"><a href="https://www.horeb.org/">Radio Horeb</a> <span class="place">Germany</span><p>German Catholic radio station.</p></li>
+    <li class="dir-item" data-cc="DE"><a href="https://www.domradio.de/">Domradio</a> <span class="place">Germany</span><p>Catholic radio and news from Cologne.</p></li>
+    <li class="dir-item" data-cc="ES"><a href="https://www.cope.es/religion">COPE Religión</a> <span class="place">Spain</span><p>Religion coverage from the radio network of Spain&#39;s bishops.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="sacred-music">
+  <h2>Sacred music</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item" data-cc="US"><a href="https://churchmusicassociation.org/">Church Music Association of America</a> <span class="place">United States</span><p>Chant resources, training and the Sacred Music Colloquium.</p></li>
+    <li class="dir-item"><a href="https://www.ccwatershed.org/">Corpus Christi Watershed</a><p>Free sacred music scores and liturgical resources.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://benedictinstitute.org/">Benedict XVI Institute</a> <span class="place">United States</span><p>Institute for sacred music and divine worship founded by Archbishop Cordileone.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://catholicinstituteofsacredmusic.org/">Catholic Institute of Sacred Music</a> <span class="place">United States</span><p>Graduate institute of sacred music at St. Patrick&#39;s Seminary.</p></li>
+    <li class="dir-item"><a href="https://www.sourceandsummit.com/">Source &amp; Summit</a><p>Missal and digital platform for singing the Mass.</p></li>
+    <li class="dir-item"><a href="https://gregobase.selapa.net/">GregoBase</a><p>Open database of Gregorian chant scores.</p></li>
+    <li class="dir-item"><a href="https://neumz.com/">Neumz</a><p>Recordings of the Gregorian chant repertoire sung by a community of nuns.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.floriani.org/">Floriani</a> <span class="place">United States</span><p>Men&#39;s a cappella ensemble singing sacred music.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.higherword.org/">Higher Word</a> <span class="place">United States</span><p>Orchestra and choir performing sacred music.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.americasfirstcathedral.org/">Basilica Schola Cantorum</a> <span class="place">United States</span><p>Choir of the Baltimore Basilica, America&#39;s first cathedral.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.appaloosafestival.com/">Appaloosa Music Festival</a> <span class="place">United States</span><p>Music festival in Front Royal, Virginia.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="music">
+  <h2>Catholic musicians</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item"><a href="https://www.mattmahermusic.com/">Matt Maher</a><p>Catholic singer and songwriter.</p></li>
+    <li class="dir-item"><a href="https://www.sarahkroger.com/">Sarah Kroger</a><p>Catholic singer, songwriter and worship leader.</p></li>
+    <li class="dir-item"><a href="https://www.thevigilproject.com/">The Vigil Project</a><p>Collective of Catholic musicians making music for prayer.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.hillbillythomists.com/">The Hillbilly Thomists</a> <span class="place">United States</span><p>Bluegrass band of Dominican friars.</p></li>
+    <li class="dir-item"><a href="https://johnmichaeltalbot.com/">John Michael Talbot</a><p>Catholic musician and founder of the Brothers and Sisters of Charity.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.ocp.org/">OCP</a> <span class="place">United States</span><p>Publisher of liturgical music and worship resources.</p></li>
+  </ul>
+</section>
+
+  </div>
+</div>
+
   </div>
 </section>
 </main>
@@ -728,17 +712,18 @@
     <div>
       <p class="footer-brand">Koinonia</p>
       <p class="footer-greek" lang="grc">κοινωνία, fellowship, communion</p>
-      <p class="muted small">A Catholic home on the web, kept by the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>. Updated 10:47 PM ET, November 28.</p>
+      <p class="muted small">The Catholic home base, kept by the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="../about/">About Koinonia</a>
+      <a href="../about/#standard">What we list, and what we do not</a>
       <a href="../about/#sources">Sources and how this works</a>
-      <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest a resource</a>
+      <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest something we are missing</a>
       <a href="../read/feed.xml">RSS</a>
       <a href="#" class="desktop-toggle" data-desktop-toggle>View desktop version</a>
     </nav>
   </div>
-  <p class="wrap colophon small muted">In illo uno unum. Inclusion in Koinonia is not an endorsement of every view a source publishes. © 2026 Likoudis Legacy Foundation.</p>
+  <p class="wrap colophon small muted">In illo uno unum. © 2026 Likoudis Legacy Foundation.</p>
 </footer>
 
 <div class="player" id="player" hidden>
@@ -749,6 +734,6 @@
     <button class="player-close" id="playerClose" aria-label="Close player">×</button>
   </div>
 </div>
-<script src="../assets/app.js?v=3" defer></script>
+<script src="../assets/app.js?v=5" defer></script>
 </body>
 </html>

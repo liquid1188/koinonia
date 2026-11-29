@@ -1,6 +1,5 @@
 {% macro story(i, ago, big=false) %}
 <article class="story{% if big %} story-big{% endif %}">
-  {% if big and i.image %}<a class="story-img" href="{{ i.link }}" tabindex="-1" aria-hidden="true"><img src="{{ i.image }}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>{% endif %}
   <p class="rubric">{{ i.source }}{% if i.date %}<span class="when">{{ ago(i.date) }}</span>{% endif %}</p>
   <h3 class="story-title"><a href="{{ i.link }}">{{ i.title }}</a></h3>
   {% if i.summary %}<p class="story-sum">{{ i.summary }}</p>{% endif %}
@@ -21,6 +20,10 @@
 </li>
 {% endmacro %}
 
+{% macro video(v, ago, views) %}
+<li><p class="rubric">{{ v.source }}<span class="when">{{ ago(v.date) }}{% if v.views %}, {{ views(v.views) }}{% endif %}</span></p><a href="{{ v.link }}">{{ v.title }}</a></li>
+{% endmacro %}
+
 {% macro askbox(base, compact=false) %}
 <form class="ask{% if compact %} ask-compact{% endif %}" data-ask action="https://www.magisterium.com/" target="_blank">
   <label for="askq" class="ask-label">Ask what the Church teaches</label>
@@ -30,4 +33,46 @@
   </div>
   <p class="ask-note small muted" data-ask-note>Opens Magisterium AI, which answers from Church documents with citations. Your question is copied so you can paste it there.</p>
 </form>
+{% endmacro %}
+
+{# Every entry in a section, category by category. Entries tied to a place carry data-cc so the page can lift local ones to the top. #}
+{% macro catalog(sec, skip=[]) %}
+{% for cat in sec.cats if cat.entries and cat.id not in skip %}
+<section class="dir-cat" id="{{ cat.id }}">
+  <h2>{{ cat.label }}</h2>
+  <ul class="dir-list" data-local-list>
+    {% for e in cat.entries %}
+    <li class="dir-item"{% if e.cc %} data-cc="{{ e.cc | join(' ') }}"{% endif %}><a href="{{ e.url }}">{{ e.name }}</a>{% if e.places %} <span class="place">{{ e.places }}</span>{% endif %}<p>{{ e.desc }}</p></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endmacro %}
+
+{# A section's listings with a rail of its categories and a filter box. #}
+{% macro shelf(sec, filter=true) %}
+<div class="shelf" id="listings">
+  <nav class="rail" aria-label="{{ sec.label }} categories">
+    <p class="rubric">In {{ sec.label }}</p>
+    <ul>
+      {% for cat in sec.cats if cat.entries %}
+      <li><a href="#{{ cat.id }}"><span>{{ cat.label }}</span><span class="n">{{ cat.entries | length }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="shelf-main">
+    {% if filter %}
+    <div class="shelf-filter">
+      <label for="dirq" class="sr-only">Filter the {{ sec.label }} listings</label>
+      <input id="dirq" type="search" placeholder="Filter these {{ sec.count }} listings" data-dir-search autocomplete="off">
+      <p class="small muted" id="dircount" aria-live="polite"></p>
+    </div>
+    {% endif %}
+    {{ catalog(sec) }}
+  </div>
+</div>
+{% endmacro %}
+
+{% macro localbar(base) %}
+<p class="localbar small" data-localbar hidden>Showing what is in <strong data-country-name></strong> first. <a href="{{ base }}near/">Change country</a></p>
 {% endmacro %}

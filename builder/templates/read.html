@@ -1,57 +1,56 @@
 {% extends "base.html" %}
-{% from "macros.html" import story %}
-{% block description %}New writing from Catholic Substacks, journals and news outlets, gathered in one place and updated through the day.{% endblock %}
+{% from "macros.html" import story, shelf, localbar %}
+{% block description %}New writing from Catholic Substacks, journals and news outlets, with the publishers and booksellers behind Catholic books.{% endblock %}
 {% block main %}
 <section class="page-head">
   <div class="wrap">
     <h1>Read</h1>
-    <p class="lede">New writing from {{ substacks | length }} Catholic Substacks, the major journals of opinion, and the Catholic press. The newest pieces come first; everything links to the writer's own site.</p>
-    <nav class="jump" aria-label="On this page"><a href="#substacks">Substacks</a><a href="#journals">Journals</a><a href="#news">News</a><a href="#writers">Writers we follow</a></nav>
+    <p class="lede">{{ sec.lede }}</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#latest-substacks">New on Substack</a><a href="#latest-journals">New in the journals</a><a href="#latest-news">Latest news</a>
+      <a href="#listings">All {{ sec.count }} listings</a>
+    </nav>
+    {{ localbar(base) }}
   </div>
 </section>
 
-<section class="band" id="substacks">
+<section class="band" id="latest-substacks">
   <div class="wrap">
-    <div class="band-head"><h2>From Catholic Substacks</h2></div>
+    <div class="band-head"><h2>New on Substack</h2></div>
     <div class="filter" data-filter="substack-list">
       <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
       {% for s in substacks %}<button type="button" class="chip" aria-pressed="false" data-value="{{ s.name }}">{{ s.name }}</button>{% endfor %}
     </div>
     <div class="story-list" id="substack-list">
-      {% for i in substack_items[:60] %}<div data-source="{{ i.source }}">{{ story(i, ago) }}</div>{% endfor %}
+      {% for i in substack_items[:30] %}<div data-source="{{ i.source }}">{{ story(i, ago) }}</div>{% endfor %}
     </div>
   </div>
 </section>
 
-<section class="band band-tint" id="journals">
+<section class="band band-tint" id="latest-journals">
   <div class="wrap">
-    <div class="band-head"><h2>From the journals</h2></div>
+    <div class="band-head"><h2>New in the journals</h2></div>
     <div class="story-list">
-      {% for i in journal_items[:24] %}{{ story(i, ago) }}{% endfor %}
+      {% for i in journal_items[:12] %}{{ story(i, ago) }}{% endfor %}
     </div>
   </div>
 </section>
 
-<section class="band" id="news">
+<section class="band" id="latest-news">
   <div class="wrap">
-    <div class="band-head"><h2>From the Catholic press</h2></div>
+    <div class="band-head"><h2>Latest news</h2></div>
     <ul class="headlines headlines-wide">
-      {% for i in news[:48] %}
-      <li><p class="rubric">{{ i.source }}<span class="when">{{ ago(i.date) }}</span></p><a href="{{ i.link }}">{{ i.title }}</a>{% if i.summary %}<p class="story-sum">{{ i.summary }}</p>{% endif %}</li>
+      {% for i in news[:24] %}
+      <li><p class="rubric">{{ i.source }}<span class="when">{{ ago(i.date) }}</span></p><a href="{{ i.link }}">{{ i.title }}</a></li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
-<section class="band band-tint" id="writers">
+<section class="band band-tint">
   <div class="wrap">
-    <div class="band-head"><h2>Writers we follow</h2></div>
-    <ul class="writers">
-      {% for s in substacks %}
-      <li><a href="{{ s.site }}">{{ s.name }}</a><span>{{ s.note }}</span></li>
-      {% endfor %}
-    </ul>
-    <p class="muted small">Know a Catholic writer who belongs here? <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest them</a>.</p>
+    {{ shelf(sec) }}
+    <p class="muted small">Know a Catholic writer or publisher who belongs here? <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest them</a>.</p>
   </div>
 </section>
 {% endblock %}

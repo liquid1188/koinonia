@@ -1,33 +1,37 @@
 {% extends "base.html" %}
-{% block description %}A directory of Catholic universities, publishers, journals, news outlets, apostolates and communities, each described in a sentence.{% endblock %}
+{% block description %}Search all {{ total }} Catholic sites, apps, groups, publishers, schools, charities and shops listed on Koinonia.{% endblock %}
 {% block main %}
 <section class="page-head">
   <div class="wrap">
-    <h1>Directory</h1>
-    <p class="lede">{{ directory | length }} places to know in the Catholic world online, from the Holy See to a schola in Baltimore. Search by name or by what you are looking for.</p>
+    <h1>Search everything</h1>
+    <p class="lede">All {{ total }} listings in one place. Type a name, a need or a country.</p>
     <div class="dir-search">
-      <label for="dirq" class="sr-only">Search the directory</label>
-      <input id="dirq" type="search" placeholder="Try chant, Thomism, dating, Benedictine" data-dir-search>
+      <label for="dirq" class="sr-only">Search Koinonia</label>
+      <input id="dirq" type="search" placeholder="Try marriage, Philippines, rosary or jobs" name="q" data-dir-search autocomplete="off">
       <p class="small muted" id="dircount" aria-live="polite"></p>
     </div>
-    <nav class="jump" aria-label="Categories">
-      {% for c in cats %}<a href="#{{ c | lower | replace(' ', '-') }}">{{ c }}</a>{% endfor %}
-    </nav>
+    {% import "macros.html" as m %}
+    {{ m.localbar(base) }}
   </div>
 </section>
 <section class="band">
   <div class="wrap">
-    {% for c in cats %}
-    <section class="dir-cat" id="{{ c | lower | replace(' ', '-') }}">
-      <h2>{{ c }}</h2>
-      <ul class="dir-list">
-        {% for e in directory if e.cat == c %}
-        <li class="dir-item"><a href="{{ e.url }}">{{ e.name }}</a><p>{{ e.desc }}</p></li>
-        {% endfor %}
-      </ul>
-    </section>
+    {% for sec in sections %}
+    <div class="dir-sec" data-dir-sec>
+      <h2 class="dir-sec-name"><a href="{{ base }}{{ sec.id }}/">{{ sec.label }}</a></h2>
+      {% for cat in sec.cats if cat.entries %}
+      <section class="dir-cat">
+        <h3>{{ cat.label }}</h3>
+        <ul class="dir-list" data-local-list>
+          {% for e in cat.entries %}
+          <li class="dir-item"{% if e.cc %} data-cc="{{ e.cc | join(' ') }}"{% endif %}><a href="{{ e.url }}">{{ e.name }}</a>{% if e.places %} <span class="place">{{ e.places }}</span>{% endif %}<p>{{ e.desc }}</p></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
     {% endfor %}
-    <p class="muted small">Missing something, or found a broken link? <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Tell us</a>.</p>
+    <p class="muted small">Looking for a diocese? See <a href="{{ base }}near/">Near you</a>, which lists {{ dioceses }} of them by country.</p>
   </div>
 </section>
 {% endblock %}

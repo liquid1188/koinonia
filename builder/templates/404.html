@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap narrow">
+    <h1>That page is not here</h1>
+    <p class="lede">The link may be old, or the address may have a typo. Search for what you wanted, or start from one of the rooms.</p>
+    <form class="find" action="{{ base }}directory/" method="get" role="search">
+      <label class="sr-only" for="findq">Search Koinonia</label>
+      <input id="findq" name="q" type="search" placeholder="Search for anything Catholic" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <ul class="tiles">
+      {% for s in sections %}
+      <li><a class="tile" href="{{ base }}{{ s.id }}/"><span class="tile-name">{{ s.label }}</span><span class="tile-count">{{ s.count }} listed</span><span class="tile-blurb">{{ s.blurb }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

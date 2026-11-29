@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "macros.html" import shelf, localbar, askbox %}
+{% block description %}{{ sec.lede }}{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ sec.label }}</h1>
+    <p class="lede">{{ sec.lede }}</p>
+    {% if sec.note %}<p class="caution">{{ sec.note }}</p>{% endif %}
+    {{ localbar(base) }}
+  </div>
+</section>
+{% if sec.id == 'learn' %}
+<section class="band band-ask">
+  <div class="wrap split">
+    <a class="feature" href="{{ base }}learn/becoming-catholic/">
+      <p class="rubric">A Koinonia guide</p>
+      <h2>Becoming Catholic</h2>
+      <p>Who the process is for, each step from the first question to the Easter Vigil, what it asks of you, and how to find a parish this week.</p>
+      <p class="feature-go">Read the guide</p>
+    </a>
+    <div>
+      {{ askbox(base, compact=true) }}
+      <p class="small"><a href="{{ base }}ask/">More on asking, and the sources to read for yourself</a></p>
+    </div>
+  </div>
+</section>
+{% endif %}
+<section class="band">
+  <div class="wrap">
+    {{ shelf(sec) }}
+    <p class="muted small">Something missing, or a link that no longer works? <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Tell us</a>.</p>
+  </div>
+</section>
+{% endblock %}

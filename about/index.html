@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About | Koinonia, a Catholic home on the web</title>
-<meta name="description" content="Today's liturgy, the best Catholic writing and podcasts, a guide to the Church's teaching, prayer, and a directory of Catholic institutions, gathered in one place and updated through the day.">
+<title>About | Koinonia, the Catholic home base</title>
+<meta name="description" content="Everything Catholic in one place: today's liturgy, news and writing, video, podcasts, prayer, guides for every stage of life, and the Church near you in 189 countries.">
 <meta name="theme-color" content="#2E6B3F">
-<link rel="canonical" href="https://liquid1188.github.io/koinonia/about/">
-<meta property="og:title" content="Koinonia, a Catholic home on the web">
-<meta property="og:description" content="Saturday of the Thirty-Fourth Week of Ordinary Time. Today's readings, writing, podcasts and prayer, gathered for Catholics.">
+<meta property="og:title" content="Koinonia, the Catholic home base">
+<meta property="og:description" content="Saturday of the Thirty-Fourth Week of Ordinary Time. Everything Catholic in one place, sorted by what you need and where you are.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/style.css?v=5">
 <style>:root{--lit:#2E6B3F;--lit-tint:#EEF5F0}</style>
+<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}</style></noscript>
 </head>
-<body class="page-about">
+<body class="page-about" data-base="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead-in">
@@ -25,14 +25,21 @@
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M8 13h24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="13" r="5.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       <span class="brand-word">Koinonia</span>
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
       <a href="../">Today</a>
       <a href="../read/">Read</a>
+      <a href="../watch/">Watch</a>
       <a href="../listen/">Listen</a>
-      <a href="../ask/">Ask</a>
       <a href="../pray/">Pray</a>
+      <a href="../learn/">Learn</a>
+      <a href="../life/">Life</a>
       <a href="../gather/">Gather</a>
-      <a href="../directory/">Directory</a>
+      <a href="../serve/">Serve</a>
+      <a href="../shop/">Shop</a>
+      <a href="../church/">Church</a>
+      <a href="../near/">Near you</a>
+      <a href="../directory/">Search</a>
     </nav>
   </div>
   <div class="litband" title="Liturgical colour of the day: Green"></div>
@@ -42,68 +49,98 @@
 <section class="page-head">
   <div class="wrap narrow">
     <h1>About Koinonia</h1>
-    <p class="lede">Koinonia, from the Greek κοινωνία, means fellowship and communion: the bond that makes many believers one Body in Christ. This site is a small attempt to give that bond a home on the web.</p>
+    <p class="lede">Koinonia, from the Greek κοινωνία, means fellowship and communion, the bond that makes many believers one Body in Christ. This site is a home base for everything Catholic, sorted so you can find what you need and what is near you.</p>
   </div>
 </section>
 <section class="band">
   <div class="wrap narrow prose">
     <h2>What it is for</h2>
-    <p>Catholic life online is scattered across hundreds of Substacks, podcasts, journals, apps and forums. Koinonia gathers the best of it around the one thing every Catholic shares, the liturgical day, so you can open one page each morning and find the readings, something worth reading, something worth hearing, an answer to a question, and other people to talk with.</p>
-    <h2>What it is not</h2>
-    <p>It is not a news outlet and it does not publish its own opinion. Every story, essay and episode links to the person who made it. Sources come from across the Church, and including one is not an endorsement of every view it publishes.</p>
+    <p>Catholic life online is scattered across thousands of sites, apps, channels, groups and shops. Koinonia gathers them in one place. It opens on the liturgical day, then leads to ten rooms: Read, Watch, Listen, Pray, Learn, Life, Gather, Serve, Shop and Church. It lists 617 places today, along with 3057 dioceses in 189 countries.</p>
+    <p>It is not a social network and it is not a video platform. It does not publish its own opinion. Every story, episode, video and listing links to the people who made it.</p>
+
+    <h2 id="standard">What we list, and what we do not</h2>
+    <p>Koinonia lists what is Catholic and in line with the Magisterium. That is a wide field. It takes in news, scholarship, devotion, family life, charity, art, food and business, from many countries and from both the Latin Church and the Eastern Catholic Churches.</p>
+    <p>We do not list work that promotes dissent from Church teaching or resistance to the Pope and the bishops in communion with him. A love of tradition in liturgy, art or music is welcome here. Rejecting the Church's living teaching authority is not. A listing means the work is useful and Catholic. It does not mean Koinonia agrees with every word its authors have published.</p>
+    <p>If you think something listed here does not belong, or something missing does, <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">tell us</a>.</p>
+
+    <h2>How Near you works</h2>
+    <p>Your device knows its time zone, and from that Koinonia guesses your country. It then lifts listings from your country to the top of each page and links you to your country's dioceses. The guess is made on your device and stays there. Nothing is sent to us. You can change or clear your country on the <a href="../near/">Near you</a> page.</p>
+
     <h2 id="sources">How it works</h2>
-    <p>Every few hours Koinonia reads the public feeds of 27 publications and 16 podcasts, checks the Roman calendar for the coming week, and rebuilds these pages. If a source is unreachable, its last good copy stays up until it returns. No analytics or tracking scripts run here, and the only thing stored on your device is your own list of intentions and where you stopped in a podcast.</p>
+    <p>Every three hours a program reads the public feeds of 25 publications, 16 podcasts and 23 video channels, checks the Roman calendar for the coming week, and rebuilds these pages. If a source cannot be reached, its last good copy stays up. Lists of dioceses, bishops' conferences and universities come from <a href="https://www.wikidata.org/">Wikidata</a>, an open database, and have gaps in some countries. The daily calendar comes from the <a href="http://calapi.inadiutorium.cz/">Church Calendar API</a> and the saint of the day from Franciscan Media.</p>
+    <p>No analytics or tracking scripts run here. The only things kept on your device are your country, your list of intentions and your place in a podcast.</p>
     <table class="status">
-      <caption class="sr-only">Sources and their status</caption>
+      <caption class="sr-only">Feeds and their status</caption>
       <thead><tr><th scope="col">Source</th><th scope="col">Kind</th><th scope="col">Items</th></tr></thead>
       <tbody>
-        <tr><td>The Pillar</td><td>Substack</td><td>8</td></tr>
-        <tr><td>Where Peter Is</td><td>Substack</td><td>8</td></tr>
-        <tr><td>Tradition &amp; Renewal</td><td>Substack</td><td>8</td></tr>
-        <tr><td>The Lamp</td><td>Substack</td><td>8</td></tr>
-        <tr><td>Matt Fradd&#39;s Terrifying Ruminations</td><td>Substack</td><td>8</td></tr>
-        <tr><td>The Scandal of Reading</td><td>Substack</td><td>8</td></tr>
-        <tr><td>SDG&#39;s Dailies &amp; Sundays</td><td>Substack</td><td>8</td></tr>
-        <tr><td>Other Feminisms</td><td>Substack</td><td>8</td></tr>
-        <tr><td>Third Space</td><td>Substack</td><td>8</td></tr>
-        <tr><td>The Social Catholic</td><td>Substack</td><td>8</td></tr>
-        <tr><td>Chris Damian writes</td><td>Substack</td><td>8</td></tr>
-        <tr><td>Brett Salkeld</td><td>Substack</td><td>8</td></tr>
-        <tr><td>Catholic Manhood</td><td>Substack</td><td>8</td></tr>
-        <tr><td>Catholic Conversations with TCA</td><td>Substack</td><td>8</td></tr>
-        <tr><td>Vatican News</td><td>News</td><td>8</td></tr>
-        <tr><td>EWTN News</td><td>News</td><td>8</td></tr>
-        <tr><td>OSV News</td><td>News</td><td>8</td></tr>
-        <tr><td>Crux</td><td>News</td><td>8</td></tr>
-        <tr><td>National Catholic Reporter</td><td>News</td><td>8</td></tr>
-        <tr><td>Catholic World Report</td><td>News</td><td>8</td></tr>
-        <tr><td>Angelus</td><td>News</td><td>8</td></tr>
-        <tr><td>Aleteia</td><td>News</td><td>8</td></tr>
-        <tr><td>First Things</td><td>Journal</td><td>8</td></tr>
-        <tr><td>America</td><td>Journal</td><td>8</td></tr>
-        <tr><td>Commonweal</td><td>Journal</td><td>8</td></tr>
-        <tr><td>The Catholic Thing</td><td>Journal</td><td>8</td></tr>
-        <tr><td>Word on Fire</td><td>Journal</td><td>8</td></tr>
-        <tr><td>The Bible in a Year</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>The Catechism in a Year</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>Bishop Barron&#39;s Sunday Sermons</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>The Word on Fire Show</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>Pints With Aquinas</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>The Pillar Podcast</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>Gospel Simplicity</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>The Thomistic Institute</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>Godsplaining</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>Clerically Speaking</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>Catholic Stuff You Should Know</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>Catholic Answers Focus</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>The Catholic Talk Show</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>Every Knee Shall Bow</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>Abiding Together</td><td>Podcast</td><td>12</td></tr>
-        <tr><td>Restore the Glory</td><td>Podcast</td><td>12</td></tr>
+        <tr><td>The Pillar</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Where Peter Is</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Tradition &amp; Renewal</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>The Lamp</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Matt Fradd&#39;s Terrifying Ruminations</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>The Scandal of Reading</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>SDG&#39;s Dailies &amp; Sundays</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Other Feminisms</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Third Space</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>The Social Catholic</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Chris Damian writes</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Brett Salkeld</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Catholic Manhood</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Catholic Conversations with TCA</td><td>Substack</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Vatican News</td><td>News</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>EWTN News</td><td>News</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>OSV News</td><td>News</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Crux</td><td>News</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Catholic World Report</td><td>News</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Angelus</td><td>News</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Aleteia</td><td>News</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>First Things</td><td>Journal</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>America</td><td>Journal</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>The Catholic Thing</td><td>Journal</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Word on Fire</td><td>Journal</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>The Bible in a Year</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>The Catechism in a Year</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Bishop Barron&#39;s Sunday Sermons</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>The Word on Fire Show</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Pints With Aquinas</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>The Pillar Podcast</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Gospel Simplicity</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>The Thomistic Institute</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Godsplaining</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Clerically Speaking</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Catholic Stuff You Should Know</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Catholic Answers Focus</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>The Catholic Talk Show</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Every Knee Shall Bow</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Abiding Together</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Restore the Glory</td><td>Podcast</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Bishop Robert Barron</td><td>Video</td><td>13 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Ascension Presents</td><td>Video</td><td>9 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Pints With Aquinas</td><td>Video</td><td>7 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Breaking In The Habit</td><td>Video</td><td>5 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Vatican News</td><td>Video</td><td>15 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>The Thomistic Institute</td><td>Video</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Gospel Simplicity</td><td>Video</td><td>13 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Reason &amp; Theology</td><td>Video</td><td>11 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>The Counsel of Trent</td><td>Video</td><td>15 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Shameless Popery</td><td>Video</td><td>3 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Divine Mercy</td><td>Video</td><td>15 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Hallow</td><td>Video</td><td>4 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Catholic Productions</td><td>Video</td><td>15 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Augustine Institute</td><td>Video</td><td>14 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>FOCUS</td><td>Video</td><td>0 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Real Life Catholic</td><td>Video</td><td>6 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>The Catholic Talk Show</td><td>Video</td><td>7 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Jimmy Akin</td><td>Video</td><td>15 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Godsplaining</td><td>Video</td><td>5 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Salt + Light Media</td><td>Video</td><td>8 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>Shalom World</td><td>Video</td><td>12 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>St. Paul Center</td><td>Video</td><td>2 <span class="muted">(saved copy)</span></td></tr>
+        <tr><td>EWTN</td><td>Video</td><td>4 <span class="muted">(saved copy)</span></td></tr>
       </tbody>
     </table>
     <h2>Who keeps it</h2>
-    <p>Koinonia is an initiative of the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>, a Catholic research institute in Baltimore devoted to the unity of the Churches, East and West, in the tradition of the apologist James Likoudis. Suggestions for writers, podcasts and institutions are welcome on the <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">forum</a>.</p>
+    <p>Koinonia is an initiative of the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>, a Catholic research institute in Baltimore devoted to the unity of the Churches, East and West, in the tradition of the apologist James Likoudis.</p>
   </div>
 </section>
 </main>
@@ -113,17 +150,18 @@
     <div>
       <p class="footer-brand">Koinonia</p>
       <p class="footer-greek" lang="grc">κοινωνία, fellowship, communion</p>
-      <p class="muted small">A Catholic home on the web, kept by the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>. Updated 10:47 PM ET, November 28.</p>
+      <p class="muted small">The Catholic home base, kept by the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>. Updated 11:58 PM ET, November 28.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="../about/">About Koinonia</a>
+      <a href="../about/#standard">What we list, and what we do not</a>
       <a href="../about/#sources">Sources and how this works</a>
-      <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest a resource</a>
+      <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest something we are missing</a>
       <a href="../read/feed.xml">RSS</a>
       <a href="#" class="desktop-toggle" data-desktop-toggle>View desktop version</a>
     </nav>
   </div>
-  <p class="wrap colophon small muted">In illo uno unum. Inclusion in Koinonia is not an endorsement of every view a source publishes. © 2026 Likoudis Legacy Foundation.</p>
+  <p class="wrap colophon small muted">In illo uno unum. © 2026 Likoudis Legacy Foundation.</p>
 </footer>
 
 <div class="player" id="player" hidden>
@@ -134,6 +172,6 @@
     <button class="player-close" id="playerClose" aria-label="Close player">×</button>
   </div>
 </div>
-<script src="../assets/app.js?v=3" defer></script>
+<script src="../assets/app.js?v=5" defer></script>
 </body>
 </html>

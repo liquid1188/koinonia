@@ -1,0 +1,165 @@
+[
+ {
+  "name": "Bishop Robert Barron",
+  "handle": "BishopBarron",
+  "id": "UCcMjLgeWNwqL2LBGS-iPb1A",
+  "desc": "Homilies, commentary and interviews from Bishop Robert Barron.",
+  "cc": []
+ },
+ {
+  "name": "Ascension Presents",
+  "handle": "AscensionPresents",
+  "id": "UCVdGX3N-WIJ5nUvklBTNhAw",
+  "desc": "Fr. Mike Schmitz and other Ascension presenters on living the faith.",
+  "cc": []
+ },
+ {
+  "name": "Pints With Aquinas",
+  "handle": "pintswithaquinas",
+  "id": "UClh4JeqYB1QN6f1h_bzmEng",
+  "desc": "Matt Fradd's long-form conversations, the Pints With Aquinas show.",
+  "cc": []
+ },
+ {
+  "name": "Breaking In The Habit",
+  "handle": "BreakingInTheHabit",
+  "id": "UCDcdVPVsJRxAVKq4vY0NYeg",
+  "desc": "Fr. Casey Cole, a Franciscan friar, on faith and religious life.",
+  "cc": []
+ },
+ {
+  "name": "Vatican News",
+  "handle": "VaticanNews",
+  "id": "UC7E-LYc1wivk33iyt5bR5zQ",
+  "desc": "The Pope's Masses, audiences and travels from Vatican Media.",
+  "cc": []
+ },
+ {
+  "name": "The Thomistic Institute",
+  "handle": "ThomisticInstitute",
+  "id": "UCd55APptap1Ve7Jwqa8OcBA",
+  "desc": "Lectures and Aquinas 101 from the Dominican friars.",
+  "cc": []
+ },
+ {
+  "name": "Gospel Simplicity",
+  "handle": "GospelSimplicity",
+  "id": "UCfQKDYGkX3nZ7Q9cAc-4rdg",
+  "desc": "Austin Suggs in conversation with Christian scholars and pastors.",
+  "cc": []
+ },
+ {
+  "name": "Reason & Theology",
+  "handle": "ReasonandTheology",
+  "id": "UCIb66r10lMqrN9aIqmI_kBQ",
+  "desc": "Michael Lofton on theology and the Magisterium.",
+  "cc": []
+ },
+ {
+  "name": "The Counsel of Trent",
+  "handle": "TheCounselofTrent",
+  "id": "UCvySGkfy1W8fda287KMj2CA",
+  "desc": "Trent Horn's apologetics from Catholic Answers.",
+  "cc": []
+ },
+ {
+  "name": "Shameless Popery",
+  "handle": "shamelesspopery",
+  "id": "UCDjjcYcw4wsrpmXc0vRRChw",
+  "desc": "Joe Heschmeyer's apologetics from Catholic Answers.",
+  "cc": []
+ },
+ {
+  "name": "Divine Mercy",
+  "handle": "DivineMercy_Official",
+  "id": "UC-z10o42s5ZsZ-RTID7ZOZw",
+  "desc": "The Marian Fathers, with Fr. Chris Alar's talks.",
+  "cc": []
+ },
+ {
+  "name": "Hallow",
+  "handle": "hallowapp",
+  "id": "UCE--zo9X3FqtS9k1HpJLQ3A",
+  "desc": "Prayers, reflections and music from the Hallow app.",
+  "cc": []
+ },
+ {
+  "name": "Catholic Productions",
+  "handle": "CatholicProductions",
+  "id": "UCONSMaVH6PuXBKQ00aPANpQ",
+  "desc": "Dr. Brant Pitre on Scripture and the Mass readings.",
+  "cc": []
+ },
+ {
+  "name": "Augustine Institute",
+  "handle": "AugustineInstitute",
+  "id": "UCViR8Uk46_06QjqkTNlVu2Q",
+  "desc": "Studies, talks and series from the Augustine Institute.",
+  "cc": []
+ },
+ {
+  "name": "FOCUS",
+  "handle": "FOCUSCatholic",
+  "id": "UCmJTXhjB9h83BjuLjehW_Bw",
+  "desc": "Talks from SEEK and from FOCUS missionaries.",
+  "cc": []
+ },
+ {
+  "name": "Real Life Catholic",
+  "handle": "RealLifeCatholic",
+  "id": "UC9Gin8zVjjzywF_sW9fkODA",
+  "desc": "Chris Stefanick on living the faith with confidence.",
+  "cc": []
+ },
+ {
+  "name": "The Catholic Talk Show",
+  "handle": "CatholicTalkShow",
+  "id": "UClYN3WXAFPr0FDHUaLx1g0Q",
+  "desc": "Conversation and humor on Catholic life and history.",
+  "cc": []
+ },
+ {
+  "name": "Jimmy Akin",
+  "handle": "JimmyAkin",
+  "id": "UCX430kXiW2whSzf5BG3hLpQ",
+  "desc": "Jimmy Akin on apologetics, Scripture and mysteries.",
+  "cc": []
+ },
+ {
+  "name": "Godsplaining",
+  "handle": "godsplaining",
+  "id": "UCzXa92qDrWhOJ7AbUsQYZsQ",
+  "desc": "Dominican friars on the faith and the intellectual life.",
+  "cc": []
+ },
+ {
+  "name": "Salt + Light Media",
+  "handle": "saltandlightmedia",
+  "id": "UCCXCw4PeDbuezlKDTJ5hWAg",
+  "desc": "Programs and coverage from Canada's Catholic network.",
+  "cc": [
+   "CA"
+  ]
+ },
+ {
+  "name": "Shalom World",
+  "handle": "ShalomWorld",
+  "id": "UCqqKFLZ_BarN-Vu4CZR-wtg",
+  "desc": "Programs from the Shalom World television channel.",
+  "cc": []
+ },
+ {
+  "name": "St. Paul Center",
+  "handle": "StPaulCenter",
+  "id": "UCBr-aH7rulKvlRdSM2Zz_mQ",
+  "desc": "Scott Hahn and the St. Paul Center on Scripture.",
+  "cc": []
+ },
+ {
+  "name": "EWTN",
+  "handle": "EWTN",
+  "id": "UCijDos-LUTh9RQvSCMQqN6Q",
+  "desc": "Programs, news and live events from EWTN.",
+  "cc": []
+ }
+]

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Koinonia site builder.
 
-Fetches the liturgical calendar, Catholic Substacks, news, journals, podcasts
-and forum threads, then renders static pages into the repository root.
-Runs locally (python3 builder/build.py) and on a schedule in GitHub Actions.
-Any source that fails keeps its last good copy from builder/cache.
+Reads the catalog (data/catalog.tsv), the taxonomy, the world layer
+(data/world.json, from Wikidata) and the live feeds, then renders static
+pages into the repository root. Runs locally (python3 builder/build.py) and
+on a schedule in GitHub Actions. A feed that fails keeps its last good copy
+from builder/cache.
 """
 import concurrent.futures as cf
 import datetime as dt
@@ -16,6 +17,7 @@ import shutil
 import sys
 import time
 import urllib.request
+from email.utils import format_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -32,7 +34,14 @@ SITE_URL = os.environ.get("SITE_URL", "https://liquid1188.github.io/koinonia")
 OFFLINE = "--offline" in sys.argv  # rebuild pages from cache only
 
 SRC = json.loads((B / "data/sources.json").read_text())
-DIRECTORY = json.loads((B / "data/directory.json").read_text())
+CHANNELS = json.loads((B / "data/channels.json").read_text())
+TAXONOMY = json.loads((B / "data/taxonomy.json").read_text())
+WORLD = json.loads((B / "data/world.json").read_text())
+FEED_GROUPS = ("substacks", "news", "journals", "podcasts", "videos")
+# country names that read wrongly without "the"
+ARTICLE = {"Philippines", "United States", "United Kingdom", "Netherlands", "Bahamas", "Gambia", "Central African Republic",
+           "Dominican Republic", "Comoros", "Cook Islands", "Seychelles", "Solomon Islands"}
+EXTRA_NAMES = {"VA": "Vatican City", "KR": "South Korea", "AT": "Austria", "UA": "Ukraine", "PT": "Portugal"}
 
 
 # ---------------------------------------------------------------- helpers
@@ -45,6 +54,7 @@ def get_json(url, timeout=20, headers=None):
 def clean(text, n=220):
     text = html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
     text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s*The post .{3,200}? (appeared|first appeared) (first )?on .{2,80}$", "", text)  # feed boilerplate
     if len(text) > n:
         text = text[:n].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
     return text
@@ -58,19 +68,6 @@ def when(entry):
     return None
 
 
-def first_image(entry):
-    for m in entry.get("media_thumbnail", []) + entry.get("media_content", []):
-        u = m.get("url", "")
-        if u and not u.endswith((".mp3", ".m4a")):
-            return u
-    for l in entry.get("links", []):
-        if l.get("type", "").startswith("image/"):
-            return l.get("href")
-    body = (entry.get("content") or [{}])[0].get("value", "") or entry.get("summary", "")
-    m = re.search(r'<img[^>]+src="([^"]+)"', body)
-    return m.group(1) if m else None
-
-
 def fmt_dur(d):
     d = str(d or "").strip()
     if d.isdigit():
@@ -78,6 +75,10 @@ def fmt_dur(d):
         h, m, sec = n // 3600, n % 3600 // 60, n % 60
         return f"{h}:{m:02d}:{sec:02d}" if h else f"{m}:{sec:02d}"
     return d
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
 def cached(name, fn):
@@ -94,6 +95,82 @@ def cached(name, fn):
     if path.exists():
         return json.loads(path.read_text()), False
     return [], False
+
+
+# ---------------------------------------------------------------- catalog
+def load_catalog():
+    """Return (entries, held names). An entry is listed or it is not; held lines start with '!'."""
+    entries, held = [], []
+    for line in (B / "data/catalog.tsv").read_text().splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        p = line.split("|")
+        if len(p) != 6:
+            print(f"  ! skipping malformed catalog line: {line[:60]}", file=sys.stderr)
+            continue
+        if p[0].startswith("!"):
+            held.append(p[2])
+            continue
+        entries.append({"section": p[0], "cat": p[1], "name": p[2], "url": p[3],
+                        "cc": [c.strip().upper() for c in p[4].split(",") if c.strip()], "desc": p[5]})
+    return entries, held
+
+
+def the(name):
+    return f"the {name}" if name in ARTICLE else name
+
+
+def country_name(cc):
+    c = WORLD["countries"].get(cc)
+    return c["name"] if c else EXTRA_NAMES.get(cc, cc)
+
+
+def build_sections(entries, feeds):
+    """Sort every entry into its section and category, adding the feed sources and channels."""
+    names = {e["name"].lower() for e in entries}
+    auto = []
+    for s in SRC["substacks"]:
+        if not s.get("hold") and s["name"].lower() not in names:
+            auto.append({"section": "read", "cat": "substacks", "name": s["name"], "url": s["site"], "cc": [], "desc": s["note"] + "."})
+    sites = {}
+    for i in feeds["podcasts"]:
+        sites.setdefault(i["source"], i.get("site") or i["link"])
+    for p in SRC["podcasts"]:
+        if not p.get("hold") and p["name"].lower() not in names and p["name"] in sites:
+            auto.append({"section": "listen", "cat": "podcasts", "name": p["name"], "url": sites[p["name"]], "cc": [],
+                         "desc": f"{p['kind']}, with {p['host']}."})
+    for c in CHANNELS:
+        auto.append({"section": "watch", "cat": "channels", "name": c["name"], "url": f"https://www.youtube.com/channel/{c['id']}",
+                     "cc": c.get("cc", []), "desc": c["desc"]})
+    allent = auto + entries
+    for e in allent:
+        e["places"] = ", ".join(country_name(c) for c in e["cc"])
+    sections = []
+    for t in TAXONOMY:
+        cats = []
+        for cid, label in t["cats"]:
+            es = [e for e in allent if e["section"] == t["id"] and e["cat"] == cid]
+            # catalog order is kept, with the feed-backed sources first
+            cats.append({"id": cid, "label": label, "entries": es})
+        sections.append({**t, "cats": cats, "count": sum(len(c["entries"]) for c in cats)})
+    known = {(t["id"], c[0]) for t in TAXONOMY for c in t["cats"]}
+    for e in allent:
+        if (e["section"], e["cat"]) not in known:
+            print(f"  ! no such category for {e['name']}: {e['section']}/{e['cat']}", file=sys.stderr)
+    return sections, allent
+
+
+def build_countries(allent):
+    out = {}
+    for cc, c in WORLD["countries"].items():
+        local = [e for e in allent if cc in e["cc"]]
+        groups = []
+        for t in TAXONOMY:
+            es = [e for e in local if e["section"] == t["id"]]
+            if es:
+                groups.append({"label": t["label"], "id": t["id"], "entries": es})
+        out[cc] = {**c, "cc": cc, "slug": cc.lower(), "groups": groups, "listed": len(local), "the": the(c["name"])}
+    return dict(sorted(out.items(), key=lambda kv: kv[1]["name"]))
 
 
 # ---------------------------------------------------------------- feeds
@@ -113,7 +190,7 @@ def read_feed(src, group, limit=8):
                 "source": src["name"],
                 "group": group,
                 "author": clean(e.get("author", ""), 60),
-                "image": first_image(e),
+                "site": d.feed.get("link", ""),
             }
             if group == "podcasts":
                 audio = next((l["href"] for l in e.get("links", [])
@@ -125,16 +202,23 @@ def read_feed(src, group, limit=8):
                 item["art"] = (e.get("image") or {}).get("href") or (d.feed.get("image") or {}).get("href")
                 item["host"] = src.get("host")
                 item["kind"] = src.get("kind")
+            if group == "videos":
+                # short-form clips are left out: Koinonia is not a reels platform
+                if "/shorts/" in item["link"] or "#short" in item["title"].lower():
+                    continue
+                item["summary"] = ""
+                item["views"] = int((e.get("media_statistics") or {}).get("views") or 0)
             items.append(item)
         return items
-    slug = re.sub(r"[^a-z0-9]+", "-", src["name"].lower()).strip("-")
-    items, fresh = cached(f"feed-{group}-{slug}", run)
+    items, fresh = cached(f"feed-{group}-{slugify(src['name'])}", run)
     return src["name"], items, fresh
 
 
 def fetch_feeds():
-    jobs = [(s, g, 12 if g == "podcasts" else 8) for g in ("substacks", "news", "journals", "podcasts") for s in SRC[g]]
-    out, status = {g: [] for g in ("substacks", "news", "journals", "podcasts")}, []
+    jobs = [(s, g, 12 if g == "podcasts" else 8) for g in FEED_GROUPS[:4] for s in SRC[g] if not s.get("hold")]
+    jobs += [({"name": c["name"], "feed": f"https://www.youtube.com/feeds/videos.xml?channel_id={c['id']}"}, "videos", 15)
+             for c in CHANNELS]
+    out, status = {g: [] for g in FEED_GROUPS}, []
     with cf.ThreadPoolExecutor(16) as ex:
         for (s, g, lim), (name, items, fresh) in zip(jobs, ex.map(lambda j: read_feed(*j), jobs)):
             out[g].extend(items)
@@ -144,20 +228,26 @@ def fetch_feeds():
     return out, status
 
 
+def fetch_saint():
+    d = feedparser.parse("https://www.franciscanmedia.org/saint-of-the-day/feed/", agent=UA)
+    if not d.entries:
+        return {}
+    e = d.entries[0]
+    t = when(e)
+    return {"name": clean(e.title, 80), "link": e.link, "date": t.isoformat() if t else "", "source": "Franciscan Media"}
+
+
 # ---------------------------------------------------------------- liturgy
 COLOURS = {
     "violet": ("Violet", "#5B2A86", "#F3EEF8"),
     "green": ("Green", "#2E6B3F", "#EEF5F0"),
-    "white": ("White", "#9C7A2B", "#FAF6EC"),
+    "white": ("White", "#7D5F14", "#FAF6EC"),
     "red": ("Red", "#A3231F", "#FBEFEE"),
     "rose": ("Rose", "#B4577F", "#FBF0F5"),
     "black": ("Black", "#2A2A2A", "#F2F2F2"),
 }
 SEASONS = {"advent": "Advent", "christmas": "Christmas", "lent": "Lent", "easter": "Easter",
            "ordinary": "Ordinary Time"}
-ORD = {"1st": "First", "2nd": "Second", "3rd": "Third", "4th": "Fourth", "5th": "Fifth", "6th": "Sixth", "7th": "Seventh"}
-
-
 WORDS = ("First Second Third Fourth Fifth Sixth Seventh Eighth Ninth Tenth Eleventh Twelfth Thirteenth "
          "Fourteenth Fifteenth Sixteenth Seventeenth Eighteenth Nineteenth Twentieth").split()
 
@@ -179,17 +269,21 @@ def nice_title(t):
     return t[0].upper() + t[1:] if t else t
 
 
+def also_title(t):
+    t = re.sub(r"^The Memorial of (.+) on Saturday$", r"the Saturday memorial of \1", nice_title(t))
+    return re.sub(r"^The ", "the ", t)
+
+
 def day_info(d):
     data = get_json(f"http://calapi.inadiutorium.cz/api/v0/en/calendars/default/{d:%Y/%m/%d}")
     cels = data.get("celebrations") or [{}]
     main = cels[0]
-    # Gaudete and Laetare Sundays may be rose
     colour = main.get("colour", "green")
     title = nice_title(main.get("title") or "")
     if re.match(r"(Third Sunday of Advent|Fourth Sunday of Lent)$", title):
-        colour = "rose"
+        colour = "rose"  # Gaudete and Laetare Sundays
     if not title:
-        title = f"{d:%A} of the {ordinal(data.get('season_week'))} week of {SEASONS.get(data.get('season'), '')}"
+        title = f"{d:%A} in {SEASONS.get(data.get('season'), 'the season')}"
     name, hex_, tint = COLOURS.get(colour, COLOURS["green"])
     return {
         "date": d.isoformat(),
@@ -201,14 +295,9 @@ def day_info(d):
         "colour": colour, "colour_name": name, "hex": hex_, "tint": tint,
         "season": SEASONS.get(data.get("season"), ""),
         "week": data.get("season_week"),
-        "also": [re.sub(r"^The ", "the ", re.sub(r"^The Memorial of (.+) on Saturday$", r"the Saturday memorial of \1", nice_title(c["title"]))) for c in cels[1:] if c.get("title")],
+        "also": [also_title(c["title"]) for c in cels[1:] if c.get("title")],
         "readings": f"https://bible.usccb.org/bible/readings/{d:%m%d%y}.cfm",
     }
-
-
-def ordinal(n):
-    n = int(n or 0)
-    return {1: "first", 2: "second", 3: "third", 4: "fourth"}.get(n, f"{n}th")
 
 
 def fetch_liturgy():
@@ -224,19 +313,16 @@ def fetch_discussions():
     if not token:
         raise RuntimeError("no GITHUB_TOKEN, keeping cached threads")
     q = """query{repository(owner:"liquid1188",name:"koinonia"){
-      discussionCategories(first:20){nodes{name emoji slug}}
       discussions(first:20,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{
-        title url createdAt updatedAt bodyText author{login}
-        category{name} comments{totalCount} upvoteCount}}}}"""
+        title url updatedAt bodyText author{login} category{name} comments{totalCount}}}}}"""
     req = urllib.request.Request("https://api.github.com/graphql", data=json.dumps({"query": q}).encode(),
                                  headers={"Authorization": f"bearer {token}", "User-Agent": UA})
     with urllib.request.urlopen(req, timeout=20) as r:
-        repo = json.load(r)["data"]["repository"]
-    threads = [{
+        nodes = json.load(r)["data"]["repository"]["discussions"]["nodes"]
+    return {"threads": [{
         "title": n["title"], "url": n["url"], "updated": n["updatedAt"], "category": n["category"]["name"],
         "author": (n.get("author") or {}).get("login", "someone"), "replies": n["comments"]["totalCount"],
-        "excerpt": clean(n["bodyText"], 180)} for n in repo["discussions"]["nodes"]]
-    return {"threads": threads, "categories": repo["discussionCategories"]["nodes"]} if threads else {"threads": [], "categories": repo["discussionCategories"]["nodes"]}
+        "excerpt": clean(n["bodyText"], 180)} for n in nodes], "checked": True}
 
 
 # ---------------------------------------------------------------- render
@@ -256,30 +342,50 @@ def ago(iso, now):
     return t.astimezone(TZ).strftime("%b %-d")
 
 
+def views(n):
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.1f}M views"
+    if n >= 1000:
+        return f"{round(n / 1000)}K views"
+    return f"{n} views"
+
+
+def spread(items, n):
+    """One item per source first, so a prolific feed cannot crowd a list."""
+    seen, first, rest = set(), [], []
+    for i in items:
+        (rest if i["source"] in seen else first).append(i)
+        seen.add(i["source"])
+    return (first + rest)[:n]
+
+
 def build():
     t0 = time.time()
     now = dt.datetime.now(dt.timezone.utc)
-    print("Fetching liturgy…")
+    today_iso = dt.datetime.now(TZ).date().isoformat()
+
+    print("Liturgy…")
     liturgy, _ = cached("liturgy", fetch_liturgy)
-    if liturgy and liturgy[0]["date"] != dt.datetime.now(TZ).date().isoformat():
-        # stale cache: drop past days so 'today' is never wrong
-        liturgy = [d for d in liturgy if d["date"] >= dt.datetime.now(TZ).date().isoformat()]
-    print("Fetching feeds…")
+    liturgy = [d for d in liturgy if d["date"] >= today_iso]  # a stale cache never shows a past day as today
+    saint, _ = cached("saint", fetch_saint)
+    # the feed republishes each saint on his day with the original year, so match on month and day
+    local = dt.datetime.now(TZ)
+    stamp = dt.datetime.fromisoformat(saint["date"]).astimezone(TZ) if saint and saint.get("date") else None
+    if not stamp or (stamp.month, stamp.day) != (local.month, local.day):
+        saint = {}
+
+    print("Feeds…")
     feeds, status = fetch_feeds()
-    print("Fetching discussions…")
     forum, _ = cached("discussions", fetch_discussions)
-    if isinstance(forum, list):
-        forum = {"threads": [], "categories": []}
+    if not isinstance(forum, dict):
+        forum = {"threads": []}
 
-    # one item per source first, so a prolific feed can't crowd the front page
-    def spread(items, n):
-        seen, first, rest = set(), [], []
-        for i in items:
-            (rest if i["source"] in seen else first).append(i)
-            seen.add(i["source"])
-        return (first + rest)[:n]
+    print("Catalog…")
+    entries, held = load_catalog()
+    sections, allent = build_sections(entries, feeds)
+    countries = build_countries(allent)
+    by_id = {s["id"]: s for s in sections}
 
-    writing = sorted(feeds["substacks"] + feeds["journals"], key=lambda i: i.get("date") or "", reverse=True)
     episodes = feeds["podcasts"]
     latest_by_show = {}
     for e in episodes:
@@ -290,65 +396,82 @@ def build():
         if eps:
             shows.append({**p, "episodes": eps, "art": eps[0].get("art")})
 
-    cats = []
-    for e in DIRECTORY:
-        if e["cat"] not in cats:
-            cats.append(e["cat"])
-    cat_order = ["Church", "News and commentary", "Journals and theology", "Universities and institutes", "Publishers",
-                 "Formation and apologetics", "Prayer and liturgy", "Sacred music and art", "Young adults and community",
-                 "Charity and public life", "Dating"]
-    cats.sort(key=lambda c: cat_order.index(c) if c in cat_order else 99)
+    week_ago = (now - dt.timedelta(days=7)).isoformat()
+    recent_videos = [v for v in feeds["videos"] if (v.get("date") or "") >= week_ago]
+    most_watched = sorted(recent_videos, key=lambda v: v["views"], reverse=True)[:10]
 
-    today = liturgy[0] if liturgy else {"title": "Koinonia", "pretty": dt.datetime.now(TZ).strftime("%A, %B %-d, %Y"),
-                                        "hex": COLOURS["green"][1], "tint": COLOURS["green"][2], "colour_name": "Green",
-                                        "colour": "green", "season": "", "also": [], "readings": "https://bible.usccb.org/"}
+    today = liturgy[0] if liturgy else {
+        "title": "Koinonia", "pretty": dt.datetime.now(TZ).strftime("%A, %B %-d, %Y"), "weekday": dt.datetime.now(TZ).strftime("%A"),
+        "hex": COLOURS["green"][1], "tint": COLOURS["green"][2], "colour_name": "Green", "colour": "green",
+        "season": "", "also": [], "readings": "https://bible.usccb.org/"}
+    writing = sorted(feeds["substacks"] + feeds["journals"], key=lambda i: i.get("date") or "", reverse=True)
+    total = len(allent)
+    dioceses = sum(len(c["dioceses"]) for c in countries.values())
+
     ctx = dict(
-        today=today, week=liturgy[1:7], substacks=SRC["substacks"], news=feeds["news"], writing=writing,
+        today=today, week=liturgy[1:7], saint=saint, sections=sections, by_id=by_id, countries=countries,
+        substacks=[s for s in SRC["substacks"] if not s.get("hold")], news=feeds["news"],
         substack_items=feeds["substacks"], journal_items=feeds["journals"],
         front_writing=spread(feeds["substacks"], 6), front_news=spread(feeds["news"], 8),
         front_episodes=list(latest_by_show.values())[:5], shows=shows, forum=forum,
-        directory=DIRECTORY, cats=cats, status=status, now=now,
+        videos=spread(feeds["videos"], 24), most_watched=most_watched, channels=CHANNELS,
+        status=status, now=now, total=total, dioceses=dioceses, n_countries=len(countries),
+        world_fetched=WORLD.get("fetched", ""),
         updated=now.astimezone(TZ).strftime("%-I:%M %p ET, %B %-d"), year=now.year,
-        site_url=SITE_URL, ago=lambda iso: ago(iso, now),
-        sources_count=len(SRC["substacks"]) + len(SRC["news"]) + len(SRC["journals"]),
+        site_url=SITE_URL, ago=lambda iso: ago(iso, now), views=views, num=lambda n: f"{n:,}",
+        sources_count=sum(1 for g in FEED_GROUPS[:3] for s in SRC[g] if not s.get("hold")),
     )
 
     env = Environment(loader=FileSystemLoader(B / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
-    pages = {
-        "index.html": ("home.html", "", "Today"),
-        "read/index.html": ("read.html", "read", "Read"),
-        "listen/index.html": ("listen.html", "listen", "Listen"),
-        "ask/index.html": ("ask.html", "ask", "Ask"),
-        "pray/index.html": ("pray.html", "pray", "Pray"),
-        "gather/index.html": ("gather.html", "gather", "Gather"),
-        "directory/index.html": ("directory.html", "directory", "Directory"),
-        "about/index.html": ("about.html", "about", "About"),
-    }
-    for out, (tpl, slug, title) in pages.items():
+
+    def render(out, tpl, page, title, **extra):
         depth = out.count("/")
-        html_out = env.get_template(tpl).render(**ctx, page=slug, title=title, base="../" * depth)
         p = ROOT / out
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(html_out)
+        p.write_text(env.get_template(tpl).render(**ctx, page=page, title=title, base="../" * depth, **extra))
+
+    render("index.html", "home.html", "", "Today")
+    custom = {"read": "read.html", "watch": "watch.html", "listen": "listen.html", "pray": "pray.html", "gather": "gather.html"}
+    for s in sections:
+        render(f"{s['id']}/index.html", custom.get(s["id"], "section.html"), s["id"], s["label"], sec=s)
+    render("ask/index.html", "ask.html", "learn", "Ask")
+    render("learn/becoming-catholic/index.html", "guide-becoming.html", "learn", "Becoming Catholic",
+           becoming=next(c for c in by_id["learn"]["cats"] if c["id"] == "becoming"))
+    render("directory/index.html", "directory.html", "directory", "Everything")
+    render("about/index.html", "about.html", "about", "About")
+    render("near/index.html", "near.html", "near", "Near you")
+    for cc, c in countries.items():
+        render(f"near/{c['slug']}/index.html", "country.html", "near", f"The Church in {c['the']}", c=c)
+
+    # the not-found page can be served from any depth, so its links are absolute
+    (ROOT / "404.html").write_text(env.get_template("404.html").render(**ctx, page="404", title="Page not found", base=SITE_URL + "/"))
+    paths = [""] + [f"{s['id']}/" for s in sections] + ["learn/becoming-catholic/", "ask/", "directory/", "near/", "about/"] \
+        + [f"near/{c['slug']}/" for c in countries.values()]
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                      + "".join(f"<url><loc>{SITE_URL}/{x}</loc></url>" for x in paths) + "</urlset>")
+
     # combined RSS of the newest writing
-    from email.utils import format_datetime
     esc = lambda s: html.escape(s or "", quote=True)
     rss_items = "".join(
         f"<item><title>{esc(i['source'] + ': ' + i['title'])}</title><link>{esc(i['link'])}</link>"
         f"<guid>{esc(i['link'])}</guid><description>{esc(i['summary'])}</description>"
-        + (f"<pubDate>{format_datetime(dt.datetime.fromisoformat(i['date']))}</pubDate>" if i.get('date') else "")
+        + (f"<pubDate>{format_datetime(dt.datetime.fromisoformat(i['date']))}</pubDate>" if i.get("date") else "")
         + "</item>" for i in writing[:50])
     (ROOT / "read/feed.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Koinonia: Read</title>'
         f"<link>{SITE_URL}/read/</link><description>New writing from Catholic Substacks and journals</description>"
         f"{rss_items}</channel></rss>")
     (ROOT / ".nojekyll").write_text("")
-    # static assets
+
     shutil.copytree(B / "assets", ROOT / "assets", dirs_exist_ok=True)
-    (ROOT / "status.json").write_text(json.dumps({"built": now.isoformat(), "sources": status}, indent=1))
+    (ROOT / "assets/countries.json").write_text(json.dumps(
+        {cc: {"n": c["name"], "t": c["the"], "d": len(c["dioceses"]), "e": c["listed"]} for cc, c in countries.items()},
+        ensure_ascii=False, separators=(",", ":")))
+    (ROOT / "status.json").write_text(json.dumps({"built": now.isoformat(), "entries": total, "sources": status}, indent=1))
     ok = sum(1 for s in status if s["count"])
-    print(f"Built {len(pages)} pages, {ok}/{len(status)} sources with items, in {time.time() - t0:.1f}s")
+    print(f"Built {len(sections) + 7 + len(countries)} pages: {total} catalog entries, {len(countries)} countries, "
+          f"{dioceses} dioceses, {ok}/{len(status)} feeds with items, in {time.time() - t0:.1f}s")
 
 
 if __name__ == "__main__":

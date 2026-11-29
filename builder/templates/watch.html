@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "macros.html" import shelf, localbar, video %}
+{% block description %}{{ sec.lede }}{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Watch</h1>
+    <p class="lede">New videos from {{ channels | length }} Catholic channels, with streaming services, television and live Mass below. Each video opens on the channel that made it.</p>
+    <nav class="jump" aria-label="On this page"><a href="#new">New this week</a><a href="#listings">All {{ sec.count }} listings</a></nav>
+    {{ localbar(base) }}
+  </div>
+</section>
+<section class="band band-tint" id="new">
+  <div class="wrap split">
+    <div>
+      <div class="band-head"><h2>Most watched this week</h2></div>
+      {% if most_watched %}
+      <ul class="headlines">{% for v in most_watched[:8] %}{{ video(v, ago, views) }}{% endfor %}</ul>
+      {% else %}<p>No new videos from these channels in the last seven days.</p>{% endif %}
+    </div>
+    <div>
+      <div class="band-head"><h2>New from the channels</h2></div>
+      <ul class="headlines">{% for v in videos[:12] %}{{ video(v, ago, views) }}{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    {{ shelf(sec) }}
+  </div>
+</section>
+{% endblock %}

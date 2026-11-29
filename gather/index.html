@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gather | Koinonia, a Catholic home on the web</title>
-<meta name="description" content="The Koinonia forum for Catholic conversation, and where to find Catholic community in person.">
+<title>Gather | Koinonia, the Catholic home base</title>
+<meta name="description" content="Catholic young adult groups, campus ministries, movements, events and lay organizations, with the Koinonia forum.">
 <meta name="theme-color" content="#2E6B3F">
-<link rel="canonical" href="https://liquid1188.github.io/koinonia/gather/">
-<meta property="og:title" content="Koinonia, a Catholic home on the web">
-<meta property="og:description" content="Saturday of the Thirty-Fourth Week of Ordinary Time. Today's readings, writing, podcasts and prayer, gathered for Catholics.">
+<meta property="og:title" content="Koinonia, the Catholic home base">
+<meta property="og:description" content="Saturday of the Thirty-Fourth Week of Ordinary Time. Everything Catholic in one place, sorted by what you need and where you are.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/style.css?v=5">
 <style>:root{--lit:#2E6B3F;--lit-tint:#EEF5F0}</style>
+<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}</style></noscript>
 </head>
-<body class="page-gather">
+<body class="page-gather" data-base="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead-in">
@@ -25,14 +25,21 @@
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M8 13h24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="13" r="5.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       <span class="brand-word">Koinonia</span>
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
       <a href="../">Today</a>
       <a href="../read/">Read</a>
+      <a href="../watch/">Watch</a>
       <a href="../listen/">Listen</a>
-      <a href="../ask/">Ask</a>
       <a href="../pray/">Pray</a>
+      <a href="../learn/">Learn</a>
+      <a href="../life/">Life</a>
       <a href="../gather/" aria-current="page">Gather</a>
-      <a href="../directory/">Directory</a>
+      <a href="../serve/">Serve</a>
+      <a href="../shop/">Shop</a>
+      <a href="../church/">Church</a>
+      <a href="../near/">Near you</a>
+      <a href="../directory/">Search</a>
     </nav>
   </div>
   <div class="litband" title="Liturgical colour of the day: Green"></div>
@@ -42,29 +49,121 @@
 <section class="page-head">
   <div class="wrap">
     <h1>Gather</h1>
-    <p class="lede">Conversation online is good. Friendship in person is better. Start a thread here, and then go find your people at Mass, at a parish supper, at a young adult night.</p>
+    <p class="lede">Conversation online is good. Friendship in person is better. Find a group near you, a movement to belong to, or an event to travel for.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#listings">All 44 listings</a><a href="#forum">The forum</a>
+    </nav>
+    <p class="localbar small" data-localbar hidden>Showing what is in <strong data-country-name></strong> first. <a href="../near/">Change country</a></p>
+
   </div>
 </section>
 
 <section class="band">
+  <div class="wrap">
+    <div class="shelf" id="listings">
+  <nav class="rail" aria-label="Gather categories">
+    <p class="rubric">In Gather</p>
+    <ul>
+      <li><a href="#young-adults"><span>Young adults</span><span class="n">15</span></a></li>
+      <li><a href="#campus"><span>Campus ministry</span><span class="n">5</span></a></li>
+      <li><a href="#movements"><span>Movements and communities</span><span class="n">14</span></a></li>
+      <li><a href="#events"><span>Conferences and events</span><span class="n">3</span></a></li>
+      <li><a href="#fraternal"><span>Fraternal and lay organizations</span><span class="n">7</span></a></li>
+    </ul>
+  </nav>
+  <div class="shelf-main">
+    <div class="shelf-filter">
+      <label for="dirq" class="sr-only">Filter the Gather listings</label>
+      <input id="dirq" type="search" placeholder="Filter these 44 listings" data-dir-search autocomplete="off">
+      <p class="small muted" id="dircount" aria-live="polite"></p>
+    </div>
+    <section class="dir-cat" id="young-adults">
+  <h2>Young adults</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item" data-cc="US"><a href="https://www.youngcatholicprofessionals.org/">Young Catholic Professionals</a> <span class="place">United States</span><p>Chapters in cities across the United States, with networking, mentoring and formation.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.dcsocialcollective.com/">DC Social Collective</a> <span class="place">United States</span><p>Young adult social community in the DC, Maryland and Virginia region, with dances, socials and formation nights.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.catholicyoungadultgroups.org/">Catholic Young Adult Groups</a> <span class="place">United States</span><p>Directory of young adult groups across the United States.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://runwithsaints.org/">Run with Saints</a> <span class="place">United States</span><p>Connects Catholics through shared interests, from hiking to concerts.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.catholicunderground.net/">Catholic Underground</a> <span class="place">United States</span><p>Evenings of adoration and music led by the Franciscan Friars of the Renewal.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://frassatiusa.org/">FrassatiUSA</a> <span class="place">United States</span><p>Promotes the life and spirit of St. Pier Giorgio Frassati.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.catholicbeerclub.com/">Catholic Beer Club</a> <span class="place">United States</span><p>Casual gatherings for young adult Catholics in cities across the country.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://creatio.org/">Creatio</a> <span class="place">United States</span><p>Outdoor expeditions and mission trips for young adults.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.camp-w.com/">Camp Wojtyla</a> <span class="place">United States</span><p>Catholic outdoor adventure camp in Colorado.</p></li>
+    <li class="dir-item"><a href="https://nightfever.org/en/">Nightfever</a><p>Evenings of open churches, candles and adoration in city centers.</p></li>
+    <li class="dir-item" data-cc="ES"><a href="https://hakuna.org/">Hakuna</a> <span class="place">Spain</span><p>Young adult movement of Eucharistic adoration and music, begun in Spain.</p></li>
+    <li class="dir-item" data-cc="IE"><a href="https://pureinheart.ie/">Pure in Heart</a> <span class="place">Ireland</span><p>Young adult community in Ireland.</p></li>
+    <li class="dir-item" data-cc="IE"><a href="https://holyfamilymission.ie/">Holy Family Mission</a> <span class="place">Ireland</span><p>Residential formation year for young adults in Ireland.</p></li>
+    <li class="dir-item" data-cc="IN"><a href="https://www.jesusyouth.org/">Jesus Youth</a> <span class="place">India</span><p>International Catholic youth movement that began in Kerala.</p></li>
+    <li class="dir-item" data-cc="PL"><a href="https://lednica2000.pl/">Lednica 2000</a> <span class="place">Poland</span><p>Annual gathering of young people at Lednica in Poland.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="campus">
+  <h2>Campus ministry</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item" data-cc="US"><a href="https://www.focus.org/">FOCUS</a> <span class="place">United States</span><p>Fellowship of Catholic University Students, with missionaries on college campuses.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://connection.newmanministry.com/">Newman Connection</a> <span class="place">United States</span><p>Connects students with the Catholic campus ministry at their college.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.spo.org/">Saint Paul&#39;s Outreach</a> <span class="place">United States</span><p>Campus missionaries and households of students.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.evangelicalcatholic.org/">Evangelical Catholic</a> <span class="place">United States</span><p>Trains campus ministries and parishes in small-group evangelization.</p></li>
+    <li class="dir-item" data-cc="CA"><a href="https://cco.ca/">Catholic Christian Outreach</a> <span class="place">Canada</span><p>University student movement in Canada.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="movements">
+  <h2>Movements and communities</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item"><a href="https://opusdei.org/en-us/">Opus Dei</a><p>Personal prelature helping lay people seek holiness in ordinary work.</p></li>
+    <li class="dir-item"><a href="https://english.clonline.org/">Communion and Liberation</a><p>Movement founded by Fr. Luigi Giussani.</p></li>
+    <li class="dir-item"><a href="https://www.focolare.org/en/">Focolare</a><p>Movement founded by Chiara Lubich for unity.</p></li>
+    <li class="dir-item"><a href="https://neocatechumenaleiter.org/en/">Neocatechumenal Way</a><p>Itinerary of Christian formation lived in small parish communities.</p></li>
+    <li class="dir-item"><a href="https://emmanuel.info/en/">Emmanuel Community</a><p>Community of adoration, compassion and evangelization, founded in France.</p></li>
+    <li class="dir-item"><a href="https://www.regnumchristi.com/en/">Regnum Christi</a><p>Federation of lay people, consecrated members and the Legionaries of Christ.</p></li>
+    <li class="dir-item"><a href="https://www.charis.international/en/">CHARIS</a><p>The international service of the Catholic Charismatic Renewal.</p></li>
+    <li class="dir-item"><a href="https://www.santegidio.org/">Community of Sant&#39;Egidio</a><p>Lay community of prayer, service to the poor and peace.</p></li>
+    <li class="dir-item"><a href="https://schoenstatt.org/en/">Schoenstatt</a><p>Marian movement founded by Fr. Joseph Kentenich.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.natl-cursillo.org/">Cursillo</a> <span class="place">United States</span><p>The Cursillo movement in the United States.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://laydominicans.org/">Lay Dominicans</a> <span class="place">United States</span><p>Lay members of the Order of Preachers.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.secularfranciscansusa.org/">Secular Franciscan Order</a> <span class="place">United States</span><p>Lay Franciscans in the United States.</p></li>
+    <li class="dir-item" data-cc="CA"><a href="https://www.madonnahouse.org/">Madonna House</a> <span class="place">Canada</span><p>Community of lay people and priests founded by Catherine Doherty.</p></li>
+    <li class="dir-item" data-cc="BR"><a href="https://comshalom.org/en/">Shalom Catholic Community</a> <span class="place">Brazil</span><p>Missionary community founded in Brazil.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="events">
+  <h2>Conferences and events</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item" data-cc="US"><a href="https://seek.focus.org/">SEEK</a> <span class="place">United States</span><p>FOCUS&#39;s annual conference for college students and young adults.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.eucharisticcongress.org/">National Eucharistic Congress</a> <span class="place">United States</span><p>National gathering of the Eucharistic Revival.</p></li>
+    <li class="dir-item" data-cc="KR"><a href="https://wydseoul.org/">World Youth Day Seoul 2027</a> <span class="place">South Korea</span><p>The next international World Youth Day.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="fraternal">
+  <h2>Fraternal and lay organizations</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item"><a href="https://www.kofc.org/">Knights of Columbus</a><p>Fraternal organization of Catholic men devoted to charity.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://catholicdaughters.org/">Catholic Daughters of the Americas</a> <span class="place">United States</span><p>Organization of Catholic women devoted to charity and prayer.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.kofpc.org/">Knights of Peter Claver</a> <span class="place">United States</span><p>Historically Black Catholic fraternal order.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.nccw.org/">National Council of Catholic Women</a> <span class="place">United States</span><p>Federation of Catholic women&#39;s organizations.</p></li>
+    <li class="dir-item" data-cc="CA"><a href="https://cwl.ca/">Catholic Women&#39;s League of Canada</a> <span class="place">Canada</span><p>National organization of Catholic women in Canada.</p></li>
+    <li class="dir-item"><a href="https://www.orderofmalta.int/">Order of Malta</a><p>Lay religious order serving the sick and the poor.</p></li>
+    <li class="dir-item"><a href="https://www.oessh.va/content/ordineequestresantosepolcro/en.html">Order of the Holy Sepulchre</a><p>Order of knights and dames supporting the Church in the Holy Land.</p></li>
+  </ul>
+</section>
+
+  </div>
+</div>
+
+    <p class="muted small">Run a Catholic group that meets in person? <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Tell us about it</a> and we will add it.</p>
+  </div>
+</section>
+
+<section class="band band-tint" id="forum">
   <div class="wrap split split-uneven">
     <div>
       <div class="band-head"><h2>The forum</h2><a class="more" href="https://github.com/liquid1188/koinonia/discussions">Open the forum</a></div>
       <div class="empty">
-        <p>No conversations yet. Here are a few to begin with; pick one and you will be the first voice in it.</p>
-        <ul class="starters">
-          <li>What book most shaped your faith?</li>
-          <li>How do you fit the Liturgy of the Hours into a working day?</li>
-          <li>Which homily from this Sunday stayed with you?</li>
-          <li>What would real unity between Catholics and Orthodox look like?</li>
-          <li>How are you keeping Advent this year?</li>
-        </ul>
+        <p>The forum is not open yet. It will start with a room for each stage of life, hosted and moderated.</p>
       </div>
-      <p><a class="button" href="https://github.com/liquid1188/koinonia/discussions/new/choose">Start a conversation</a></p>
-      <p class="muted small">The forum runs on GitHub Discussions for now, which needs a free GitHub account to post. Anyone can read.</p>
     </div>
     <aside class="rules">
-      <h3>How we talk here</h3>
+      <h3>How we will talk here</h3>
       <ul>
         <li>Charity first. Argue with ideas, never at people.</li>
         <li>Say what the Church teaches plainly, and say when something is your own opinion.</li>
@@ -74,20 +173,6 @@
     </aside>
   </div>
 </section>
-
-<section class="band band-tint">
-  <div class="wrap">
-    <div class="band-head"><h2>Find Catholics near you</h2></div>
-    <ul class="sources sources-2">
-      <li><a href="https://www.masstimes.org/">MassTimes</a><span>Start with your parish. Mass, confession and adoration times anywhere.</span></li>
-      <li><a href="https://www.youngcatholicprofessionals.org/">Young Catholic Professionals</a><span>Chapters in cities across the country, with talks, mentoring and happy hours.</span></li>
-      <li><a href="https://www.catholicyoungadultgroups.org/">Catholic Young Adult Groups</a><span>A directory of parish and diocesan young adult groups.</span></li>
-      <li><a href="https://www.focus.org/">FOCUS</a><span>Missionaries and Bible studies on college campuses.</span></li>
-      <li><a href="https://runwithsaints.org/">Run with Saints</a><span>Catholics meeting over shared interests, from hiking to concerts.</span></li>
-      <li><a href="https://www.dcsocialcollective.com/">DC Social Collective</a><span>Young adult socials, dances and formation nights in the DC, Maryland and Virginia region.</span></li>
-    </ul>
-  </div>
-</section>
 </main>
 
 <footer class="footer">
@@ -95,17 +180,18 @@
     <div>
       <p class="footer-brand">Koinonia</p>
       <p class="footer-greek" lang="grc">κοινωνία, fellowship, communion</p>
-      <p class="muted small">A Catholic home on the web, kept by the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>. Updated 10:47 PM ET, November 28.</p>
+      <p class="muted small">The Catholic home base, kept by the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="../about/">About Koinonia</a>
+      <a href="../about/#standard">What we list, and what we do not</a>
       <a href="../about/#sources">Sources and how this works</a>
-      <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest a resource</a>
+      <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest something we are missing</a>
       <a href="../read/feed.xml">RSS</a>
       <a href="#" class="desktop-toggle" data-desktop-toggle>View desktop version</a>
     </nav>
   </div>
-  <p class="wrap colophon small muted">In illo uno unum. Inclusion in Koinonia is not an endorsement of every view a source publishes. © 2026 Likoudis Legacy Foundation.</p>
+  <p class="wrap colophon small muted">In illo uno unum. © 2026 Likoudis Legacy Foundation.</p>
 </footer>
 
 <div class="player" id="player" hidden>
@@ -116,6 +202,6 @@
     <button class="player-close" id="playerClose" aria-label="Close player">×</button>
   </div>
 </div>
-<script src="../assets/app.js?v=3" defer></script>
+<script src="../assets/app.js?v=5" defer></script>
 </body>
 </html>

@@ -1,0 +1,641 @@
+# Koinonia catalog. One entry per line: section|category|name|url|countries|description
+# countries: ISO codes, comma separated, only where the entry belongs to a place. Blank means anywhere.
+# A line that starts with ! is kept in the file but not shown.
+# Substacks, podcasts and video channels with live feeds are in sources.json and channels.json.
+
+# ---------------------------------------------------------------- READ
+read|news|Vatican News|https://www.vaticannews.va/en.html||The news service of the Holy See.
+read|news|EWTN News|https://www.ewtnnews.com/||News from EWTN, incorporating Catholic News Agency.
+read|news|National Catholic Register|https://www.ncregister.com/|US|National Catholic newspaper owned by EWTN, with reporting and commentary.
+read|news|OSV News|https://www.osvnews.com/|US|Catholic wire service from Our Sunday Visitor.
+read|news|The Pillar|https://www.pillarcatholic.com/||Investigative reporting on the Church by JD Flynn and Ed Condon.
+read|news|Crux|https://cruxnow.com/||Independent coverage of the Vatican and the Church worldwide.
+read|news|Catholic World Report|https://www.catholicworldreport.com/||News, analysis and opinion from Ignatius Press.
+read|news|Aleteia|https://aleteia.org/||Catholic news, spirituality and lifestyle in several languages.
+read|news|Angelus News|https://angelusnews.com/|US|The news outlet of the Archdiocese of Los Angeles.
+read|news|Where Peter Is|https://wherepeteris.com/||Commentary in union with the Pope and the teaching authority of the Church.
+read|news|Our Sunday Visitor|https://www.oursundayvisitor.com/|US|Catholic weekly with news, commentary and parish resources.
+read|news|Catholic Review|https://catholicreview.org/|US|The news outlet of the Archdiocese of Baltimore.
+read|news|Detroit Catholic|https://www.detroitcatholic.com/|US|The news service of the Archdiocese of Detroit.
+read|news|De Sales Media|https://desalesmedia.org/|US|Media group of the Diocese of Brooklyn, including NET-TV and The Tablet.
+read|news|Zenit|https://zenit.org/||News agency reporting on the Pope and the Holy See.
+read|news|Rome Reports|https://www.romereports.com/en/||Video news agency covering the Pope and the Vatican.
+read|news|ACI Prensa|https://www.aciprensa.com/||Catholic news in Spanish, part of EWTN News.
+read|news|ACI Africa|https://www.aciafrica.org/||Catholic news from across Africa, part of EWTN News.
+read|news|UCA News|https://www.ucanews.com/||Catholic news from across Asia.
+read|news|AsiaNews|https://www.asianews.it/en.html||News on the Church in Asia from the PIME missionaries.
+read|news|Agenzia Fides|https://www.fides.org/en||News agency of the Pontifical Mission Societies.
+read|news|Catholic Herald|https://thecatholicherald.com/|GB|Catholic magazine and news site founded in Britain.
+read|news|The Catholic Register|https://www.catholicregister.org/|CA|National Catholic newspaper of Canada.
+read|news|The B.C. Catholic|https://bccatholic.ca/|CA|Newspaper of the Archdiocese of Vancouver.
+read|news|The Catholic Weekly|https://catholicweekly.com.au/|AU|Newspaper of the Archdiocese of Sydney.
+read|news|The Catholic Leader|https://catholicleader.com.au/|AU|Newspaper of the Archdiocese of Brisbane.
+read|news|Melbourne Catholic|https://melbournecatholic.org/|AU|News and stories from the Archdiocese of Melbourne.
+read|news|The Irish Catholic|https://www.irishcatholic.com/|IE|Weekly Catholic newspaper of Ireland.
+read|news|CBCP News|https://cbcpnews.net/|PH|News service of the Catholic Bishops' Conference of the Philippines.
+read|news|Dominus Est|https://www.dominusest.ph/|PH|Catholic news and commentary from the Philippines.
+read|news|Avvenire|https://www.avvenire.it/|IT|Daily newspaper of the Italian bishops.
+read|news|Famiglia Cristiana|https://www.famigliacristiana.it/|IT|Italian Catholic family weekly.
+read|news|Alfa y Omega|https://alfayomega.es/|ES|Catholic weekly of the Archdiocese of Madrid.
+read|news|Desde la Fe|https://desdelafe.mx/|MX|Weekly of the Archdiocese of Mexico.
+read|news|Catholic.net|https://es.catholic.net/||Large Catholic portal in Spanish.
+read|news|Die Tagespost|https://www.die-tagespost.de/|DE|German Catholic weekly newspaper.
+read|news|Gość Niedzielny|https://www.gosc.pl/|PL|Polish Catholic weekly.
+read|news|Niedziela|https://www.niedziela.pl/|PL|Polish Catholic weekly based in Częstochowa.
+read|news|eKAI|https://www.ekai.pl/|PL|The Catholic Information Agency of Poland.
+read|news|Famille Chrétienne|https://www.famillechretienne.fr/|FR|French Catholic family weekly.
+read|news|Matters India|https://mattersindia.com/|IN|News on the Church and society in India.
+read|news|Indian Catholic Matters|https://www.indiancatholicmatters.org/|IN|News and reflection from the Church in India.
+
+read|magazines|First Things|https://www.firstthings.com/||Journal of religion and public life, ecumenical with many Catholic writers.
+read|magazines|America|https://www.americamagazine.org/|US|The Jesuit review of faith and culture.
+read|magazines|The Catholic Thing|https://www.thecatholicthing.org/||Daily essays on faith, culture and public life.
+read|magazines|Word on Fire|https://www.wordonfire.org/||Articles, videos and homilies from Bishop Robert Barron's ministry.
+read|magazines|Church Life Journal|https://churchlifejournal.nd.edu/||Journal of the McGrath Institute for Church Life at Notre Dame.
+read|magazines|Communio|https://www.communio-icr.com/||International Catholic review founded by Balthasar, de Lubac and Ratzinger.
+read|magazines|Humanum Review|https://humanumreview.com/||Review of the John Paul II Institute on marriage, family and the human person.
+read|magazines|New Polity|https://www.newpolity.com/||Journal of Catholic social and political thought.
+read|magazines|The Lamp|https://thelampmagazine.com/||Catholic literary magazine.
+read|magazines|Dappled Things|https://www.dappledthings.org/||Quarterly of Catholic fiction, poetry and art.
+read|magazines|Homiletic & Pastoral Review|https://www.hprweb.com/||Long-running magazine for priests and pastoral ministers.
+read|magazines|St. Austin Review|https://staustinreview.org/||Review of Catholic culture and literature edited by Joseph Pearce.
+read|magazines|Catholic Answers Magazine|https://www.catholic.com/magazine||Apologetics and evangelization articles from Catholic Answers.
+read|magazines|Plough|https://www.plough.com/||Magazine of faith and community from the Bruderhof. Not Catholic, and read by many Catholics.
+
+read|publishers|Ignatius Press|https://www.ignatius.com/||Publisher founded by Fr. Joseph Fessio, S.J., home of the Ignatius Catholic Study Bible.
+read|publishers|Word on Fire Publishing|https://bookstore.wordonfire.org/||Books and the Word on Fire Bible from Bishop Barron's ministry.
+read|publishers|Sophia Institute Press|https://www.sophiainstitute.com/||Catholic books on the spiritual life, the saints and the tradition.
+read|publishers|Ascension|https://ascensionpress.com/||Publisher of The Great Adventure Bible and many parish study programs.
+read|publishers|OSV|https://www.osv.com/|US|Publisher of books, periodicals and parish resources.
+read|publishers|En Route Books and Media|https://www.enroutebooksandmedia.com/|US|Independent Catholic publisher based in St. Louis.
+read|publishers|TAN Books|https://tanbooks.com/||Publisher of spiritual classics, lives of the saints and doctrine.
+read|publishers|Liturgical Press|https://litpress.org/||Publisher of Saint John's Abbey, known for liturgy and Scripture.
+read|publishers|CUA Press|https://www.cuapress.org/||The Catholic University of America Press, publishing theology, philosophy and the Fathers.
+read|publishers|New City Press|https://focolaremedia.com/||Publisher of the Focolare, including The Works of Saint Augustine.
+read|publishers|Franciscan Media|https://www.franciscanmedia.org/||Franciscan publisher of books, St. Anthony Messenger and Saint of the Day.
+read|publishers|Ave Maria Press|https://www.avemariapress.com/||Publisher of the Congregation of Holy Cross, with books and school textbooks.
+read|publishers|Pauline Books & Media|https://paulinestore.com/||Publishing house of the Daughters of St. Paul.
+read|publishers|Loyola Press|https://www.loyolapress.com/||Jesuit publisher of books and religious education programs.
+read|publishers|Scepter Publishers|https://scepterpublishers.org/||Publisher of spiritual reading, including the works of St. Josemaría Escrivá.
+read|publishers|Cluny Media|https://clunymedia.com/||Publisher that returns works of the Catholic tradition to print.
+read|publishers|Paulist Press|https://www.paulistpress.com/||Publishing house of the Paulist Fathers.
+read|publishers|Midwest Theological Forum|https://www.theologicalforum.org/||Publisher of the Didache series, the Daily Roman Missal and liturgical books.
+read|publishers|St. Augustine's Press|https://www.staugustine.net/||Publisher of philosophy and theology.
+read|publishers|University of Notre Dame Press|https://undpress.nd.edu/|US|Academic press with a large list in theology and philosophy.
+read|publishers|The Word Among Us|https://wau.org/||Daily meditations on the Mass readings, and books.
+read|publishers|Liguori Publications|https://www.liguori.org/||Redemptorist publisher of books, pamphlets and parish resources.
+read|publishers|Marian Press|https://shopmercy.org/||Publisher of the Marian Fathers, on Divine Mercy and Our Lady.
+read|publishers|Catholic Book Publishing|https://catholicbookpublishing.com/||Publisher of missals, Bibles and the St. Joseph editions.
+read|publishers|Emmaus Road Publishing|https://stpaulcenter.com/emmaus-road-publishing/||Publishing arm of the St. Paul Center for Biblical Theology.
+read|publishers|Wiseblood Books|https://www.wisebloodbooks.com/||Publisher of Catholic fiction, poetry and essays.
+read|publishers|Catholic Truth Society|https://www.ctsbooks.org/|GB|Publisher to the Holy See in Britain, known for its booklets.
+read|publishers|Word & Life Publications|https://wordandlife.org/|PH|Salesian publisher of liturgical and catechetical materials in the Philippines.
+read|publishers|St Pauls Philippines|https://www.stpauls.ph/|PH|Publishing house of the Society of St. Paul in the Philippines.
+read|publishers|Parousia Media|https://www.parousiamedia.com/|AU|Australian distributor of Catholic books, talks and events.
+
+read|booksellers|Loome Theological Booksellers|https://www.loomebooks.com/|US|Seller of used and rare Catholic and theological books.
+read|booksellers|Catholic Home and Church|https://catholichomeandchurch.com/|US|Catholic gifts, books and church supplies.
+read|booksellers|Aquinas and More|https://www.aquinasandmore.com/|US|Online Catholic bookstore and gift shop.
+read|booksellers|EWTN Religious Catalogue|https://www.ewtnreligiouscatalogue.com/|US|Books, media and devotional goods from EWTN.
+read|booksellers|Catholic Answers Shop|https://shop.catholic.com/||Books and media from Catholic Answers.
+
+read|bible|USCCB Bible|https://bible.usccb.org/bible||The New American Bible, Revised Edition, with the daily readings.
+read|bible|Word on Fire Bible|https://bible.wordonfire.org/||Scripture with commentary from the Fathers, the saints and Bishop Barron.
+read|bible|Catena Bible|https://catenabible.com/||Scripture with verse-by-verse commentary from the Church Fathers.
+read|bible|Verbum|https://verbum.com/||Bible study software built for Catholics.
+read|bible|Catholic Resources|https://www.catholic-resources.org/||Fr. Felix Just's library of lectionary tables and Scripture study aids.
+
+# ---------------------------------------------------------------- WATCH
+watch|streaming|FORMED|https://formed.org/||Streaming library of Catholic films, studies and audio from the Augustine Institute.
+watch|streaming|EWTN On Demand|https://ondemand.ewtn.com/||Programs from EWTN to watch at any time.
+watch|streaming|Shalom World|https://www.shalomworld.org/||Catholic television channel and streaming service.
+watch|streaming|Salt + Light Media|https://slmedia.org/|CA|Canadian Catholic television network and streaming service.
+watch|streaming|CatholicTV|https://www.catholictv.org/|US|Catholic television network based in Boston.
+
+watch|tv|EWTN|https://www.ewtn.com/||Global Catholic television, radio and news network founded by Mother Angelica.
+watch|tv|EWTN Español|https://www.ewtn.com/es/||EWTN's Spanish-language channel and programs.
+watch|tv|KTO|https://www.ktotv.com/|FR|French Catholic television channel.
+watch|tv|TV2000|https://www.tv2000.it/|IT|Television channel of the Italian bishops.
+watch|tv|TV Maria|https://tvmaria.ph/|PH|Catholic television channel in the Philippines.
+watch|tv|Canção Nova|https://www.cancaonova.com/|BR|Brazilian Catholic community and media network.
+watch|tv|iCatholic|https://www.icatholic.ie/|IE|Irish Catholic video channel.
+
+watch|live|EWTN live|https://www.ewtn.com/tv/watch-live||EWTN's channels live, including daily Mass.
+watch|live|Daily TV Mass|https://www.dailytvmass.com/|CA|Daily Mass broadcast from Canada, online and on television.
+watch|live|CatholicTV Mass|https://www.catholictv.org/masses/catholictv-mass|US|Daily Mass from the CatholicTV chapel.
+
+# ---------------------------------------------------------------- LISTEN
+listen|podcasts|Catholic Answers Live|https://www.catholic.com/audio/cal||Daily call-in radio show answering questions about the faith.
+listen|podcasts|The Counsel of Trent|https://www.catholic.com/audio/cot||Trent Horn's apologetics podcast from Catholic Answers.
+listen|podcasts|Jimmy Akin's Mysterious World|https://sqpn.com/podcasts/jimmy-akins-mysterious-world/||Jimmy Akin examines mysteries from the perspectives of faith and reason.
+listen|podcasts|SQPN|https://sqpn.com/||Network of Catholic podcasts on faith and popular culture.
+listen|podcasts|Discerning Hearts|https://www.discerninghearts.com/||Podcasts on prayer and the spiritual life.
+
+listen|radio|Relevant Radio|https://relevantradio.com/|US|Catholic talk radio network across the United States.
+listen|radio|EWTN Radio|https://www.ewtn.com/radio||Catholic radio network and programs from EWTN.
+listen|radio|Ave Maria Radio|https://avemariaradio.net/|US|Catholic radio based in Ann Arbor, Michigan.
+listen|radio|Guadalupe Radio Network|https://grnonline.com/|US|Catholic radio in English and Spanish across the southern United States.
+listen|radio|Spirit Catholic Radio|https://spiritcatholicradio.com/|US|Catholic radio network in Nebraska and neighboring states.
+listen|radio|Covenant Network|https://ourcatholicradio.org/|US|Catholic radio network based in St. Louis.
+listen|radio|Mater Dei Radio|https://materdeiradio.com/|US|Catholic radio in Oregon.
+listen|radio|The Catholic Channel|https://www.siriusxm.com/channels/the-catholic-channel|US|The Archdiocese of New York's channel on SiriusXM.
+listen|radio|Radio Maria|https://www.radiomaria.org/||Worldwide family of Catholic radio stations.
+listen|radio|Radio Maria USA|https://radiomaria.us/|US|The American station of the Radio Maria family.
+listen|radio|Radio Maria England|https://radiomariaengland.uk/|GB|Catholic radio in England.
+listen|radio|Radio Maria Ireland|https://www.radiomaria.ie/|IE|Catholic radio in Ireland.
+listen|radio|Radio Veritas Asia|https://www.rvasia.org/||Catholic radio and digital media for Asia.
+listen|radio|Radyo Veritas 846|https://www.veritas846.ph/|PH|The Catholic radio station of Manila.
+listen|radio|Radio Horeb|https://www.horeb.org/|DE|German Catholic radio station.
+listen|radio|Domradio|https://www.domradio.de/|DE|Catholic radio and news from Cologne.
+listen|radio|COPE Religión|https://www.cope.es/religion|ES|Religion coverage from the radio network of Spain's bishops.
+
+listen|sacred-music|Church Music Association of America|https://churchmusicassociation.org/|US|Chant resources, training and the Sacred Music Colloquium.
+listen|sacred-music|Corpus Christi Watershed|https://www.ccwatershed.org/||Free sacred music scores and liturgical resources.
+listen|sacred-music|Benedict XVI Institute|https://benedictinstitute.org/|US|Institute for sacred music and divine worship founded by Archbishop Cordileone.
+listen|sacred-music|Catholic Institute of Sacred Music|https://catholicinstituteofsacredmusic.org/|US|Graduate institute of sacred music at St. Patrick's Seminary.
+listen|sacred-music|Source & Summit|https://www.sourceandsummit.com/||Missal and digital platform for singing the Mass.
+listen|sacred-music|GregoBase|https://gregobase.selapa.net/||Open database of Gregorian chant scores.
+listen|sacred-music|Neumz|https://neumz.com/||Recordings of the Gregorian chant repertoire sung by a community of nuns.
+listen|sacred-music|Floriani|https://www.floriani.org/|US|Men's a cappella ensemble singing sacred music.
+listen|sacred-music|Higher Word|https://www.higherword.org/|US|Orchestra and choir performing sacred music.
+listen|sacred-music|Basilica Schola Cantorum|https://www.americasfirstcathedral.org/|US|Choir of the Baltimore Basilica, America's first cathedral.
+listen|sacred-music|Appaloosa Music Festival|https://www.appaloosafestival.com/|US|Music festival in Front Royal, Virginia.
+
+listen|music|Matt Maher|https://www.mattmahermusic.com/||Catholic singer and songwriter.
+listen|music|Sarah Kroger|https://www.sarahkroger.com/||Catholic singer, songwriter and worship leader.
+listen|music|The Vigil Project|https://www.thevigilproject.com/||Collective of Catholic musicians making music for prayer.
+listen|music|The Hillbilly Thomists|https://www.hillbillythomists.com/|US|Bluegrass band of Dominican friars.
+listen|music|John Michael Talbot|https://johnmichaeltalbot.com/||Catholic musician and founder of the Brothers and Sisters of Charity.
+listen|music|OCP|https://www.ocp.org/|US|Publisher of liturgical music and worship resources.
+
+# ---------------------------------------------------------------- PRAY
+pray|apps|Hallow|https://hallow.com/||Catholic prayer app with guided meditation, the Rosary, novenas and Scripture.
+pray|apps|Laudate|https://apps.apple.com/us/app/laudate-1-catholic-app/id499428207||Free app with the readings, prayers, the Rosary and the Liturgy of the Hours.
+pray|apps|Amen|https://amenapp.org/||Free prayer app from the Augustine Institute.
+pray|apps|Ascension app|https://ascensionpress.com/pages/ascension-app||The Bible, the Catechism and Ascension's podcasts in one app.
+pray|apps|Click To Pray|https://clicktopray.org/||The prayer app of the Pope's Worldwide Prayer Network.
+pray|apps|Pray As You Go|https://prayasyougo.org/||Daily audio prayer from the Jesuits in Britain.
+pray|apps|Sacred Space|https://www.sacredspace.com/||Daily prayer online from the Irish Jesuits.
+pray|apps|Hozana|https://hozana.org/en||Online prayer communities and novenas.
+
+pray|hours|Universalis|https://universalis.com/||The Liturgy of the Hours and the Mass readings, online and in an app.
+pray|hours|Divine Office|https://divineoffice.org/||Text and audio of the Liturgy of the Hours.
+pray|hours|iBreviary|https://www.ibreviary.org/en/||The breviary, the missal and prayers in several languages.
+pray|hours|Sing the Hours|https://singthehours.org/||The Liturgy of the Hours sung and recorded each day.
+pray|hours|eBreviary|https://www.ebreviary.com/||Printable booklets of the Liturgy of the Hours.
+
+pray|devotions|Magnificat|https://us.magnificat.net/||Monthly booklet with the Mass texts, prayers and meditations.
+pray|devotions|Pray More Novenas|https://www.praymorenovenas.com/||Novena reminders and prayers by email.
+pray|devotions|The Rosary Center|https://rosarycenter.org/||Dominican home of the Rosary Confraternity.
+pray|devotions|The Divine Mercy|https://www.thedivinemercy.org/||The Marian Fathers on the Divine Mercy message and devotion.
+pray|devotions|Family Rosary|https://www.familyrosary.org/||Fr. Patrick Peyton's ministry of family prayer.
+pray|devotions|Pope's Worldwide Prayer Network|https://www.popesprayer.va/||The Pope's monthly prayer intentions.
+pray|devotions|Legion of Mary|https://www.legionofmary.ie/||Worldwide lay association of prayer and apostolic work.
+pray|devotions|Enthronement of the Sacred Heart|https://welcomehisheart.com/||Help for families enthroning the Sacred Heart at home.
+
+pray|retreats|Ignatian Spirituality|https://www.ignatianspirituality.com/||Loyola Press's guide to Ignatian prayer, the Examen and discernment.
+pray|retreats|Miles Christi|https://www.mileschristi.org/||Religious order giving the Spiritual Exercises to lay people.
+pray|retreats|Avila Institute|https://avila-institute.org/||Spiritual formation courses and help finding spiritual direction.
+pray|retreats|SpiritualDirection.com|https://spiritualdirection.com/||Articles and guidance on prayer and spiritual direction.
+pray|retreats|ACTS Missions|https://www.actsmissions.org/||Parish retreats led by lay people.
+pray|retreats|Divine Retreat Centre|https://www.drcm.org/|IN|Large Catholic retreat center in Kerala.
+
+pray|shrines|St. Peter's Basilica|https://www.basilicasanpietro.va/en/|VA|The basilica over the tomb of St. Peter.
+pray|shrines|Custody of the Holy Land|https://www.custodia.org/en||The Franciscans who care for the holy places.
+pray|shrines|Sanctuary of Our Lady of Lourdes|https://www.lourdes-france.com/en/|FR|The shrine at the grotto where Our Lady appeared to St. Bernadette.
+pray|shrines|Shrine of Fátima|https://www.fatima.pt/en|PT|The shrine of Our Lady of Fátima.
+pray|shrines|Basilica of Our Lady of Guadalupe|https://virgendeguadalupe.org.mx/|MX|The shrine of Our Lady of Guadalupe in Mexico City.
+pray|shrines|Knock Shrine|https://www.knockshrine.ie/|IE|Ireland's national Marian shrine.
+pray|shrines|Shrine of Our Lady of Walsingham|https://www.walsingham.org.uk/|GB|England's national Marian shrine.
+pray|shrines|Jasna Góra|https://jasnagora.pl/|PL|The monastery of the Black Madonna of Częstochowa.
+pray|shrines|Paray-le-Monial|https://www.sacrecoeur-paray.org/|FR|The shrine of the Sacred Heart.
+pray|shrines|Pilgrim's Reception Office, Santiago|https://oficinadelperegrino.com/en/|ES|The cathedral's office for pilgrims walking the Camino.
+pray|shrines|National Shrine of the Immaculate Conception|https://www.nationalshrine.org/|US|The basilica in Washington, D.C.
+pray|shrines|Saint John Paul II National Shrine|https://www.jp2shrine.org/|US|Shrine and exhibit on the life of St. John Paul II in Washington, D.C.
+pray|shrines|Seton Shrine|https://setonshrine.org/|US|The shrine of St. Elizabeth Ann Seton in Emmitsburg, Maryland.
+pray|shrines|Shrine of Our Lady of Champion|https://championshrine.org/|US|The approved Marian apparition site in Wisconsin.
+pray|shrines|Saint Joseph's Oratory|https://www.saint-joseph.org/en/|CA|The shrine of St. Joseph in Montreal.
+pray|shrines|Quiapo Church|https://quiapochurch.com.ph/|PH|The Minor Basilica and National Shrine of Jesus Nazareno in Manila.
+pray|shrines|Basilica Minore del Santo Niño de Cebu|https://santoninodecebubasilica.org/|PH|The shrine of the Santo Niño in Cebu.
+pray|shrines|Manila Cathedral|https://manilacathedral.com.ph/|PH|The cathedral basilica of the Archdiocese of Manila.
+pray|shrines|National Shrine of Aparecida|https://www.a12.com/santuario|BR|The shrine of Our Lady of Aparecida, patroness of Brazil.
+pray|shrines|Shrine of Our Lady of Health, Velankanni|https://www.vailankannishrine.net/|IN|Marian shrine on the coast of Tamil Nadu.
+pray|shrines|Verso Ministries|https://versoministries.com/||Pilgrimages for young adults to the Holy Land, Rome and other sacred sites.
+pray|shrines|Tekton Ministries|https://tektonministries.org/||Catholic pilgrimage organizer.
+pray|shrines|206 Tours|https://www.206tours.com/||Catholic pilgrimage tour operator.
+pray|shrines|The Catholic Travel Guide|https://thecatholictravelguide.com/||Guide to shrines and places of Catholic interest around the world.
+
+# ---------------------------------------------------------------- LEARN
+learn|becoming|Christian Initiation of Adults at the USCCB|https://www.usccb.org/beliefs-and-teachings/who-we-teach/christian-initiation-of-adults|US|The U.S. bishops on how adults enter the Church through OCIA.
+learn|becoming|Catholics Come Home|https://www.catholicscomehome.org/||Help for people exploring the Church or returning to it.
+learn|becoming|Coming Home Network|https://chnetwork.org/||Support for clergy and lay people of other traditions on the way into the Church.
+learn|becoming|The Journey Home|https://www.ewtn.com/tv/shows/journey-home||EWTN's program of conversion stories.
+learn|becoming|ChristLife|https://christlife.org/|US|A three-step course for parishes: Discovering Christ, Following Christ, Sharing Christ.
+learn|becoming|The Search|https://www.thesearchbegins.org/||Video series on life's big questions from Chris Stefanick and the Augustine Institute.
+learn|becoming|Alpha in a Catholic context|https://www.alpha.org/catholic-context/||The Alpha course as run in Catholic parishes.
+learn|becoming|Sycamore|https://www.sycamore.fm/||Films and discussion for exploring the Christian faith in a parish.
+learn|becoming|Catholic Central|https://www.catholiccentral.com/||Short videos explaining Catholic belief and practice.
+learn|becoming|Real + True|https://www.realtrue.org/||Videos and podcasts that open up the Catechism.
+
+learn|catechesis|Word on Fire Institute|https://institute.wordonfire.org/||Online courses and community from Bishop Barron's ministry.
+learn|catechesis|Augustine Institute|https://www.augustineinstitute.org/||Graduate school of theology and maker of FORMED.
+learn|catechesis|St. Paul Center|https://stpaulcenter.com/||Scott Hahn's center for biblical theology, with studies and courses.
+learn|catechesis|Thomistic Institute|https://thomisticinstitute.org/||Dominican lectures on Aquinas, philosophy and theology.
+learn|catechesis|Aquinas 101|https://aquinas101.thomisticinstitute.org/||Free video courses on the thought of St. Thomas Aquinas.
+learn|catechesis|Franciscan at Home|https://franciscanathome.com/||Online workshops in catechesis from Franciscan University.
+learn|catechesis|Institute of Catholic Culture|https://instituteofcatholicculture.org/||Free adult education in the faith, live and recorded.
+learn|catechesis|Dynamic Catholic|https://www.dynamiccatholic.com/||Matthew Kelly's programs and books for parishes.
+learn|catechesis|Lighthouse Catholic Media|https://www.lighthousecatholicmedia.org/||Talks and books for parish evangelization.
+learn|catechesis|Real Life Catholic|https://www.reallifecatholic.com/||Chris Stefanick's ministry of talks, shows and parish events.
+learn|catechesis|Called & Gifted|https://siena.org/||The Catherine of Siena Institute's discernment of charisms.
+learn|catechesis|YOUCAT|https://www.youcat.org/||The youth catechism and its study materials.
+learn|catechesis|Lumen Christi Institute|https://www.lumenchristi.org/|US|Lectures and seminars in the Catholic intellectual tradition.
+learn|catechesis|McGrath Institute for Church Life|https://mcgrath.nd.edu/|US|Notre Dame's institute serving the Church through formation and research.
+
+learn|apologetics|Catholic Answers|https://www.catholic.com/||Apologetics apostolate with articles, Q&A and the Catholic Answers Live radio show.
+learn|apologetics|Magisterium AI|https://www.magisterium.com/||AI assistant that answers from Church documents and cites them.
+learn|apologetics|Jimmy Akin|https://jimmyakin.com/||Writing and podcasts from the Catholic Answers senior apologist.
+learn|apologetics|Reason & Theology|https://reasonandtheology.com/||Michael Lofton's show on theology and the Magisterium.
+learn|apologetics|Called to Communion|https://www.calledtocommunion.com/||Dialogue between Reformed and Catholic Christians.
+learn|apologetics|Strange Notions|https://strangenotions.com/||Dialogue between Catholics and atheists.
+
+learn|documents|Catechism of the Catholic Church|https://www.vatican.va/archive/ENG0015/_INDEX.HTM||The full text on the Vatican's website.
+learn|documents|Compendium of the Catechism|https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html||The Catechism in short questions and answers.
+learn|documents|Documents of the Second Vatican Council|https://www.vatican.va/archive/hist_councils/ii_vatican_council/index.htm||The sixteen constitutions, decrees and declarations.
+learn|documents|Code of Canon Law|https://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html||The law of the Latin Church.
+learn|documents|Compendium of the Social Doctrine of the Church|https://www.vatican.va/roman_curia/pontifical_councils/justpeace/documents/rc_pc_justpeace_doc_20060526_compendio-dott-soc_en.html||Catholic social teaching gathered in one volume.
+learn|documents|New Advent|https://www.newadvent.org/||The Catholic Encyclopedia, the Summa and the Church Fathers online.
+learn|documents|Papal Encyclicals Online|https://www.papalencyclicals.net/||Papal and conciliar documents collected in one place.
+learn|documents|Aquinas.cc|https://aquinas.cc/||The works of St. Thomas Aquinas in Latin and English.
+
+learn|universities|Franciscan University of Steubenville|https://www.franciscan.edu/|US|Catholic university in Steubenville, Ohio.
+learn|universities|The Catholic University of America|https://www.catholic.edu/|US|The national university of the Church in the United States, in Washington, D.C.
+learn|universities|University of Notre Dame|https://www.nd.edu/|US|Catholic research university in Indiana, founded by the Congregation of Holy Cross.
+learn|universities|Christendom College|https://www.christendom.edu/|US|Catholic liberal arts college in Front Royal, Virginia.
+learn|universities|Thomas Aquinas College|https://www.thomasaquinas.edu/|US|Great books college with campuses in California and Massachusetts.
+learn|universities|Ave Maria University|https://www.avemaria.edu/|US|Catholic university in southwest Florida.
+learn|universities|University of Dallas|https://udallas.edu/|US|Catholic university known for its core curriculum and Rome program.
+learn|universities|Benedictine College|https://www.benedictine.edu/|US|Benedictine liberal arts college in Atchison, Kansas.
+learn|universities|Belmont Abbey College|https://belmontabbeycollege.edu/|US|Benedictine college in Belmont, North Carolina.
+learn|universities|Wyoming Catholic College|https://wyomingcatholic.edu/|US|Great books college with an outdoor leadership program.
+learn|universities|University of Mary|https://www.umary.edu/|US|Benedictine university in Bismarck, North Dakota.
+learn|universities|University of St. Thomas, Houston|https://www.stthom.edu/|US|Catholic university founded by the Basilian Fathers.
+learn|universities|Holy Apostles College and Seminary|https://holyapostles.edu/|US|College and seminary in Connecticut with large online programs.
+learn|universities|John Paul II Institute|https://www.johnpaulii.edu/|US|Graduate studies on marriage and family in Washington, D.C.
+learn|universities|The Newman Guide|https://cardinalnewmansociety.org/the-newman-guide/|US|The Cardinal Newman Society's guide to faithful Catholic colleges.
+learn|universities|Pontifical Gregorian University|https://www.unigre.it/en/|IT|The Jesuit pontifical university in Rome.
+learn|universities|Pontifical University of St. Thomas Aquinas|https://angelicum.it/|IT|The Dominican university in Rome, known as the Angelicum.
+learn|universities|Pontifical Oriental Institute|https://orientale.it/en/|IT|Rome's institute for the study of the Christian East.
+learn|universities|University of Santo Tomas|https://www.ust.edu.ph/|PH|The pontifical Dominican university in Manila.
+learn|universities|Ateneo de Manila University|https://www.ateneo.edu/|PH|Jesuit university in the Philippines.
+learn|universities|De La Salle University|https://www.dlsu.edu.ph/|PH|Lasallian university in Manila.
+learn|universities|Australian Catholic University|https://www.acu.edu.au/|AU|Catholic university with campuses across Australia.
+learn|universities|University of Notre Dame Australia|https://www.notredame.edu.au/|AU|Catholic university in Fremantle and Sydney.
+learn|universities|St Mary's University, Twickenham|https://www.stmarys.ac.uk/|GB|Catholic university in London.
+learn|universities|St Patrick's Pontifical University, Maynooth|https://sppu.ie/|IE|Ireland's pontifical university.
+learn|universities|Catholic University of Eastern Africa|https://www.cuea.edu/|KE|Regional Catholic university in Nairobi.
+learn|universities|Tangaza University|https://tangaza.ac.ke/|KE|Catholic university in Nairobi founded by religious congregations.
+
+learn|schools|National Catholic Educational Association|https://www.ncea.org/|US|Membership association for Catholic schools and educators.
+learn|schools|Cardinal Newman Society|https://cardinalnewmansociety.org/|US|Promotes and defends faithful Catholic education.
+learn|schools|Institute for Catholic Liberal Education|https://catholicliberaleducation.org/|US|Helps schools renew classical Catholic education.
+learn|schools|Chesterton Schools Network|https://chestertonschoolsnetwork.org/||Network of classical Catholic high schools.
+learn|schools|Alliance for Catholic Education|https://ace.nd.edu/|US|Notre Dame's program forming teachers and leaders for Catholic schools.
+learn|schools|Sophia Institute for Teachers|https://sophiateachers.org/||Lessons and training for Catholic educators.
+learn|schools|Catechesis of the Good Shepherd|https://www.cgsusa.org/|US|Montessori-based religious formation for children.
+learn|schools|Seton Home Study School|https://www.setonhome.org/|US|Accredited Catholic homeschool program.
+learn|schools|Mother of Divine Grace School|https://modg.org/|US|Classical Catholic distance education.
+learn|schools|Kolbe Academy|https://kolbe.org/|US|Classical Catholic homeschool and online academy.
+learn|schools|Homeschool Connections|https://homeschoolconnections.com/||Online classes for Catholic homeschoolers.
+
+learn|youth|Life Teen|https://lifeteen.com/||Youth ministry resources for parishes, with camps and events.
+learn|youth|NET Ministries|https://netusa.org/|US|Young missionaries leading retreats for youth.
+learn|youth|Steubenville Conferences|https://steubenvilleconferences.com/|US,CA|Summer youth conferences from Franciscan University.
+learn|youth|National Catholic Youth Conference|https://ncyc.us/|US|National gathering of Catholic teenagers.
+learn|youth|Project YM|https://projectym.com/||Training and resources for youth ministers.
+learn|youth|Catholic Sprouts|https://catholicsprouts.com/||Daily podcast and resources for Catholic children.
+learn|youth|Holy Heroes|https://www.holyheroes.com/||Faith materials, audio and activities for children.
+learn|youth|Catholic Icing|https://www.catholicicing.com/||Crafts and activities for teaching children the faith.
+learn|youth|Brother Francis|https://brotherfrancis.com/||Animated series that teaches children the faith.
+learn|youth|Catholic Brain|https://www.catholicbrain.com/||Online faith formation for children.
+learn|youth|NET Canada|https://www.netcanada.ca/|CA|Young missionaries leading retreats for youth in Canada.
+learn|youth|NET Ministries Ireland|https://netireland.org/|IE|Young missionaries leading retreats for youth in Ireland.
+learn|youth|Youth 2000|https://youth2000.org/|GB|Eucharist-centered retreats for young people.
+learn|youth|Youth 2000 Ireland|https://www.youth2000.ie/|IE|Eucharist-centered retreats for young people in Ireland.
+learn|youth|CYMFed|https://cymfed.org.uk/|GB|Catholic Youth Ministry Federation of England and Wales.
+learn|youth|Ignite Youth|https://igniteyouth.com/|AU|Youth ministry and conferences based in Brisbane.
+learn|youth|Australian Catholic Youth Festival|https://acyf.org.au/|AU|National youth gathering of the Australian bishops.
+
+learn|arts|Institute for Sacred Architecture|https://www.sacredarchitecture.org/||Journal and institute promoting beauty in church design.
+learn|arts|The Society of G.K. Chesterton|https://www.chesterton.org/||Home of Chesterton's work, with a magazine, podcasts and local societies.
+learn|arts|Vatican Museums|https://www.museivaticani.va/content/museivaticani/en.html|VA|The papal collections, including the Sistine Chapel.
+learn|arts|Catholic Art Institute|https://www.catholicartinstitute.org/|US|Supports artists working in the sacred tradition.
+
+# ---------------------------------------------------------------- LIFE
+life|dating|CatholicMatch|https://www.catholicmatch.com/||Long-running Catholic dating site.
+life|dating|Catholic Singles|https://www.catholicsingles.com/||Dating site for Catholics seeking marriage.
+life|dating|SacredSpark|https://www.sacredspark.app/||Catholic dating app with formation and community.
+life|dating|Ave Maria Singles|https://www.avemariasingles.com/||Dating site for Catholics serious about marriage.
+life|dating|Catholic Chemistry|https://www.catholicchemistry.com/||Catholic dating site and app.
+
+life|marriage|For Your Marriage|https://www.foryourmarriage.org/|US|The U.S. bishops' site on dating, marriage preparation and married life.
+life|marriage|Witness to Love|https://witnesstolove.org/|US|Marriage preparation built on mentor couples.
+life|marriage|Catholic Engaged Encounter|https://www.engagedencounter.com/|US|Weekend retreat for engaged couples.
+life|marriage|Worldwide Marriage Encounter|https://wwme.org/||Weekends that help married couples renew their marriage.
+life|marriage|Retrouvaille|https://www.helpourmarriage.org/||Help for couples in troubled marriages.
+life|marriage|The Alexander House|https://www.thealexanderhouse.org/|US|Coaching and resources for marriages in difficulty.
+life|marriage|Teams of Our Lady|https://www.teamsofourlady.org/|US|Small groups of married couples who pray and grow together.
+life|marriage|Couples for Christ|https://www.couplesforchristglobal.org/|PH|Worldwide lay community for the renewal of family life, founded in the Philippines.
+life|marriage|Theology of the Body Institute|https://tobinstitute.org/||Courses and retreats on St. John Paul II's Theology of the Body.
+
+life|nfp|Natural Family Planning|https://www.usccb.org/topics/natural-family-planning|US|The U.S. bishops' guide to the methods and the teaching behind them.
+life|nfp|Couple to Couple League|https://ccli.org/||Teaches the sympto-thermal method of natural family planning.
+life|nfp|FEMM|https://femmhealth.org/||Fertility education and medical care for women.
+life|nfp|FertilityCare|https://www.fertilitycare.org/||The Creighton Model system and its teachers.
+life|nfp|Billings Ovulation Method|https://www.boma-usa.org/|US|Teachers and materials for the Billings method.
+life|nfp|Natural Womanhood|https://naturalwomanhood.org/||Plain information on fertility awareness methods.
+life|nfp|Saint Paul VI Institute|https://saintpaulvi.com/|US|Home of NaProTechnology and the Creighton Model.
+life|nfp|Springs in the Desert|https://springsinthedesert.org/||Accompaniment for couples carrying infertility.
+life|nfp|Chastity Project|https://chastity.com/||Jason and Crystalina Evert's resources on chastity and dating.
+life|nfp|Courage International|https://couragerc.org/||Apostolate for people who experience same-sex attraction, and their families.
+life|nfp|Integrity Restored|https://integrityrestored.com/||Help for individuals and families affected by pornography.
+life|nfp|Ruah Woods Institute|https://www.ruahwoodsinstitute.org/|US|Theology of the Body curriculum for schools.
+
+life|pregnancy|Walking with Moms in Need|https://www.walkingwithmoms.com/|US|The U.S. bishops' parish program for pregnant and parenting mothers.
+life|pregnancy|Option Line|https://optionline.org/|US|Help at any hour finding a local pregnancy center.
+life|pregnancy|Sisters of Life|https://sistersoflife.org/|US,CA|Religious sisters who serve pregnant women and offer healing after abortion.
+life|pregnancy|Good Counsel Homes|https://goodcounselhomes.org/|US|Homes for pregnant women and mothers with nowhere to live.
+life|pregnancy|Maggie's Place|https://www.maggiesplace.org/|US|Homes and support for pregnant and parenting women.
+life|pregnancy|Elizabeth Ministry|https://elizabethministry.org/||Support through pregnancy, infant loss and infertility.
+life|pregnancy|Be Not Afraid|https://www.benotafraid.net/|US|Support for parents after a difficult prenatal diagnosis.
+life|pregnancy|Catholic Miscarriage Support|https://www.catholicmiscarriagesupport.com/||Practical and spiritual help after miscarriage.
+life|pregnancy|Red Bird Ministries|https://www.redbird.love/|US|Support for families who have lost a child.
+life|pregnancy|Project Rachel|https://hopeafterabortion.com/|US|The Church's ministry of healing after abortion.
+life|pregnancy|Rachel's Vineyard|https://www.rachelsvineyard.org/||Weekend retreats for healing after abortion.
+
+life|parenting|CatholicMom|https://www.catholicmom.com/||Articles and community for Catholic mothers, from Holy Cross Family Ministries.
+life|parenting|Messy Family Project|https://www.messyfamilyproject.org/||Mike and Alicia Hernon on marriage and parenting.
+life|parenting|Teaching Catholic Kids|https://teachingcatholickids.com/||Activities and guidance for parents, from Our Sunday Visitor.
+life|parenting|National Catholic Partnership on Disability|https://ncpd.org/|US|Helps parishes welcome people with disabilities and their families.
+
+life|vocations|Vianney Vocations|https://vianneyvocations.com/|US|Helps dioceses and men discerning the priesthood.
+life|vocations|VISION Vocation Network|https://vocationnetwork.org/||Guide to religious communities, with a vocation match tool.
+life|vocations|Institute on Religious Life|https://religiouslife.com/|US|Promotes and supports consecrated life.
+life|vocations|Council of Major Superiors of Women Religious|https://cmswr.org/|US|Communities of women religious in the United States.
+life|vocations|Serra International|https://serrainternational.org/||Lay people who pray for and support vocations.
+life|vocations|The Labouré Society|https://rescuevocations.org/|US|Helps aspirants clear student debt so they can enter formation.
+life|vocations|Mater Ecclesiae Fund for Vocations|https://fundforvocations.org/|US|Grants toward student loans for those entering religious life.
+
+life|men|Exodus 90|https://exodus90.com/||Ninety days of prayer, asceticism and fraternity for men.
+life|men|That Man Is You|https://paradisusdei.org/that-man-is-you/|US|Parish program for men from Paradisus Dei.
+life|men|Fraternus|https://fraternus.org/|US|Mentoring that forms boys into virtuous Catholic men.
+
+life|women|ENDOW|https://www.endowgroups.org/||Small-group studies for women on Church teaching.
+life|women|Blessed Is She|https://blessedisshe.net/||Daily devotions and community for Catholic women.
+life|women|Walking with Purpose|https://walkingwithpurpose.com/||Bible studies for Catholic women.
+life|women|WINE: Women In the New Evangelization|https://catholicvineyard.com/||Small groups, books and events for women.
+life|women|Well-Read Mom|https://wellreadmom.com/||Reading groups for women working through great books.
+life|women|GIVEN Institute|https://giveninstitute.com/|US|Leadership formation for young Catholic women.
+life|women|Catholic Women in Business|https://www.catholicwomeninbusiness.com/||Community and writing for Catholic women at work.
+life|women|Radiant|https://radiantmagazine.com/||Magazine for young Catholic women.
+
+life|health|CatholicTherapists.com|https://www.catholictherapists.com/|US|Directory of therapists faithful to Church teaching.
+life|health|CatholicPsych Institute|https://www.catholicpsych.com/||Mentorship and resources joining psychology and the Catholic faith.
+life|health|Souls and Hearts|https://www.soulsandhearts.com/||Psychology resources grounded in a Catholic understanding of the person.
+life|health|MyCatholicDoctor|https://mycatholicdoctor.com/|US|Telehealth with clinicians who practice in line with Church teaching.
+life|health|Catholic Medical Association|https://www.cathmed.org/|US|Association of Catholic physicians and health professionals.
+life|health|National Catholic Bioethics Center|https://www.ncbcenter.org/|US|Guidance on medical ethics, with a consultation service.
+life|health|Catholic in Recovery|https://catholicinrecovery.com/||Sacramental recovery groups for addictions and attachments.
+life|health|Calix Society|https://www.calixsociety.org/|US|Fellowship of Catholics in recovery from addiction.
+life|health|Association of Catholic Mental Health Ministers|https://catholicmhm.org/|US|Supports parish ministry to people living with mental illness.
+life|health|The Sanctuary Course for Catholics|https://sanctuarymentalhealth.org/catholics/||Parish small-group course on faith and mental health.
+life|health|Divine Mercy University|https://divinemercy.edu/|US|Graduate programs in psychology and counseling.
+life|health|Pietra Fitness|https://pietrafitness.com/||Stretching and strengthening workouts joined to Christian prayer.
+life|health|SoulCore|https://soulcore.com/||Core exercise paired with the prayers of the Rosary.
+
+life|work|Legatus|https://legatus.org/||Organization of Catholic business leaders.
+life|work|SENT Ventures|https://www.sentventures.com/|US|Community of Catholic entrepreneurs.
+life|work|Tepeyac Leadership Initiative|https://tliprogram.org/||Leadership formation for lay Catholic professionals.
+life|work|Catholic Leadership Institute|https://www.catholicleaders.org/|US|Leadership formation for clergy and lay leaders.
+life|work|CAPP-USA|https://capp-usa.org/|US|Teaches Catholic social doctrine to people in business.
+life|work|Catholic Bar Association|https://www.catholicbar.org/|US|Association of Catholic lawyers.
+life|work|National Association of Catholic Nurses|https://nacn-usa.org/|US|Association of Catholic nurses in the United States.
+life|work|WalletWin|https://walletwin.com/||Personal finance coaching for Catholics.
+life|work|Compass Catholic Ministries|https://compasscatholic.org/||Teaching on money from Scripture and Church teaching.
+life|work|Solidarity HealthShare|https://solidarityhealthshare.org/|US|Health care sharing ministry based on Catholic teaching.
+
+life|jobs|CatholicJobs.com|https://catholicjobs.com/|US|Job board for parishes, dioceses, schools and Catholic organizations.
+life|jobs|NFCYM Job Bank|https://nfcym.org/jobs/|US|Free listings of youth ministry positions.
+life|jobs|ACE Job Board|https://ace.nd.edu/jobs|US|Openings in Catholic schools, from Notre Dame's Alliance for Catholic Education.
+life|jobs|NCEA Career Center|https://careers.ncea.org/|US|Jobs in Catholic schools.
+life|jobs|Catholic Recruiter Associates|https://catholicrecruiter.com/|US|Search firm for Catholic organizations.
+
+life|home|Catholic All Year|https://catholicallyear.com/||Kendra Tierney's guide to living the liturgical year at home.
+life|home|Theology of Home|https://theologyofhome.com/||Writing and goods on the meaning of home.
+life|home|Catholic Cuisine|http://catholiccuisine.blogspot.com/||Recipes for feast days through the liturgical year.
+life|home|Plating Grace|https://platinggrace.com/|US|Fr. Leo Patalinghug's ministry of food, faith and family.
+life|home|Catholic Foodie|https://catholicfoodie.substack.com/||Jeff Young on where food meets faith.
+
+life|grief|Bereavement and funerals|https://www.usccb.org/prayer-and-worship/bereavement-and-funerals|US|The U.S. bishops on Catholic funerals and praying for the dead.
+life|grief|Good Mourning Ministry|https://www.goodmourningministry.net/|US|Grief workshops for parishes.
+
+# ---------------------------------------------------------------- GATHER
+gather|young-adults|Young Catholic Professionals|https://www.youngcatholicprofessionals.org/|US|Chapters in cities across the United States, with networking, mentoring and formation.
+gather|young-adults|DC Social Collective|https://www.dcsocialcollective.com/|US|Young adult social community in the DC, Maryland and Virginia region, with dances, socials and formation nights.
+gather|young-adults|Catholic Young Adult Groups|https://www.catholicyoungadultgroups.org/|US|Directory of young adult groups across the United States.
+gather|young-adults|Run with Saints|https://runwithsaints.org/|US|Connects Catholics through shared interests, from hiking to concerts.
+gather|young-adults|Catholic Underground|https://www.catholicunderground.net/|US|Evenings of adoration and music led by the Franciscan Friars of the Renewal.
+gather|young-adults|FrassatiUSA|https://frassatiusa.org/|US|Promotes the life and spirit of St. Pier Giorgio Frassati.
+gather|young-adults|Catholic Beer Club|https://www.catholicbeerclub.com/|US|Casual gatherings for young adult Catholics in cities across the country.
+gather|young-adults|Creatio|https://creatio.org/|US|Outdoor expeditions and mission trips for young adults.
+gather|young-adults|Camp Wojtyla|https://www.camp-w.com/|US|Catholic outdoor adventure camp in Colorado.
+gather|young-adults|Nightfever|https://nightfever.org/en/||Evenings of open churches, candles and adoration in city centers.
+gather|young-adults|Hakuna|https://hakuna.org/|ES|Young adult movement of Eucharistic adoration and music, begun in Spain.
+gather|young-adults|Pure in Heart|https://pureinheart.ie/|IE|Young adult community in Ireland.
+gather|young-adults|Holy Family Mission|https://holyfamilymission.ie/|IE|Residential formation year for young adults in Ireland.
+gather|young-adults|Jesus Youth|https://www.jesusyouth.org/|IN|International Catholic youth movement that began in Kerala.
+gather|young-adults|Lednica 2000|https://lednica2000.pl/|PL|Annual gathering of young people at Lednica in Poland.
+
+gather|campus|FOCUS|https://www.focus.org/|US|Fellowship of Catholic University Students, with missionaries on college campuses.
+gather|campus|Newman Connection|https://connection.newmanministry.com/|US|Connects students with the Catholic campus ministry at their college.
+gather|campus|Saint Paul's Outreach|https://www.spo.org/|US|Campus missionaries and households of students.
+gather|campus|Evangelical Catholic|https://www.evangelicalcatholic.org/|US|Trains campus ministries and parishes in small-group evangelization.
+gather|campus|Catholic Christian Outreach|https://cco.ca/|CA|University student movement in Canada.
+
+gather|movements|Opus Dei|https://opusdei.org/en-us/||Personal prelature helping lay people seek holiness in ordinary work.
+gather|movements|Communion and Liberation|https://english.clonline.org/||Movement founded by Fr. Luigi Giussani.
+gather|movements|Focolare|https://www.focolare.org/en/||Movement founded by Chiara Lubich for unity.
+gather|movements|Neocatechumenal Way|https://neocatechumenaleiter.org/en/||Itinerary of Christian formation lived in small parish communities.
+gather|movements|Emmanuel Community|https://emmanuel.info/en/||Community of adoration, compassion and evangelization, founded in France.
+gather|movements|Regnum Christi|https://www.regnumchristi.com/en/||Federation of lay people, consecrated members and the Legionaries of Christ.
+gather|movements|CHARIS|https://www.charis.international/en/||The international service of the Catholic Charismatic Renewal.
+gather|movements|Community of Sant'Egidio|https://www.santegidio.org/||Lay community of prayer, service to the poor and peace.
+gather|movements|Schoenstatt|https://schoenstatt.org/en/||Marian movement founded by Fr. Joseph Kentenich.
+gather|movements|Cursillo|https://www.natl-cursillo.org/|US|The Cursillo movement in the United States.
+gather|movements|Lay Dominicans|https://laydominicans.org/|US|Lay members of the Order of Preachers.
+gather|movements|Secular Franciscan Order|https://www.secularfranciscansusa.org/|US|Lay Franciscans in the United States.
+gather|movements|Madonna House|https://www.madonnahouse.org/|CA|Community of lay people and priests founded by Catherine Doherty.
+gather|movements|Shalom Catholic Community|https://comshalom.org/en/|BR|Missionary community founded in Brazil.
+
+gather|events|SEEK|https://seek.focus.org/|US|FOCUS's annual conference for college students and young adults.
+gather|events|National Eucharistic Congress|https://www.eucharisticcongress.org/|US|National gathering of the Eucharistic Revival.
+gather|events|World Youth Day Seoul 2027|https://wydseoul.org/|KR|The next international World Youth Day.
+
+gather|fraternal|Knights of Columbus|https://www.kofc.org/||Fraternal organization of Catholic men devoted to charity.
+gather|fraternal|Catholic Daughters of the Americas|https://catholicdaughters.org/|US|Organization of Catholic women devoted to charity and prayer.
+gather|fraternal|Knights of Peter Claver|https://www.kofpc.org/|US|Historically Black Catholic fraternal order.
+gather|fraternal|National Council of Catholic Women|https://www.nccw.org/|US|Federation of Catholic women's organizations.
+gather|fraternal|Catholic Women's League of Canada|https://cwl.ca/|CA|National organization of Catholic women in Canada.
+gather|fraternal|Order of Malta|https://www.orderofmalta.int/||Lay religious order serving the sick and the poor.
+gather|fraternal|Order of the Holy Sepulchre|https://www.oessh.va/content/ordineequestresantosepolcro/en.html||Order of knights and dames supporting the Church in the Holy Land.
+
+# ---------------------------------------------------------------- SERVE
+serve|charity|Caritas Internationalis|https://www.caritas.org/||Confederation of the Church's relief and development agencies.
+serve|charity|Catholic Relief Services|https://www.crs.org/|US|Overseas relief and development agency of the U.S. bishops.
+serve|charity|Catholic Charities USA|https://www.catholiccharitiesusa.org/|US|National network of Catholic social service agencies.
+serve|charity|Society of St. Vincent de Paul|https://ssvpusa.org/|US|Person-to-person service to people in need, through home visits and food pantries.
+serve|charity|Aid to the Church in Need|https://www.churchinneed.org/||Pontifical foundation supporting persecuted and poor Christians.
+serve|charity|CNEWA|https://cnewa.org/||Papal agency supporting the Eastern Churches and the peoples they serve.
+serve|charity|Cross Catholic Outreach|https://crosscatholic.org/|US|Relief and development aid delivered through local dioceses and parishes.
+serve|charity|Catholic Extension|https://www.catholicextension.org/|US|Supports the Church in the poorest parts of the United States.
+serve|charity|Mary's Meals|https://www.marysmeals.org/||Daily school meals for children in the world's poorest communities.
+serve|charity|Malteser International|https://www.malteser-international.org/en.html||Humanitarian relief agency of the Order of Malta.
+serve|charity|Jesuit Refugee Service|https://jrs.net/en/||Accompanies and serves refugees.
+serve|charity|Unbound|https://www.unbound.org/|US|Sponsorship of children and elders, founded by lay Catholics.
+serve|charity|CMMB|https://cmmb.org/|US|Catholic Medical Mission Board, health care for women and children.
+serve|charity|Little Sisters of the Poor|https://littlesistersofthepoor.org/|US|Sisters who care for the elderly poor.
+serve|charity|Christ in the City|https://christinthecity.org/|US|Missionaries who befriend people living on the street.
+serve|charity|Dismas Ministry|https://dismasministry.org/|US|Bibles and faith materials for people in prison.
+serve|charity|CAFOD|https://cafod.org.uk/|GB|The aid agency of the Church in England and Wales.
+serve|charity|Trócaire|https://www.trocaire.org/|IE|The overseas development agency of the Church in Ireland.
+serve|charity|Caritas Australia|https://www.caritas.org.au/|AU|The aid agency of the Church in Australia.
+serve|charity|Development and Peace|https://devp.org/en/|CA|Caritas Canada.
+serve|charity|Caritas Philippines|https://www.caritas.org.ph/|PH|The social action arm of the Philippine bishops.
+
+serve|missions|Pontifical Mission Societies|https://www.pontificalmissions.org/|US|The Pope's societies supporting mission dioceses.
+serve|missions|Maryknoll|https://www.maryknoll.org/|US|The Catholic foreign mission society of the United States.
+serve|missions|Family Missions Company|https://www.familymissionscompany.com/|US|Lay missionaries, including whole families, serving overseas.
+serve|missions|Salesian Missions|https://salesianmissions.org/|US|The U.S. development arm of the Salesians of Don Bosco.
+serve|missions|Columban Missionaries|https://columban.org/|US|Missionary society of priests and lay missionaries.
+serve|missions|Glenmary Home Missioners|https://glenmary.org/|US|Missionaries serving rural America.
+serve|missions|St. Paul Street Evangelization|https://streetevangelization.com/||Trains Catholics to share the faith in public places.
+serve|missions|Renewal Ministries|https://www.renewalministries.net/||Ralph Martin's ministry of renewal and evangelization.
+
+serve|parish|Divine Renovation|https://divinerenovation.org/||Helps parishes move from maintenance to mission.
+serve|parish|Amazing Parish|https://amazingparish.org/|US|Coaching for pastors and parish leadership teams.
+serve|parish|Rebuilt|https://www.rebuiltparish.com/|US|Lessons in parish renewal from the Church of the Nativity in Timonium, Maryland.
+
+serve|prolife|Pro-Life Activities|https://www.usccb.org/prolife|US|The U.S. bishops' office on the dignity of human life.
+serve|prolife|March for Life|https://marchforlife.org/|US|The annual march in Washington, D.C.
+serve|prolife|40 Days for Life|https://www.40daysforlife.com/||Campaigns of prayer and fasting for an end to abortion.
+serve|prolife|Human Life International|https://www.hli.org/||Pro-life and family education worldwide.
+serve|prolife|Catholic Mobilizing Network|https://catholicsmobilizing.org/|US|Works to end the death penalty and promote restorative justice.
+
+serve|volunteer|Catholic Volunteer Network|https://catholicvolunteernetwork.org/|US|Directory of full-time faith-based service programs.
+serve|volunteer|Jesuit Volunteer Corps|https://www.jesuitvolunteers.org/|US|A year or more of full-time service in community.
+
+serve|public|Dicastery for Promoting Integral Human Development|https://www.humandevelopment.va/en.html|VA|The Holy See's office for justice, peace, migrants and care for creation.
+serve|public|Becket|https://www.becketfund.org/|US|Nonprofit law firm defending religious liberty for people of all faiths.
+serve|public|Acton Institute|https://www.acton.org/|US|Think tank on faith, freedom and economics.
+serve|public|CatholicVote|https://www.catholicvote.org/|US|Catholic civic engagement organization and publisher of The LOOP.
+serve|public|Catholic Voices|https://catholicvoices.org.uk/|GB|Trains lay people to explain the Church's teaching in the media.
+serve|public|Catholic Climate Covenant|https://catholicclimatecovenant.org/|US|Helps U.S. Catholics act on the Church's teaching on care for creation.
+serve|public|Laudato Si' Movement|https://laudatosimovement.org/||Catholics acting on the encyclical Laudato Si'.
+serve|public|Center for Social Concerns|https://socialconcerns.nd.edu/|US|Notre Dame's center for Catholic social tradition and community engagement.
+
+# ---------------------------------------------------------------- SHOP
+shop|gifts|The Catholic Company|https://www.catholiccompany.com/|US|Catholic books, gifts and sacramentals.
+shop|gifts|Catholic to the Max|https://www.catholictothemax.com/|US|Catholic art, gifts and devotional goods.
+shop|gifts|House of Joppa|https://houseofjoppa.com/|US|Catholic home goods, jewelry and gifts.
+shop|gifts|Be A Heart|https://beaheart.com/|US|Catholic goods for the home and family.
+shop|gifts|The Saintmaker|https://thesaintmaker.com/|US|A planner built around the Catholic life, from Sophia Institute Press.
+shop|gifts|Rugged Rosaries|https://ruggedrosaries.com/|US|Durable handmade rosaries.
+shop|gifts|Chews Life|https://chewslife.com/|US|Rosaries and rosary bracelets for everyday use.
+shop|gifts|West Coast Catholic|https://westcoastcatholic.co/|US|Catholic home goods and gifts.
+shop|gifts|Catholic Family Crate|https://www.catholicfamilycrate.com/|US|Monthly box for living the liturgical year at home.
+
+shop|art|Baritus Catholic Illustration|https://barituscatholic.com/|US|Prints and illustrations of the saints.
+shop|art|Daniel Mitsui|https://www.danielmitsui.com/|US|Ink drawings in the tradition of medieval sacred art.
+shop|art|Portraits of Saints|https://portraitsofsaints.com/|US|Painted portraits of the saints as prints and cards.
+
+shop|clothing|Litany NYC|https://www.litanynyc.com/|US|Women's clothing designed by Catholics in New York.
+shop|clothing|Veils by Lily|https://www.veilsbylily.com/|US|Chapel veils and mantillas.
+shop|clothing|Brick House in the City|https://brickhouseinthecity.com/|US|Catholic T-shirts and apparel.
+shop|clothing|Sock Religious|https://sockreligious.com/|US|Socks with saints on them.
+
+shop|food|Monastery Greetings|https://www.monasterygreetings.com/|US|Food and gifts made by monasteries and religious communities.
+shop|food|Mystic Monk Coffee|https://www.mysticmonkcoffee.com/|US|Coffee roasted by the Carmelite monks of Wyoming.
+shop|food|Trappist Preserves|https://www.trappistpreserves.com/|US|Jams and jellies made by the monks of St. Joseph's Abbey.
+shop|food|Gethsemani Farms|https://www.gethsemanifarms.org/|US|Fudge, fruitcake and cheese from the Abbey of Gethsemani.
+shop|food|New Clairvaux Vineyard|https://www.newclairvauxvineyard.com/|US|Wine made by the Trappist monks of Vina, California.
+shop|food|Birra Nursia|https://birranursia.com/|IT|Beer brewed by the Benedictine monks of Norcia.
+
+shop|kids|Shining Light Dolls|https://shininglightdolls.com/|US|Saint dolls and books for young children.
+shop|kids|Tiny Saints|https://tinysaints.com/|US|Small saint charms for children.
+
+shop|liturgical|Autom|https://www.autom.com/|US|Church supplies and religious goods.
+shop|liturgical|Granda Liturgical Arts|https://www.granda.com/en||Workshop for sacred art, vestments and church furnishings.
+
+# ---------------------------------------------------------------- CHURCH
+church|holy-see|The Holy See|https://www.vatican.va/content/vatican/en.html|VA|The official website of the Holy See.
+church|holy-see|Holy See Press Office|https://press.vatican.va/content/salastampa/en.html|VA|The daily bulletin of the Holy See.
+church|holy-see|L'Osservatore Romano|https://www.osservatoreromano.va/en.html|VA|The newspaper of the Holy See.
+church|holy-see|Dicastery for the Doctrine of the Faith|https://www.doctrinafidei.va/en.html|VA|The Holy See's office for doctrine.
+church|holy-see|Synod|https://www.synod.va/en.html|VA|The General Secretariat of the Synod.
+church|holy-see|Dicastery for Laity, Family and Life|http://www.laityfamilylife.va/content/laityfamilylife/en.html|VA|The Holy See's office for lay people, families and World Youth Day.
+church|holy-see|Vatican Apostolic Library|https://www.vaticanlibrary.va/en/|VA|The library of the popes.
+church|holy-see|Peter's Pence|https://www.obolodisanpietro.va/en.html|VA|The faithful's offering in support of the Pope's mission and charity.
+church|holy-see|United States Conference of Catholic Bishops|https://www.usccb.org/|US|The bishops of the United States, with the daily readings and teaching documents.
+church|holy-see|Catholic Bishops' Conference of the Philippines|https://cbcponline.net/|PH|The bishops of the Philippines.
+
+church|orders|Society of Jesus|https://www.jesuits.global/||The Jesuits.
+church|orders|Order of Preachers|https://www.op.org/||The Dominicans.
+church|orders|Order of Friars Minor|https://ofm.org/||The Franciscans.
+church|orders|Capuchin Franciscans|https://www.ofmcap.org/en/||The Order of Friars Minor Capuchin.
+church|orders|Benedictine Confederation|https://osb.org/||The Order of St. Benedict.
+church|orders|Discalced Carmelites|https://www.carmelitaniscalzi.com/en/||The Order of Discalced Carmelites.
+church|orders|Salesians of Don Bosco|https://www.sdb.org/en||The Salesians.
+church|orders|Trappists|https://ocso.org/||The Order of Cistercians of the Strict Observance.
+church|orders|Carthusians|https://chartreux.org/en/||The Carthusian Order.
+church|orders|Redemptorists|https://www.cssr.news/||The Congregation of the Most Holy Redeemer.
+church|orders|Mother Teresa Center|https://www.motherteresa.org/||The Missionaries of Charity on the life and message of St. Teresa of Calcutta.
+church|orders|Daughters of St. Paul|https://pauline.org/||Sisters who evangelize through media.
+church|orders|Franciscan Friars of the Renewal|https://www.franciscanfriars.com/|US|Friars serving the poor and preaching renewal, founded in the Bronx.
+church|orders|Dominican Friars, Province of St. Joseph|https://www.dominicanfriars.org/|US|The Dominicans of the eastern United States.
+church|orders|Dominican Sisters of St. Cecilia|https://www.nashvilledominican.org/|US|Teaching sisters based in Nashville.
+church|orders|Dominican Sisters of Mary, Mother of the Eucharist|https://www.sistersofmary.org/|US|Teaching sisters based in Ann Arbor.
+church|orders|Norbertines of St. Michael's Abbey|https://stmichaelsabbey.com/|US|Canons regular in Orange County, California.
+church|orders|Marian Fathers|https://www.marian.org/|US|The Marians of the Immaculate Conception, promoters of Divine Mercy.
+church|orders|Congregation of Holy Cross|https://www.holycrossusa.org/|US|Priests and brothers serving in education, parishes and missions.
+church|orders|Paulist Fathers|https://paulist.org/|US|Missionary society founded in the United States.
+church|orders|Saint Meinrad Archabbey|https://www.saintmeinrad.org/|US|Benedictine monastery and seminary in Indiana.
+church|orders|Monks of Norcia|https://en.nursia.org/|IT|Benedictine monks at the birthplace of St. Benedict.
+church|orders|Institute of Christ the King Sovereign Priest|https://institute-christ-king.org/||Society of apostolic life dedicated to the traditional Roman liturgy.
+
+church|eastern|Ukrainian Greek Catholic Church|https://ugcc.ua/en/|UA|The largest of the Eastern Catholic Churches.
+church|eastern|Syro-Malabar Church|https://www.syromalabarchurch.in/|IN|Eastern Catholic Church of the St. Thomas Christians.
+church|eastern|Syro-Malankara Catholic Church|https://www.catholicate.net/|IN|Eastern Catholic Church of the West Syriac tradition in India.
+church|eastern|Eparchy of Saint Maron of Brooklyn|https://www.stmaron.org/|US|Maronite Catholics of the eastern United States.
+church|eastern|Melkite Eparchy of Newton|https://melkite.org/|US|Melkite Greek Catholics of the United States.
+church|eastern|Byzantine Catholic Archeparchy of Pittsburgh|https://www.archpitt.org/|US|The Byzantine Catholic metropolitan church in the United States.
+church|eastern|Chaldean Catholic Diocese of St. Thomas|https://chaldeanchurch.org/|US|Chaldean Catholics of the eastern United States.
+church|eastern|God With Us Online|https://godwithusonline.org/|US|Eastern Catholic catechesis, live and recorded.
+church|eastern|Byzantine Catholic Seminary|https://www.bcs.edu/|US|Seminary of Saints Cyril and Methodius in Pittsburgh.
+church|eastern|Sheptytsky Institute|https://sheptytskyinstitute.ca/|CA|Institute of Eastern Christian studies in Toronto.
+church|eastern|Ordinariate of the Chair of St. Peter|https://ordinariate.net/|US,CA|Catholics of the Anglican tradition in North America.
+church|eastern|Ordinariate of Our Lady of Walsingham|https://www.ordinariate.org.uk/|GB|Catholics of the Anglican tradition in Britain.
+
+church|ecumenism|Dicastery for Promoting Christian Unity|http://www.christianunity.va/content/unitacristiani/en.html|VA|The Holy See's office for dialogue with other Christians.
+church|ecumenism|Likoudis Legacy Foundation|https://likoudislegacy.com/|US|Research institute devoted to the unity of the Churches, East and West.
+church|ecumenism|Pro Oriente|https://www.pro-oriente.at/en/|AT|Foundation for relations between the Catholic Church and the Eastern Churches.
+church|ecumenism|Centro Pro Unione|https://www.prounione.it/en/|IT|Ecumenical research and study center in Rome.
+church|ecumenism|Taizé|https://www.taize.fr/en|FR|Ecumenical monastic community that welcomes young people for prayer.
+
+church|reference|MassTimes|https://www.masstimes.org/||Mass, confession and adoration times for parishes around the world.
+church|reference|Catholic-Hierarchy|https://www.catholic-hierarchy.org/||Reference on bishops and dioceses, current and historical.
+church|reference|GCatholic|https://gcatholic.org/||Reference on dioceses, churches and the hierarchy worldwide.
+church|reference|CARA|https://cara.georgetown.edu/|US|Research center that publishes statistics on the Church.
+church|reference|CELAM|https://celam.org/||Council of the bishops' conferences of Latin America and the Caribbean.
+church|reference|SECAM|https://secam.org/||Symposium of the bishops' conferences of Africa and Madagascar.
+church|reference|AMECEA|https://amecea.org/||Association of the bishops' conferences of Eastern Africa.
+church|reference|FABC|https://fabc.org/||Federation of Asian Bishops' Conferences.

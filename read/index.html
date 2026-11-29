@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Read | Koinonia, a Catholic home on the web</title>
-<meta name="description" content="New writing from Catholic Substacks, journals and news outlets, gathered in one place and updated through the day.">
+<title>Read | Koinonia, the Catholic home base</title>
+<meta name="description" content="New writing from Catholic Substacks, journals and news outlets, with the publishers and booksellers behind Catholic books.">
 <meta name="theme-color" content="#2E6B3F">
-<link rel="canonical" href="https://liquid1188.github.io/koinonia/read/">
-<meta property="og:title" content="Koinonia, a Catholic home on the web">
-<meta property="og:description" content="Saturday of the Thirty-Fourth Week of Ordinary Time. Today's readings, writing, podcasts and prayer, gathered for Catholics.">
+<meta property="og:title" content="Koinonia, the Catholic home base">
+<meta property="og:description" content="Saturday of the Thirty-Fourth Week of Ordinary Time. Everything Catholic in one place, sorted by what you need and where you are.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/style.css?v=5">
 <style>:root{--lit:#2E6B3F;--lit-tint:#EEF5F0}</style>
+<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}</style></noscript>
 </head>
-<body class="page-read">
+<body class="page-read" data-base="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead-in">
@@ -25,14 +25,21 @@
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M8 13h24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="13" r="5.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       <span class="brand-word">Koinonia</span>
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
       <a href="../">Today</a>
       <a href="../read/" aria-current="page">Read</a>
+      <a href="../watch/">Watch</a>
       <a href="../listen/">Listen</a>
-      <a href="../ask/">Ask</a>
       <a href="../pray/">Pray</a>
+      <a href="../learn/">Learn</a>
+      <a href="../life/">Life</a>
       <a href="../gather/">Gather</a>
-      <a href="../directory/">Directory</a>
+      <a href="../serve/">Serve</a>
+      <a href="../shop/">Shop</a>
+      <a href="../church/">Church</a>
+      <a href="../near/">Near you</a>
+      <a href="../directory/">Search</a>
     </nav>
   </div>
   <div class="litband" title="Liturgical colour of the day: Green"></div>
@@ -42,28 +49,33 @@
 <section class="page-head">
   <div class="wrap">
     <h1>Read</h1>
-    <p class="lede">New writing from 14 Catholic Substacks, the major journals of opinion, and the Catholic press. The newest pieces come first; everything links to the writer's own site.</p>
-    <nav class="jump" aria-label="On this page"><a href="#substacks">Substacks</a><a href="#journals">Journals</a><a href="#news">News</a><a href="#writers">Writers we follow</a></nav>
+    <p class="lede">News, magazines, Substacks, publishers and booksellers. New writing comes first, and every piece links to its writer&#39;s own site.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#latest-substacks">New on Substack</a><a href="#latest-journals">New in the journals</a><a href="#latest-news">Latest news</a>
+      <a href="#listings">All 107 listings</a>
+    </nav>
+    <p class="localbar small" data-localbar hidden>Showing what is in <strong data-country-name></strong> first. <a href="../near/">Change country</a></p>
+
   </div>
 </section>
 
-<section class="band" id="substacks">
+<section class="band" id="latest-substacks">
   <div class="wrap">
-    <div class="band-head"><h2>From Catholic Substacks</h2></div>
+    <div class="band-head"><h2>New on Substack</h2></div>
     <div class="filter" data-filter="substack-list">
       <button type="button" class="chip" aria-pressed="true" data-value="">All</button>
 <button type="button" class="chip" aria-pressed="false" data-value="The Pillar">The Pillar</button><button type="button" class="chip" aria-pressed="false" data-value="Where Peter Is">Where Peter Is</button><button type="button" class="chip" aria-pressed="false" data-value="Tradition &amp; Renewal">Tradition &amp; Renewal</button><button type="button" class="chip" aria-pressed="false" data-value="The Lamp">The Lamp</button><button type="button" class="chip" aria-pressed="false" data-value="Matt Fradd&#39;s Terrifying Ruminations">Matt Fradd&#39;s Terrifying Ruminations</button><button type="button" class="chip" aria-pressed="false" data-value="The Scandal of Reading">The Scandal of Reading</button><button type="button" class="chip" aria-pressed="false" data-value="SDG&#39;s Dailies &amp; Sundays">SDG&#39;s Dailies &amp; Sundays</button><button type="button" class="chip" aria-pressed="false" data-value="Other Feminisms">Other Feminisms</button><button type="button" class="chip" aria-pressed="false" data-value="Third Space">Third Space</button><button type="button" class="chip" aria-pressed="false" data-value="The Social Catholic">The Social Catholic</button><button type="button" class="chip" aria-pressed="false" data-value="Chris Damian writes">Chris Damian writes</button><button type="button" class="chip" aria-pressed="false" data-value="Brett Salkeld">Brett Salkeld</button><button type="button" class="chip" aria-pressed="false" data-value="Catholic Manhood">Catholic Manhood</button><button type="button" class="chip" aria-pressed="false" data-value="Catholic Conversations with TCA">Catholic Conversations with TCA</button>    </div>
     <div class="story-list" id="substack-list">
 <div data-source="Catholic Conversations with TCA"><article class="story">
-  <p class="rubric">Catholic Conversations with TCA<span class="when">11 hours ago</span></p>
+  <p class="rubric">Catholic Conversations with TCA<span class="when">7 hours ago</span></p>
   <h3 class="story-title"><a href="https://catholicassociation.substack.com/p/congress-can-protect-our-children">Congress Can Protect Our Children. Will It Finally Pass KOSA?</a></h3>
 <p class="story-sum">The Wall Street Journal recently warned Congress not to waste its remaining weeks in session. Passing legislation to protect children should be high on its agenda.</p></article>
 </div><div data-source="Where Peter Is"><article class="story">
-  <p class="rubric">Where Peter Is<span class="when">15 hours ago</span></p>
+  <p class="rubric">Where Peter Is<span class="when">11 hours ago</span></p>
   <h3 class="story-title"><a href="https://wherepeteris.com/morning-keys-spadaro-sees-a-mystic-in-francis-diary/">Morning Keys: Spadaro sees a mystic in Francis’ diary</a></h3>
-<p class="story-sum">Fr. Antonio Spadaro says Pope Francis&#39; private diary reveals a mystic who made his decisions in prayer. Plus Pope Leo XIV begins his Advent parish visits and calls for a faith that becomes charity. The post Morning Keys: Spadaro sees a…</p></article>
+<p class="story-sum">Fr. Antonio Spadaro says Pope Francis&#39; private diary reveals a mystic who made his decisions in prayer. Plus Pope Leo XIV begins his Advent parish visits and calls for a faith that becomes charity.</p></article>
 </div><div data-source="The Pillar"><article class="story">
-  <p class="rubric">The Pillar<span class="when">1 day ago</span></p>
+  <p class="rubric">The Pillar<span class="when">23 hours ago</span></p>
   <h3 class="story-title"><a href="https://www.pillarcatholic.com/p/nuncio-to-zdk-synodality-is-above">Nuncio to ZdK: Synodality is ‘above all listening to the Lord’</a></h3>
 <p class="story-sum">The new apostolic nuncio to Germany met with members of an influential lay group Friday.</p></article>
 </div><div data-source="The Pillar"><article class="story">
@@ -81,7 +93,7 @@
 </div><div data-source="Where Peter Is"><article class="story">
   <p class="rubric">Where Peter Is<span class="when">1 day ago</span></p>
   <h3 class="story-title"><a href="https://wherepeteris.com/morning-keys-francis-was-one-of-us-fernandez-says/">Morning Keys: Francis was one of us, Fernández says</a></h3>
-<p class="story-sum">Cardinal Víctor Manuel Fernández says Pope Francis&#39; private diary shows a pilgrim who struggled like the rest of us, as the book reaches readers in Spain and Germany. Plus the Vatican names new commissioners for the Heralds of the Gospel…</p></article>
+<p class="story-sum">Cardinal Víctor Manuel Fernández says Pope Francis&#39; private diary shows a pilgrim who struggled like the rest of us, as the book reaches readers in Spain and Germany. Plus the Vatican names new commissioners for the Heralds of the Gospel.</p></article>
 </div><div data-source="The Pillar"><article class="story">
   <p class="rubric">The Pillar<span class="when">2 days ago</span></p>
   <h3 class="story-title"><a href="https://www.pillarcatholic.com/p/who-will-be-the-next-archbishop-of-9c6">Who will be the next Archbishop of Paris?</a></h3>
@@ -89,7 +101,7 @@
 </div><div data-source="Where Peter Is"><article class="story">
   <p class="rubric">Where Peter Is<span class="when">2 days ago</span></p>
   <h3 class="story-title"><a href="https://wherepeteris.com/a-thanksgiving-message-from-where-peter-is/">A Thanksgiving Message from Where Peter Is</a></h3>
-<p class="story-sum">Happy Thanksgiving from all of us at Where Peter Is. Today, families across the United States will be coming together around their tables to give thanks. On behalf of our editorial team, I want to say thank you. “Give thanks... The post A…</p></article>
+<p class="story-sum">Happy Thanksgiving from all of us at Where Peter Is. Today, families across the United States will be coming together around their tables to give thanks. On behalf of our editorial team, I want to say thank you. “Give thanks...</p></article>
 </div><div data-source="The Pillar"><article class="story">
   <p class="rubric">The Pillar<span class="when">2 days ago</span></p>
   <h3 class="story-title"><a href="https://www.pillarcatholic.com/p/starting-seven-november-26-2026">Starting Seven: November 26, 2026</a></h3>
@@ -101,7 +113,7 @@
 </div><div data-source="Where Peter Is"><article class="story">
   <p class="rubric">Where Peter Is<span class="when">2 days ago</span></p>
   <h3 class="story-title"><a href="https://wherepeteris.com/morning-keys-diary-reveals-francis-faith-spadaro-says/">Morning Keys: Diary reveals Francis’ faith, Spadaro says</a></h3>
-<p class="story-sum">Fr. Antonio Spadaro says Pope Francis&#39; private diary reveals a man of deep faith, and Where Peter Is publishes documents showing Malachi Martin was laicized in 1965. Plus Pope Leo XIV on interreligious dialogue and disarmament. The post…</p></article>
+<p class="story-sum">Fr. Antonio Spadaro says Pope Francis&#39; private diary reveals a man of deep faith, and Where Peter Is publishes documents showing Malachi Martin was laicized in 1965. Plus Pope Leo XIV on interreligious dialogue and disarmament.</p></article>
 </div><div data-source="Tradition &amp; Renewal"><article class="story">
   <p class="rubric">Tradition &amp; Renewal<span class="when">3 days ago</span></p>
   <h3 class="story-title"><a href="https://traditionandrenewal.substack.com/p/the-fault-lines-of-the-contemporary">The Fault Lines of the Contemporary Church</a></h3>
@@ -149,7 +161,7 @@
 </div><div data-source="Where Peter Is"><article class="story">
   <p class="rubric">Where Peter Is<span class="when">5 days ago</span></p>
   <h3 class="story-title"><a href="https://wherepeteris.com/third-space-podcast-chris-kellerman-sj-slavery-and-ai/">Third Space Podcast: Chris Kellerman, SJ – Slavery and AI</a></h3>
-<p class="story-sum">Fr. Chris Kellerman, SJ, returns to the Third Space podcast to discuss Pope Leo XIV&#39;s encyclical Magnifica Humanitas and the Church&#39;s history with slavery. He also talks about his advocacy work on artificial intelligence for the Jesuits…</p></article>
+<p class="story-sum">Fr. Chris Kellerman, SJ, returns to the Third Space podcast to discuss Pope Leo XIV&#39;s encyclical Magnifica Humanitas and the Church&#39;s history with slavery. He also talks about his advocacy work on artificial intelligence for the Jesuits.</p></article>
 </div><div data-source="Third Space"><article class="story">
   <p class="rubric">Third Space<span class="when">5 days ago</span></p>
   <h3 class="story-title"><a href="https://www.catholicthirdspace.com/p/52-chris-kellerman-sj-slavery-and">52: Chris Kellerman, SJ - Slavery and AI</a></h3>
@@ -174,142 +186,22 @@
   <p class="rubric">Catholic Conversations with TCA<span class="when">Nov 19</span></p>
   <h3 class="story-title"><a href="https://catholicassociation.substack.com/p/ep-396-ann-corkery-on-temperament-2a9484a1">Ep. 396 Ann Corkery on Temperament &amp; the Spiritual Life PLUS Frank Rocca&#39;s on Pope Leo&#39;s Trip to South America</a></h3>
 <p class="story-sum">With Thanksgiving closing in on us and Advent aro…</p></article>
-</div><div data-source="Third Space"><article class="story">
-  <p class="rubric">Third Space<span class="when">Nov 18</span></p>
-  <h3 class="story-title"><a href="https://www.catholicthirdspace.com/p/practice-and-prayer-coaching-through">Practice and Prayer Coaching through Advent</a></h3>
-<p class="story-sum">Monica Pope is a dear friend and mentor.</p></article>
-</div><div data-source="Catholic Manhood"><article class="story">
-  <p class="rubric">Catholic Manhood<span class="when">Nov 18</span></p>
-  <h3 class="story-title"><a href="https://catholicmanhood.substack.com/p/10-reasons-you-should-join-the-knights">10 Reasons You Should Join the Knights of Columbus</a></h3>
-<p class="story-sum">The work starts where you live</p></article>
-</div><div data-source="Chris Damian writes"><article class="story">
-  <p class="rubric">Chris Damian writes<span class="when">Nov 17</span></p>
-  <h3 class="story-title"><a href="https://chrisdamian.substack.com/p/focus-withheld-evidence-of-sexual">FOCUS withheld evidence of sexual crimes against its staff</a></h3>
-<p class="story-sum">And FOCUS misled staff, who only years later discovered they were likely victims.</p></article>
-</div><div data-source="The Social Catholic"><article class="story">
-  <p class="rubric">The Social Catholic<span class="when">Nov 17</span></p>
-  <h3 class="story-title"><a href="https://socialcatholic.substack.com/p/the-virtue-of-judgment-judicium-a">The Virtue of Judgment (Judicium) a Part of Justice - VirTrue Episode 58</a></h3>
-<p class="story-sum">A Sub-Virtue of the Cardinal Virtue of Fortitude | Season 7 Episode 6</p></article>
-</div><div data-source="SDG&#39;s Dailies &amp; Sundays"><article class="story">
-  <p class="rubric">SDG&#39;s Dailies &amp; Sundays<span class="when">Nov 16</span></p>
-  <h3 class="story-title"><a href="https://greydanus.substack.com/p/whats-the-best-gospel-and-why-is">What’s the best Gospel and why is it Luke?</a></h3>
-<p class="story-sum">[the case for each the four Gospels, and why one case moves me more than the others]</p></article>
-</div><div data-source="Chris Damian writes"><article class="story">
-  <p class="rubric">Chris Damian writes<span class="when">Nov 13</span></p>
-  <h3 class="story-title"><a href="https://chrisdamian.substack.com/p/focus-admitted-to-knowing-about-the">FOCUS admitted to knowing about the abuse allegations against its founder</a></h3>
-<p class="story-sum">In defending itself, FOCUS leadership unwittingly confirmed the worst allegations... and ignored the rest.</p></article>
-</div><div data-source="Tradition &amp; Renewal"><article class="story">
-  <p class="rubric">Tradition &amp; Renewal<span class="when">Nov 12</span></p>
-  <h3 class="story-title"><a href="https://traditionandrenewal.substack.com/p/the-catholic-bothand-in-an-eitheror">The Catholic Both/And in an Either/Or World</a></h3>
-<p class="story-sum">On Matthew Becklo’s “The Way of Heaven and Earth”</p></article>
-</div><div data-source="Catholic Conversations with TCA"><article class="story">
-  <p class="rubric">Catholic Conversations with TCA<span class="when">Nov 12</span></p>
-  <h3 class="story-title"><a href="https://catholicassociation.substack.com/p/ep-395-father-james-masons-vocation-df2">Ep. 395 Father James Mason&#39;s Vocation Story, The Death of the Catholic Funeral, and Veterans&#39; Tribute</a></h3>
-<p class="story-sum">Father James Mason of the Diocese of Sioux Falls …</p></article>
-</div><div data-source="SDG&#39;s Dailies &amp; Sundays"><article class="story">
-  <p class="rubric">SDG&#39;s Dailies &amp; Sundays<span class="when">Nov 11</span></p>
-  <h3 class="story-title"><a href="https://greydanus.substack.com/p/a-religious-epistemic-hierarchy-what-77e">A religious epistemic hierarchy: What I believe in 18 theses, ranked</a></h3>
-<p class="story-sum">[BLAST FROM THE PAST: an attempt to outline my beliefs as a Catholic Christian about God, Jesus, and faith]</p></article>
-</div><div data-source="The Scandal of Reading"><article class="story">
-  <p class="rubric">The Scandal of Reading<span class="when">Nov 10</span></p>
-  <h3 class="story-title"><a href="https://jessicahootenwilson.substack.com/p/irrigating-deserts">Irrigating Deserts</a></h3>
-<p class="story-sum">Why we need Theo of Golden</p></article>
-</div><div data-source="The Social Catholic"><article class="story">
-  <p class="rubric">The Social Catholic<span class="when">Nov 10</span></p>
-  <h3 class="story-title"><a href="https://socialcatholic.substack.com/p/the-virtue-of-equity-aequitas-a-part">The Virtue of Equity (Aequitas) a Part of Justice - VirTrue Episode 57</a></h3>
-<p class="story-sum">A Sub-Virtue of the Cardinal Virtue of Fortitude | Season 7 Episode 5</p></article>
-</div><div data-source="Catholic Conversations with TCA"><article class="story">
-  <p class="rubric">Catholic Conversations with TCA<span class="when">Nov 9</span></p>
-  <h3 class="story-title"><a href="https://catholicassociation.substack.com/p/colorados-latest-assault-on-religious">Colorado’s Latest Assault on Religious Liberty Targets Catholic Schools</a></h3>
-<p class="story-sum">Colorado is denying Catholic preschools access to a universal tuition assistance program because of their religious beliefs. Now the Supreme Court is weighing whether the state has violated religious</p></article>
-</div><div data-source="Chris Damian writes"><article class="story">
-  <p class="rubric">Chris Damian writes<span class="when">Nov 9</span></p>
-  <h3 class="story-title"><a href="https://chrisdamian.substack.com/p/why-lgbtq-catholics-still-seek-conversion">Why LGBTQ+ Catholics still seek conversion therapy with Eve Tushnet</a></h3>
-<p class="story-sum">Plus two events you can join this week!</p></article>
-</div><div data-source="Third Space"><article class="story">
-  <p class="rubric">Third Space<span class="when">Nov 9</span></p>
-  <h3 class="story-title"><a href="https://www.catholicthirdspace.com/p/51-marcus-mescher-deformed-consciences">51: Marcus Mescher - Deformed Consciences</a></h3>
-<p class="story-sum">It’s so great to have Marcus Mescher back on the podcast.</p></article>
-</div><div data-source="Tradition &amp; Renewal"><article class="story">
-  <p class="rubric">Tradition &amp; Renewal<span class="when">Nov 7</span></p>
-  <h3 class="story-title"><a href="https://traditionandrenewal.substack.com/p/the-liturgical-reform-and-the-limits">The Liturgical Reform and the Limits of Private Judgment</a></h3>
-<p class="story-sum">Revisiting Aquinas, Vatican II, and the authority of the Church in light of a recent critique of James Likoudis’ final essay on liturgy</p></article>
-</div><div data-source="Other Feminisms"><article class="story">
-  <p class="rubric">Other Feminisms<span class="when">Nov 6</span></p>
-  <h3 class="story-title"><a href="https://www.otherfeminisms.com/p/two-medical-breakthroughs-for-moms">Two Medical Breakthroughs for Moms</a></h3>
-<p class="story-sum">Cheap care that saves lives</p></article>
-</div><div data-source="Third Space"><article class="story">
-  <p class="rubric">Third Space<span class="when">Nov 6</span></p>
-  <h3 class="story-title"><a href="https://www.catholicthirdspace.com/p/nfp-and-abuse-of-conscience-midterms">NFP and Abuse of Conscience // Midterms Debrief</a></h3>
-<p class="story-sum">A recording from Paul Fahey and Sarah Carter&#39;s live video</p></article>
-</div><div data-source="Third Space"><article class="story">
-  <p class="rubric">Third Space<span class="when">Nov 5</span></p>
-  <h3 class="story-title"><a href="https://www.catholicthirdspace.com/p/we-must-let-ourselves-be-evangelized">We must let ourselves be evangelized by the poor</a></h3>
-<p class="story-sum">A reflection and an update</p></article>
-</div><div data-source="Catholic Conversations with TCA"><article class="story">
-  <p class="rubric">Catholic Conversations with TCA<span class="when">Nov 4</span></p>
-  <h3 class="story-title"><a href="https://catholicassociation.substack.com/p/ep-394-father-thomas-petri-on-all-e7f">Ep. 394 Father Thomas Petri on All Souls Month &amp; Louis Brown of Christ Medicus Talks Midterms</a></h3>
-<p class="story-sum">As we enter into the month of All Souls, Dominica…</p></article>
-</div><div data-source="Chris Damian writes"><article class="story">
-  <p class="rubric">Chris Damian writes<span class="when">Nov 4</span></p>
-  <h3 class="story-title"><a href="https://chrisdamian.substack.com/p/religious-liberty-oral-arguments">Religious Liberty Oral Arguments + 2 Speaking Events Next Week!</a></h3>
-<p class="story-sum">Yesterday was election day. But it was also oral arguments day at the U.S. Supreme Court.</p></article>
-</div><div data-source="Other Feminisms"><article class="story">
-  <p class="rubric">Other Feminisms<span class="when">Nov 3</span></p>
-  <h3 class="story-title"><a href="https://www.otherfeminisms.com/p/is-this-a-movement-only-for-moms">Is this a Movement (Only) for Moms?</a></h3>
-<p class="story-sum">An Argument with the Argument</p></article>
-</div><div data-source="SDG&#39;s Dailies &amp; Sundays"><article class="story">
-  <p class="rubric">SDG&#39;s Dailies &amp; Sundays<span class="when">Nov 3</span></p>
-  <h3 class="story-title"><a href="https://greydanus.substack.com/p/october-2026-monthly-digest">October 2026 monthly digest</a></h3>
-<p class="story-sum">[this wasn’t the plan]</p></article>
-</div><div data-source="The Social Catholic"><article class="story">
-  <p class="rubric">The Social Catholic<span class="when">Nov 3</span></p>
-  <h3 class="story-title"><a href="https://socialcatholic.substack.com/p/the-virtue-of-strictness-severitas">The Virtue of Strictness (Severitas) a Part of Justice - VirTrue Episode 56</a></h3>
-<p class="story-sum">A Sub-Virtue of the Cardinal Virtue of Fortitude | Season 7 Episode 4</p></article>
-</div><div data-source="Third Space"><article class="story">
-  <p class="rubric">Third Space<span class="when">Nov 2</span></p>
-  <h3 class="story-title"><a href="https://www.catholicthirdspace.com/p/tying-up-heavy-burdens">Tying Up Heavy Burdens</a></h3>
-<p class="story-sum">The Harmful Lack of Chastity in NFP Discourse</p></article>
-</div><div data-source="Catholic Conversations with TCA"><article class="story">
-  <p class="rubric">Catholic Conversations with TCA<span class="when">Nov 1</span></p>
-  <h3 class="story-title"><a href="https://catholicassociation.substack.com/p/the-suffering-of-infertility-and">The Suffering of Infertility and the Call to Accompaniment</a></h3>
-<p class="story-sum">Catholic couples who never conceive need to hear from the Church, again and again, that they remain beloved sons and daughters of God.</p></article>
-</div><div data-source="Tradition &amp; Renewal"><article class="story">
-  <p class="rubric">Tradition &amp; Renewal<span class="when">Oct 30</span></p>
-  <h3 class="story-title"><a href="https://traditionandrenewal.substack.com/p/the-liturgical-reform-in-retrospect">The Liturgical Reform in Retrospect</a></h3>
-<p class="story-sum">James Likoudis&#39;s Final Essay on the Liturgy</p></article>
-</div><div data-source="SDG&#39;s Dailies &amp; Sundays"><article class="story">
-  <p class="rubric">SDG&#39;s Dailies &amp; Sundays<span class="when">Oct 30</span></p>
-  <h3 class="story-title"><a href="https://greydanus.substack.com/p/this-post-is-not-about-patrick-stewart">This post is not about Patrick Stewart. It’s about hope.</a></h3>
-<p class="story-sum">I’m not a media writer today—only a grieving fanboy. But I still believe in Captain Picard and Professor X.</p></article>
-</div><div data-source="SDG&#39;s Dailies &amp; Sundays"><article class="story">
-  <p class="rubric">SDG&#39;s Dailies &amp; Sundays<span class="when">Oct 29</span></p>
-  <h3 class="story-title"><a href="https://greydanus.substack.com/p/injustice-solidarity-and-violence">Injustice, solidarity, and violence in ‘The Uprising’ and ‘The Weight’</a></h3>
-<p class="story-sum">Written for The Catholic Spirit</p></article>
-</div><div data-source="Chris Damian writes"><article class="story">
-  <p class="rubric">Chris Damian writes<span class="when">Oct 29</span></p>
-  <h3 class="story-title"><a href="https://chrisdamian.substack.com/p/i-thought-catholic-orthodoxy-meant">I Thought Catholic Orthodoxy Meant Truth... Maybe I Was Wrong</a></h3>
-<p class="story-sum">As an adolescent, I fell in love with the Catholic intellectual tradition.</p></article>
-</div><div data-source="Catholic Conversations with TCA"><article class="story">
-  <p class="rubric">Catholic Conversations with TCA<span class="when">Oct 28</span></p>
-  <h3 class="story-title"><a href="https://catholicassociation.substack.com/p/ep-393-bishop-burbidges-plea-to-vote-862">Ep. 393 Bishop Burbidge&#39;s Plea to Vote No on Abortion Amendment &amp; Infant Loss Awareness Month</a></h3>
-<p class="story-sum">As Bishop Burbidge has urged all Catholics in Vir…</p></article>
 </div>    </div>
   </div>
 </section>
 
-<section class="band band-tint" id="journals">
+<section class="band band-tint" id="latest-journals">
   <div class="wrap">
-    <div class="band-head"><h2>From the journals</h2></div>
+    <div class="band-head"><h2>New in the journals</h2></div>
     <div class="story-list">
 <article class="story">
-  <p class="rubric">The Catholic Thing<span class="when">22 hours ago</span></p>
+  <p class="rubric">The Catholic Thing<span class="when">18 hours ago</span></p>
   <h3 class="story-title"><a href="https://www.thecatholicthing.org/2026/11/28/playing-rocky-praying-rocky/">Playing Rocky, Praying Rocky</a></h3>
-<p class="story-sum">Fr. Raymond J. de Souza: Unlike The Godfather, Rocky redeemed cinematic Italian-American Catholicism by portraying flawed people striving for salvation. The post Playing Rocky, Praying Rocky appeared first on The Catholic Thing .</p></article>
+<p class="story-sum">Fr. Raymond J. de Souza: Unlike The Godfather, Rocky redeemed cinematic Italian-American Catholicism by portraying flawed people striving for salvation.</p></article>
 <article class="story">
-  <p class="rubric">The Catholic Thing<span class="when">1 day ago</span></p>
+  <p class="rubric">The Catholic Thing<span class="when">22 hours ago</span></p>
   <h3 class="story-title"><a href="https://www.thecatholicthing.org/2026/11/27/is-the-death-penalty-pro-life-can-catholics-support-capital-punishment/">Is the Death Penalty “Pro-Life”? Can Catholics Support Capital Punishment?</a></h3>
-<p class="story-sum">Can Catholics support the death penalty and still be pro-life? In this special Thanksgiving edition of the Prayerful Posse, Raymond Arroyo, Fr. Gerald Murray and Robert Royal examine Pope Leo’s The post Is the Death Penalty “Pro-Life”? Can…</p></article>
+<p class="story-sum">Can Catholics support the death penalty and still be pro-life? In this special Thanksgiving edition of the Prayerful Posse, Raymond Arroyo, Fr. Gerald Murray and Robert Royal examine Pope Leo’s</p></article>
 <article class="story">
   <p class="rubric">Word on Fire<span class="when">1 day ago</span></p>
   <h3 class="story-title"><a href="https://www.wordonfire.org/articles/houses-of-horror-the-mistreatment-of-the-vulnerable/">Houses of Horror: The Mistreatment of the Vulnerable</a></h3>
@@ -317,167 +209,237 @@
 <article class="story">
   <p class="rubric">First Things<span class="when">1 day ago</span></p>
   <h3 class="story-title"><a href="https://firstthings.com/will-america-survive-the-twenty-first-century/">Will America Survive the Twenty-First Century?</a></h3>
-<p class="story-sum">Last year, the good folks at Canon Press asked me to contribute to a volume: Five Views on Christian Nationalism . I had already given the topic some thought... The post Will America Survive the Twenty-First Century? appeared first on…</p></article>
+<p class="story-sum">Last year, the good folks at Canon Press asked me to contribute to a volume: Five Views on Christian Nationalism . I had already given the topic some thought...</p></article>
 <article class="story">
   <p class="rubric">First Things<span class="when">1 day ago</span></p>
   <h3 class="story-title"><a href="https://firstthings.com/the-pope-i-did-not-know/">The Pope I Did Not Know</a></h3>
-<p class="story-sum">Earlier this week, Image Books published The Private Diary of Pope Francis by Cardinal Víctor Fernández. The publication of the late pope’s spiritual reflections invites those of us who struggled with his pontificate... The post The Pope I…</p></article>
+<p class="story-sum">Earlier this week, Image Books published The Private Diary of Pope Francis by Cardinal Víctor Fernández. The publication of the late pope’s spiritual reflections invites those of us who struggled with his pontificate...</p></article>
 <article class="story">
   <p class="rubric">First Things<span class="when">1 day ago</span></p>
   <h3 class="story-title"><a href="https://firstthings.com/scandalous-mary/">Scandalous Mary</a></h3>
-<p class="story-sum">The New Testament begins with a sex scandal—more specifically, with a scandalous woman. When Joseph learns his betrothed, Mary, is pregnant, he plans to put her away quietly. He’s... The post Scandalous Mary appeared first on First Things .</p></article>
+<p class="story-sum">The New Testament begins with a sex scandal—more specifically, with a scandalous woman. When Joseph learns his betrothed, Mary, is pregnant, he plans to put her away quietly. He’s...</p></article>
 <article class="story">
   <p class="rubric">The Catholic Thing<span class="when">1 day ago</span></p>
   <h3 class="story-title"><a href="https://www.thecatholicthing.org/2026/11/27/after-the-turkey-the-apocalypse/">After the Turkey, the Apocalypse</a></h3>
-<p class="story-sum">Stephen P. White: True prosperity comes from household solidarity and Thanksgiving gratitude, not the unnatural pursuit of wealth. The post After the Turkey, the Apocalypse appeared first on The Catholic Thing .</p></article>
+<p class="story-sum">Stephen P. White: True prosperity comes from household solidarity and Thanksgiving gratitude, not the unnatural pursuit of wealth.</p></article>
 <article class="story">
   <p class="rubric">First Things<span class="when">2 days ago</span></p>
   <h3 class="story-title"><a href="https://firstthings.com/the-theology-of-thanksgiving/">The Theology of Thanksgiving</a></h3>
-<p class="story-sum">An extended family crowds around a well-appointed table spread with a spotless and sharply creased white cloth. Sunlight, diffused by sheer white curtains, brightens every corner. The grandparents, in... The post The Theology of…</p></article>
+<p class="story-sum">An extended family crowds around a well-appointed table spread with a spotless and sharply creased white cloth. Sunlight, diffused by sheer white curtains, brightens every corner. The grandparents, in...</p></article>
 <article class="story">
   <p class="rubric">First Things<span class="when">2 days ago</span></p>
   <h3 class="story-title"><a href="https://firstthings.com/an-englishman-gives-thanks/">An Englishman Gives Thanks</a></h3>
-<p class="story-sum">Emigration is an odd experience. Having moved to the U.S. in my mid-thirties, I already had a fixed outlook on life—and so, while I have come to understand America... The post An Englishman Gives Thanks appeared first on First Things .</p></article>
+<p class="story-sum">Emigration is an odd experience. Having moved to the U.S. in my mid-thirties, I already had a fixed outlook on life—and so, while I have come to understand America...</p></article>
 <article class="story">
   <p class="rubric">First Things<span class="when">2 days ago</span></p>
   <h3 class="story-title"><a href="https://firstthings.com/the-unexamined-mail/">The Unexamined Mail</a></h3>
-<p class="story-sum">A couple of months ago, I woke up and decided it was time to open up the two large cardboard boxes full of mail, addressed to me, that sat... The post The Unexamined Mail appeared first on First Things .</p></article>
+<p class="story-sum">A couple of months ago, I woke up and decided it was time to open up the two large cardboard boxes full of mail, addressed to me, that sat...</p></article>
 <article class="story">
   <p class="rubric">The Catholic Thing<span class="when">2 days ago</span></p>
   <h3 class="story-title"><a href="https://www.thecatholicthing.org/2026/11/26/the-virtue-of-gratitude-3/">The Virtue of Gratitude</a></h3>
-<p class="story-sum">Robert Royal: This Thanksgiving, reject modern pessimism and practice the virtue of gratitude for the gifts we have been given. The post The Virtue of Gratitude appeared first on The Catholic Thing .</p></article>
+<p class="story-sum">Robert Royal: This Thanksgiving, reject modern pessimism and practice the virtue of gratitude for the gifts we have been given.</p></article>
 <article class="story">
   <p class="rubric">Word on Fire<span class="when">3 days ago</span></p>
   <h3 class="story-title"><a href="https://www.wordonfire.org/articles/a-labor-of-love-the-communion-of-a-home-cooked-meal/">A Labor of Love: The Communion of a Home‑Cooked Meal</a></h3>
 <p class="story-sum">Madison Ayers Bringing people together, crafting a meal that makes them feel welcomed and cared for, and enjoying people you love over the dinner table are core parts of what it means to be a person.</p></article>
-<article class="story">
-  <p class="rubric">America<span class="when">3 days ago</span></p>
-  <h3 class="story-title"><a href="https://www.americamagazine.org/books/2026/11/25/review-age-of-cures-rozier/">Review: The stories—and people—behind our medical miracles</a></h3>
-<p class="story-sum">‘The Age of Cures’ skillfully describes the breakneck speed of pharmaceutical discoveries between 1918 and 1960—and the personalities behind those discoveries. The post Review: The stories—and people—behind our medical miracles appeared…</p></article>
-<article class="story">
-  <p class="rubric">America<span class="when">3 days ago</span></p>
-  <h3 class="story-title"><a href="https://www.americamagazine.org/music/2026/11/25/james-bond-song-raye-charli-xcx-lady-gaga/">Who should sing the next Bond Song? Our editors weighed in.</a></h3>
-<p class="story-sum">Our editors took the liberty of offering their counsel on who should sing the next Bond song. The post Who should sing the next Bond Song? Our editors weighed in. appeared first on America Magazine .</p></article>
-<article class="story">
-  <p class="rubric">America<span class="when">3 days ago</span></p>
-  <h3 class="story-title"><a href="https://www.americamagazine.org/faithinfocus/2026/11/25/abbey-farms-aurora-benedictine-monks-christmas-trees/">Need a Christmas tree? Visit these Benedictine monks.</a></h3>
-<p class="story-sum">Though it was an unexpected path, the decision to start growing and selling Christmas tree has brought the Benedictines of Marmion Abbey plenty of welcome opportunities for community engagement. The post Need a Christmas tree? Visit these…</p></article>
-<article class="story">
-  <p class="rubric">America<span class="when">3 days ago</span></p>
-  <h3 class="story-title"><a href="https://www.americamagazine.org/news/2026/11/25/maryland-slavery-jesuits-georgetown/">Maryland governor honors enslaved people Jesuits sold in 1838 and their descendants for faith, perseverance</a></h3>
-<p class="story-sum">The ceremony took place in an area that was once part of the Jesuits’ White Marsh Plantation where enslaved people lived, worked and died. The post Maryland governor honors enslaved people Jesuits sold in 1838 and their descendants for…</p></article>
-<article class="story">
-  <p class="rubric">America<span class="when">3 days ago</span></p>
-  <h3 class="story-title"><a href="https://www.americamagazine.org/politics-society/dispatches/2026/11/25/great-ignatian-challenge-thanksgiving-food-drive/">Jesuit schools fight hunger at Thanksgiving with Great Ignatian Challenge</a></h3>
-<p class="story-sum">Competing Jesuit schools have collected 4,300,000 pounds of food donations over the last 10 years. The post Jesuit schools fight hunger at Thanksgiving with Great Ignatian Challenge appeared first on America Magazine .</p></article>
-<article class="story">
-  <p class="rubric">America<span class="when">3 days ago</span></p>
-  <h3 class="story-title"><a href="https://www.americamagazine.org/politics-society/dispatches/2026/11/25/palestinian-catholic-priest-holy-land-taybeh/">Palestinian Catholic priest warns settler attacks are pushing Christians out of the Holy Land</a></h3>
-<p class="story-sum">Taybeh—known in Scripture as Ephraim—is the last entirely Christian village left in the West Bank. The post Palestinian Catholic priest warns settler attacks are pushing Christians out of the Holy Land appeared first on America Magazine .</p></article>
-<article class="story">
-  <p class="rubric">America<span class="when">3 days ago</span></p>
-  <h3 class="story-title"><a href="https://www.americamagazine.org/good-word/2026/11/25/homily-first-sunday-advent-suffering-hope/">Sometimes all we can do is cling on</a></h3>
-<p class="story-sum">Advent does not begin in joy, though our culture has already abandoned itself to the mindless mirth that is contemporary Christmas. The post Sometimes all we can do is cling on appeared first on America Magazine .</p></article>
-<article class="story">
-  <p class="rubric">Commonweal<span class="when">3 days ago</span></p>
-  <h3 class="story-title"><a href="https://www.commonwealmagazine.org/steinfels-moyn-gerontocracy-biden-trump">Time To Let Go?</a></h3>
-<p class="story-sum">Time To Let Go? How old is too old? The question haunts President Biden’s 2024 debate performance and nips at President Trump’s ankles. It was on the front page when Kentucky senator Mitch McConnell, who is eighty-four, lingered in a…</p></article>
-<article class="story">
-  <p class="rubric">America<span class="when">3 days ago</span></p>
-  <h3 class="story-title"><a href="https://www.americamagazine.org/faithinfocus/2026/11/25/james-martin-saint-therese-lisieux/">How St. Thérèse of Lisieux Saved My Life</a></h3>
-<p class="story-sum">You might expect my favorite saint to be St. Ignatius Loyola, but I don’t feel the kind of personal warmth for Ignatius that I do for Thérèse. The post How St. Thérèse of Lisieux Saved My Life appeared first on America Magazine .</p></article>
-<article class="story">
-  <p class="rubric">Commonweal<span class="when">3 days ago</span></p>
-  <h3 class="story-title"><a href="https://www.commonwealmagazine.org/editorial-voting-gerrymandering-democrats-trump">Righting Voting Wrongs</a></h3>
-<p class="story-sum">Righting Voting Wrongs With sizable majorities in both houses of Congress, Democrats can quickly get to work on what millions of Americans around the country voted for in November’s historic midterm elections. Addressing affordability…</p></article>
-<article class="story">
-  <p class="rubric">Word on Fire<span class="when">3 days ago</span></p>
-  <h3 class="story-title"><a href="https://www.wordonfire.org/articles/st-francis-and-the-grammar-of-gratitude/">St. Francis and the Grammar of Gratitude</a></h3>
-<p class="story-sum">Dr. Chad Engelland There is no being thankful for if there’s no being thankful to. It belongs to the very grammar of the word “thanks.”</p></article>
-<article class="story">
-  <p class="rubric">Word on Fire<span class="when">3 days ago</span></p>
-  <h3 class="story-title"><a href="https://www.wordonfire.org/articles/it-is-polands-moment-for-choosing/">It Is Poland’s Moment for Choosing</a></h3>
-<p class="story-sum">Simon Olech Poland must decide whether to remain a Catholic nation or submit to the secular West.</p></article>
     </div>
   </div>
 </section>
 
-<section class="band" id="news">
+<section class="band" id="latest-news">
   <div class="wrap">
-    <div class="band-head"><h2>From the Catholic press</h2></div>
+    <div class="band-head"><h2>Latest news</h2></div>
     <ul class="headlines headlines-wide">
-      <li><p class="rubric">Crux<span class="when">1 hour ago</span></p><a href="https://cruxnow.com/news-analysis/2026/11/fernandezs-diary-book-a-new-chapter-in-an-old-story-not-the-one-you-think/">Fernandez’s ‘Diary’ book a new chapter in an old story (not the one you think)</a><p class="story-sum">&#34;History doesn’t quite repeat itself,&#34; runs a familiar saying, &#34;but it rhymes.&#34; The line fits the week’s big news.</p></li>
-      <li><p class="rubric">Catholic World Report<span class="when">5 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/canadian-bishops-deeply-concerned-after-high-court-rules-in-favor-of-religious-symbol-ban/">Canadian bishops ‘deeply concerned’ after high court rules in favor of religious symbol ban</a><p class="story-sum">“No person should be required to choose between the faithful expression of his or her religious convictions and the opportunity to serve society,” the bishops said after the ruling. [...]</p></li>
-      <li><p class="rubric">Catholic World Report<span class="when">5 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/in-defense-of-equal-application-of-the-moral-law/">In defense of equal application of the moral law</a><p class="story-sum">In her heartbreaking narrative, The Price of Love: The Fate of a Woman and a Warning to the West, Sabatina James describes her exodus from Islam to the Catholic faith. She recounts the horrors of [...]</p></li>
-      <li><p class="rubric">EWTN News<span class="when">6 hours ago</span></p><a href="https://www.ewtnnews.com/world/middle-east/new-catholic-podcast-gives-southern-iraq-s-christians-a-voice">New Catholic podcast gives southern Iraq&#39;s Christians a voice</a><p class="story-sum">“Hope Cast” has launched in the city of Basra to share the stories of southern Iraq’s Christians.</p></li>
-      <li><p class="rubric">Catholic World Report<span class="when">6 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/new-catholic-podcast-gives-southern-iraqs-christians-a-voice/">New Catholic podcast gives southern Iraq’s Christians a voice</a><p class="story-sum">“Hope Cast” has launched in the city of Basra to share the stories of southern Iraq’s Christians. [...]</p></li>
-      <li><p class="rubric">EWTN News<span class="when">9 hours ago</span></p><a href="https://www.ewtnnews.com/world/pope-leo-xiv-appoints-nigerian-born-priest-as-first-black-latin-rite-bishop-in-england-and-wales">Pope Leo XIV appoints Nigerian-born priest as first Black Latin Rite bishop in England and Wales</a><p class="story-sum">The Holy Father appointed Canon Benedict Koledoye as auxiliary bishop of the Archdiocese of Cardiff-Menevia, the Catholic Bishops’ Conference of England and Wales said.</p></li>
-      <li><p class="rubric">Catholic World Report<span class="when">9 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/pope-leo-xiv-appoints-nigerian-born-priest-as-first-black-latin-rite-bishop-in-england-and-wales/">Pope Leo XIV appoints Nigerian-born priest as first Black Latin Rite bishop in England and Wales</a><p class="story-sum">The Holy Father appointed Canon Benedict Koledoye as auxiliary bishop of the Archdiocese of Cardiff-Menevia, the Catholic Bishops’ Conference of England and Wales said. [...]</p></li>
-      <li><p class="rubric">Catholic World Report<span class="when">10 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/advent-expectation-exhortation-eucharist-eternal-life/">Expectation, Exhortation, Eucharist, Eternal Life: On the First Sunday of Advent</a><p class="story-sum">On the Readings for Sunday, December 3, 2017, the First Sunday of Advent [...]</p></li>
-      <li><p class="rubric">EWTN News<span class="when">13 hours ago</span></p><a href="https://www.ewtnnews.com/world/us/canadian-bishops-deeply-concerned-after-high-court-rules-in-favor-of-religious-symbol-ban">Canadian bishops ‘deeply concerned’ after high court rules in favor of religious symbol ban</a><p class="story-sum">“No person should be required to choose between the faithful expression of his or her religious convictions and the opportunity to serve society,” the bishops said after the ruling.</p></li>
-      <li><p class="rubric">OSV News<span class="when">15 hours ago</span></p><a href="https://www.osvnews.com/the-advent-grace-of-running/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=the-advent-grace-of-running">The Advent grace of running</a><p class="story-sum">In the Collect of the First Sunday of Advent, we pray that God will grant us &#34;the resolve to run forth to meet your Christ.&#34; The post The Advent grace of running first appeared on OSV News .</p></li>
-      <li><p class="rubric">Aleteia<span class="when">15 hours ago</span></p><a href="https://aleteia.org/2026/11/28/7-places-to-find-blessed-mcgivney/">7 Places to find Blessed McGivney</a><p class="story-sum">Blessed Michael McGivney (1852–1890), founder of the Knights of Columbus, was a humble American priest whose vision of charity, fraternity, and faith transformed countless lives. Born to Irish immigrant parents in Connecticut, he overcame…</p></li>
-      <li><p class="rubric">Vatican News<span class="when">15 hours ago</span></p><a href="https://www.vaticannews.va/en/vatican-city/news/2026-11/cardinal-semeraro-beatification-mass-spain-martyrs-alaez-vaquero.html">Cardinal Semeraro beatifies Spaniard Ignacio Aláez Vaquero and companions</a><p class="story-sum">Cardinal Marcello Semeraro, Prefect of the Dicastery for the Causes of Saints, celebrates Mass at Madrid&#39;s Almudena Cathedral and beatifies eleven martyrs killed during the Spanish Civil War, mostly young seminarians. Read all</p></li>
-      <li><p class="rubric">EWTN News<span class="when">15 hours ago</span></p><a href="https://www.ewtnnews.com/world/us/5-catholic-resources-to-help-you-grow-closer-to-christ-this-advent-2026">5 Catholic resources to help you grow closer to Christ this Advent</a><p class="story-sum">These Advent programs can help you prepare to welcome Jesus this Christmas.</p></li>
-      <li><p class="rubric">Catholic World Report<span class="when">15 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/5-catholic-resources-to-help-you-grow-closer-to-christ-this-advent-2/">5 Catholic resources to help you grow closer to Christ this Advent</a><p class="story-sum">These Advent programs can help you prepare to welcome Jesus this Christmas. [...]</p></li>
-      <li><p class="rubric">Vatican News<span class="when">15 hours ago</span></p><a href="https://www.vaticannews.va/en/church/news/2026-11/pentecostal-world-fellowship-max-barroso-pope-leo-audience.html">Pentecostal leaders pray with Pope Leo and discuss sharing the Gospel</a><p class="story-sum">Following an audience with Pope Leo XIV, the Reverend Max Barroso tells Vatican News that a shared Christian mission can begin close to home, when a Catholic priest and a Pentecostal pastor sit down for a meal together. Read all</p></li>
-      <li><p class="rubric">Aleteia<span class="when">15 hours ago</span></p><a href="https://aleteia.org/2026/11/28/leo-last-minute-and-unusual-the-advent-devotional-to-buy-today/">Leo, last minute, and unusual: The Advent devotional to buy today</a><p class="story-sum">When we think of interactive books, we generally envision children arranging pop-up castles or turning pages. But this unique Advent devotional is not a kid’s book. And it’s available in English or Spanish with one click, so if you’ve put…</p></li>
-      <li><p class="rubric">Vatican News<span class="when">16 hours ago</span></p><a href="https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-xiv-message-italian-navy-serve-common-good-build-peace.html">Pope to Italian Navy: Serve the common good and build peace</a><p class="story-sum">Marking the 150th anniversary of the Italian Navy’s Commissariat Corps, Pope Leo XIV highlights the often unseen work that supports crews and their families, saying that justice, honesty, and mutual respect in daily life help build peace…</p></li>
-      <li><p class="rubric">Aleteia<span class="when">16 hours ago</span></p><a href="https://aleteia.org/2026/11/28/why-are-we-so-fascinated-by-what-the-pope-wears/">Why are we so fascinated by what the pope wears?</a><p class="story-sum">When Pope Leo appeared in a beautiful sky-blue chasuble during his recent visit to Argentina, he certainly caught people’s attention. And quite rightly, too. It was a stunning shade of blue, and not exactly what we’re accustomed to seeing…</p></li>
-      <li><p class="rubric">Vatican News<span class="when">16 hours ago</span></p><a href="https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-xiv-spirituality-saint-augustine-conference.html">Pope: Christians’ restless search for Truth leads us to interreligious dialogue</a><p class="story-sum">Amid the complexity of our times, Pope Leo XIV says St. Augustine’s spirituality can help guide the Church to engage people of other religions in our restless effort to seek the Truth. Read all</p></li>
-      <li><p class="rubric">EWTN News<span class="when">16 hours ago</span></p><a href="https://www.ewtnnews.com/world/us/how-the-syro-malabar-church-keeps-traditions-strong-in-the-u-s">How the Syro-Malabar Church keeps traditions strong in the U.S.</a><p class="story-sum">Members of the Syro Malabar, the second-largest Eastern Catholic Church in communion with Rome, have found a way to keep their traditional customs alive as their Church has spread to new lands.</p></li>
-      <li><p class="rubric">Catholic World Report<span class="when">16 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/how-the-syro-malabar-church-keeps-traditions-strong-in-the-u-s/">How the Syro-Malabar Church keeps traditions strong in the U.S.</a><p class="story-sum">Members of the Syro Malabar, the second-largest Eastern Catholic Church in communion with Rome, have found a way to keep their traditional customs alive as their Church has spread to new lands. [...]</p></li>
-      <li><p class="rubric">Aleteia<span class="when">17 hours ago</span></p><a href="https://aleteia.org/2026/11/28/see-the-story-of-st-peters-basilica-from-the-air/">See the story of St. Peter’s Basilica from the air</a><p class="story-sum">The year 2026 marks the 400th anniversary of the dedication of the current St. Peter’s Basilica (which replaced an older basilica dating back to the 4th century). Here at Aleteia, we’ve been publishing articles about key moments in this…</p></li>
-      <li><p class="rubric">Catholic World Report<span class="when">17 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/is-the-marian-title-of-co-redemptrix-worth-defending/">Is the Marian title of Co-Redemptrix worth defending?</a><p class="story-sum">Throughout Church history, there have been four proclamations of Marian dogma. The “Mother of God” (Theotokos in Greek) was affirmed by the Council of Ephesus in 431, while those who rejected her perpetual virginity (before, [...]</p></li>
-      <li><p class="rubric">Aleteia<span class="when">17 hours ago</span></p><a href="https://aleteia.org/2026/11/28/the-day-the-tomb-of-st-peter-was-rediscovered/">The day the tomb of St. Peter was rediscovered</a><p class="story-sum">It’s December 23, and tomorrow morning, on Christmas Eve, Pope Pius XII will solemnly close the Holy Door of St. Peter’s Basilica in the presence of a vast crowd to conclude the Great Jubilee of 1950. The Christmas season will also bring…</p></li>
-      <li><p class="rubric">Aleteia<span class="when">17 hours ago</span></p><a href="https://aleteia.org/2026/11/28/a-place-to-rest-in-suffering-pope-visits-lourdes-of-rome-photos/">A place to rest in suffering: Pope visits ‘Lourdes of Rome’ (photos)</a><p class="story-sum">“I have come as a pilgrim to implore the help and intercession of the Virgin Mary during this difficult period in the history of humanity,” said Pope Leo XIV during his visit to the Church of Sant’Andrea delle Fratte, in the center of…</p></li>
-      <li><p class="rubric">Aleteia<span class="when">18 hours ago</span></p><a href="https://aleteia.org/2026/11/28/pope-leo-xivs-words-may-change-your-idea-of-parish-life/">Pope Leo XIV’s words may change your idea of parish life</a><p class="story-sum">On November 27, 2026, Pope Leo XIV visited Sant’Andrea delle Fratte Parish in Rome. He met with some parish groups, celebrated Mass, and offered some parting words — a fairly standard pastoral visit. But first of all, he met with the…</p></li>
-      <li><p class="rubric">National Catholic Reporter<span class="when">18 hours ago</span></p><a href="https://www.ncronline.org/culture/book-reviews/finally-middle-grade-saints-series-young-readers">Finally, a middle grade saints series for young readers</a><p class="story-sum">The Fiat Girls series meets a gaping need in the Catholic market, evoking comparison to the American Girl franchise. The series includes historical narratives of Sts. Thérèse of Lisieux, Rose of Lima and Teresa of Calcutta.</p></li>
-      <li><p class="rubric">Vatican News<span class="when">18 hours ago</span></p><a href="https://www.vaticannews.va/en/vatican-city/news/2026-11/holy-see-delegation-un-telecommunications-itu-pp26.html">Holy See stresses equity and human dignity at UN telecommunications conference</a><p class="story-sum">A Vatican delegation led by Sr. Raffaella Petrini and Montserrat Alvarado takes part in the Plenipotentiary Conference (PP-26) of the International Telecommunication Union (ITU) in Doha, calling for artificial intelligence to serve the…</p></li>
-      <li><p class="rubric">Angelus<span class="when">19 hours ago</span></p><a href="https://angelusnews.com/faith/catherine-laboure">Saint of the day: Catherine Labouré</a><p class="story-sum">After Catherine&#39;s visions, the first 2,000 medals made were dispersed so quickly and so effectively as to be considered miraculous.</p></li>
-      <li><p class="rubric">OSV News<span class="when">21 hours ago</span></p><a href="https://www.osvnews.com/canadian-courts-rule-on-catholic-hospitals-refusal-of-medical-assistance-in-dying-wearing-of-religious-symbols-by-public-servants/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=canadian-courts-rule-on-catholic-hospitals-refusal-of-medical-assistance-in-dying-wearing-of-religious-symbols-by-public-servants">Canadian courts rule on MAID at faith-based hospital, religious symbols</a><p class="story-sum">Canadian courts rule on Catholic hospital&#39;s refusal of Medical Assistance in Dying, wearing of religious symbols by public servants The post Canadian courts rule on MAID at faith-based hospital, religious symbols first appeared on OSV News…</p></li>
-      <li><p class="rubric">EWTN News<span class="when">1 day ago</span></p><a href="https://www.ewtnnews.com/world/americas/catholic-hospitals-in-canada-can-be-allowed-to-refuse-assisted-suicide-high-court-rules">Catholic hospitals in Canada can be allowed to refuse assisted suicide, high court rules</a><p class="story-sum">The government&#39;s policy allowing faith-based organizations to operate in a way that is consistent with their beliefs “does not amount to state sponsorship of those beliefs,” the court said.</p></li>
-      <li><p class="rubric">OSV News<span class="when">1 day ago</span></p><a href="https://www.osvnews.com/pope-leo-visits-rome-church-where-a-vision-of-the-virgin-mary-inspired-a-dramatic-conversion/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=pope-leo-visits-rome-church-where-a-vision-of-the-virgin-mary-inspired-a-dramatic-conversion">Pope Leo visits Rome church where a vision of the Virgin Mary inspired a dramatic conversion</a><p class="story-sum">Pope Leo XIV celebrated Mass Nov. 27 in a church in Rome famous for a Marian apparition in 1842 and a dramatic conversion connected with the Miraculous Medal. The post Pope Leo visits Rome church where a vision of the Virgin Mary inspired…</p></li>
-      <li><p class="rubric">EWTN News<span class="when">1 day ago</span></p><a href="https://www.ewtnnews.com/vatican/pope-leo-xiv-chooses-theme-of-human-fragility-for-lent-2027">Pope Leo XIV chooses theme of human fragility for Lent 2027</a><p class="story-sum">The message for Lent 2027 is drawn from 2 Corinthians 12:9 and from Magnifica Humanitas.</p></li>
-      <li><p class="rubric">EWTN News<span class="when">1 day ago</span></p><a href="https://www.ewtnnews.com/vatican/pope-leo-says-sports-can-help-young-people-overcome-isolation">Pope Leo says sports can help young people overcome isolation with ‘physical reality’</a><p class="story-sum">The pope said sports draw young people away from screens and toward face-to-face relationships, physical effort and teamwork.</p></li>
-      <li><p class="rubric">Vatican News<span class="when">1 day ago</span></p><a href="https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-homily-parish-rome-advent-visit.html">Pope Leo urges Christians to respond to crises with faith and charity</a><p class="story-sum">During a visit to Rome&#39;s Sant’Andrea delle Fratte parish, the first of five visits to local communities before Christmas, the Pope reflects on the Wedding at Cana and calls for greater attention to the poor, foreigners, and workers. Read…</p></li>
-      <li><p class="rubric">Angelus<span class="when">1 day ago</span></p><a href="https://angelusnews.com/voices/heather-king-martha-gellhorn">The globe-trotting writer who experienced the wonders and woes of the world</a><p class="story-sum">Martha Gellhorn covered, among other events, the Spanish Civil War, World War II’s D-Day, and the liberation of Dachau.</p></li>
-      <li><p class="rubric">OSV News<span class="when">1 day ago</span></p><a href="https://www.osvnews.com/palestinian-priest-warns-of-christian-exodus-from-the-holy-land/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=palestinian-priest-warns-of-christian-exodus-from-the-holy-land">Palestinian priest warns of Christian exodus from the Holy Land</a><p class="story-sum">Increased attacks by Israeli settlers, military checkpoints and land seizures backed by the state are causing an exodus from the West Bank that threatens to leave the Holy Land empty of Christians, a Palestinian priest said. The post…</p></li>
-      <li><p class="rubric">Vatican News<span class="when">1 day ago</span></p><a href="https://www.vaticannews.va/en/world/news/2026-11/marys-meals-interview-magnus-macfarlane-barrow.html">Mary’s Meals marks four billion meals served in schools</a><p class="story-sum">As Mary’s Meals reaches the milestone of serving 4 billion meals in schools, founder Magnus MacFarlane-Barrow recalls the boy in Malawi who inspired the international humanitarian organization’s birth and the volunteers who now help feed…</p></li>
-      <li><p class="rubric">Vatican News<span class="when">1 day ago</span></p><a href="https://www.vaticannews.va/en/world/news/2026-11/sudan-war-civilians-humanitarian-crisis-deaths-displacement.html">Sudanese civilians bearing brunt of war as violence spreads</a><p class="story-sum">At least 22 civilians were killed, and dozens were injured in a series of attacks attributed to the paramilitary Rapid Support Forces (RSF) in Sudan’s West Kordofan and East Darfur states. Read all</p></li>
-      <li><p class="rubric">Aleteia<span class="when">1 day ago</span></p><a href="https://aleteia.org/2026/11/27/novak-djokovics-beautiful-moment-of-prayer/">Novak Djokovic’s beautiful moment of prayer</a><p class="story-sum">Novak Djokovic is used to having millions of people watching his every move. Every serve, every volley, every raised eyebrow at the umpire can become a talking point. But a recent video of the Serbian tennis champion has captured attention…</p></li>
-      <li><p class="rubric">National Catholic Reporter<span class="when">1 day ago</span></p><a href="https://www.ncronline.org/opinion/ncr-voices/examining-ny-times-list-ten-days-changed-world">Examining NY Times&#39; list of &#39;Ten days that changed the world&#39;</a><p class="story-sum">&#34;Lists like these are always useful in assessing how cultural elites confer significance and which blinders they bring to their work,&#34; Michael Sean Winters writes.</p></li>
-      <li><p class="rubric">Angelus<span class="when">1 day ago</span></p><a href="https://angelusnews.com/faith/james-intercisus">Saint of the day: James Intercisus</a><p class="story-sum">St. James received the name ‘Intercisus’ because of the way he was martyred for his faith. The word means ‘hacked to pieces.’</p></li>
-      <li><p class="rubric">Crux<span class="when">2 days ago</span></p><a href="https://cruxnow.com/news-analysis/2026/11/questions-abound-over-case-of-priest-in-catalonia-accused-of-raping-a-former-seminarian/">Questions abound over case of priest in Catalonia accused of raping a former seminarian</a><p class="story-sum">A canonical investigation has been opened in a diocese in Catalonia about a priest who has been accused of raping a former seminarian.</p></li>
-      <li><p class="rubric">National Catholic Reporter<span class="when">2 days ago</span></p><a href="https://www.ncronline.org/opinion/pope-leo-denounces-machismo-churchs-debate-over-women-tells-another-story">Pope Leo denounces machismo, but the church&#39;s debate over women tells another story</a><p class="story-sum">The Catholic Church cannot credibly oppose machismo while continuing to treat women as second-class participants in ministry.</p></li>
-      <li><p class="rubric">National Catholic Reporter<span class="when">2 days ago</span></p><a href="https://www.ncronline.org/news/new-yorks-archbishop-mayor-and-governor-give-out-thanksgiving-food-city">New York&#39;s archbishop, mayor and governor give out Thanksgiving food in the city</a><p class="story-sum">Two days before Thanksgiving, New York&#39;s Catholic and civic leaders gave out turkeys and other traditional staples for Thanksgiving meals to hundreds of families in the city.</p></li>
-      <li><p class="rubric">National Catholic Reporter<span class="when">2 days ago</span></p><a href="https://www.ncronline.org/opinion/ncr-voices/nvidia-saga-reveals-danger-placing-money-morality">Nvidia saga reveals danger of placing money before morality</a><p class="story-sum">&#34;Two millennia before the advent of computers or the internet or the micro-processing chip company Nvidia, Jesus offered a prescient warning that speaks directly to our historical moment: &#39;You cannot serve both God and mammon,&#39; &#34; Daniel P…</p></li>
-      <li><p class="rubric">Angelus<span class="when">2 days ago</span></p><a href="https://angelusnews.com/faith/leonard-of-port-maurice-2">Saint of the day: Leonard of Port Maurice</a><p class="story-sum">St. Leonard set up Stations of the Cross in over 500 different locations, including the Colosseum in Rome.</p></li>
-      <li><p class="rubric">Angelus<span class="when">3 days ago</span></p><a href="https://angelusnews.com/local/andrée-arlette-boig-bischetti">Andrée Arlette Boig Bischetti</a><p class="story-sum">Andrée Bischetti, 1928 – 2026 Andrée Arlette Boig Bischetti was born in Algiers, Algeria, on October 22, 1928. She was the only child of André and Amalia Boig. Algeria was at that time a French colony. Her father served in the French army…</p></li>
+      <li><p class="rubric">Crux<span class="when">1 min ago</span></p><a href="https://cruxnow.com/news-analysis/2026/11/fernandezs-diary-book-a-new-chapter-in-an-old-story-not-the-one-you-think/">Fernandez’s ‘Diary’ book a new chapter in an old story (not the one you think)</a></li>
+      <li><p class="rubric">Catholic World Report<span class="when">1 hour ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/canadian-bishops-deeply-concerned-after-high-court-rules-in-favor-of-religious-symbol-ban/">Canadian bishops ‘deeply concerned’ after high court rules in favor of religious symbol ban</a></li>
+      <li><p class="rubric">Catholic World Report<span class="when">2 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/in-defense-of-equal-application-of-the-moral-law/">In defense of equal application of the moral law</a></li>
+      <li><p class="rubric">EWTN News<span class="when">3 hours ago</span></p><a href="https://www.ewtnnews.com/world/middle-east/new-catholic-podcast-gives-southern-iraq-s-christians-a-voice">New Catholic podcast gives southern Iraq&#39;s Christians a voice</a></li>
+      <li><p class="rubric">Catholic World Report<span class="when">3 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/new-catholic-podcast-gives-southern-iraqs-christians-a-voice/">New Catholic podcast gives southern Iraq’s Christians a voice</a></li>
+      <li><p class="rubric">EWTN News<span class="when">5 hours ago</span></p><a href="https://www.ewtnnews.com/world/pope-leo-xiv-appoints-nigerian-born-priest-as-first-black-latin-rite-bishop-in-england-and-wales">Pope Leo XIV appoints Nigerian-born priest as first Black Latin Rite bishop in England and Wales</a></li>
+      <li><p class="rubric">Catholic World Report<span class="when">5 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/pope-leo-xiv-appoints-nigerian-born-priest-as-first-black-latin-rite-bishop-in-england-and-wales/">Pope Leo XIV appoints Nigerian-born priest as first Black Latin Rite bishop in England and Wales</a></li>
+      <li><p class="rubric">Catholic World Report<span class="when">6 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/advent-expectation-exhortation-eucharist-eternal-life/">Expectation, Exhortation, Eucharist, Eternal Life: On the First Sunday of Advent</a></li>
+      <li><p class="rubric">EWTN News<span class="when">9 hours ago</span></p><a href="https://www.ewtnnews.com/world/us/canadian-bishops-deeply-concerned-after-high-court-rules-in-favor-of-religious-symbol-ban">Canadian bishops ‘deeply concerned’ after high court rules in favor of religious symbol ban</a></li>
+      <li><p class="rubric">OSV News<span class="when">11 hours ago</span></p><a href="https://www.osvnews.com/the-advent-grace-of-running/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=the-advent-grace-of-running">The Advent grace of running</a></li>
+      <li><p class="rubric">Aleteia<span class="when">11 hours ago</span></p><a href="https://aleteia.org/2026/11/28/7-places-to-find-blessed-mcgivney/">7 Places to find Blessed McGivney</a></li>
+      <li><p class="rubric">Vatican News<span class="when">11 hours ago</span></p><a href="https://www.vaticannews.va/en/vatican-city/news/2026-11/cardinal-semeraro-beatification-mass-spain-martyrs-alaez-vaquero.html">Cardinal Semeraro beatifies Spaniard Ignacio Aláez Vaquero and companions</a></li>
+      <li><p class="rubric">EWTN News<span class="when">11 hours ago</span></p><a href="https://www.ewtnnews.com/world/us/5-catholic-resources-to-help-you-grow-closer-to-christ-this-advent-2026">5 Catholic resources to help you grow closer to Christ this Advent</a></li>
+      <li><p class="rubric">Catholic World Report<span class="when">11 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/5-catholic-resources-to-help-you-grow-closer-to-christ-this-advent-2/">5 Catholic resources to help you grow closer to Christ this Advent</a></li>
+      <li><p class="rubric">Vatican News<span class="when">12 hours ago</span></p><a href="https://www.vaticannews.va/en/church/news/2026-11/pentecostal-world-fellowship-max-barroso-pope-leo-audience.html">Pentecostal leaders pray with Pope Leo and discuss sharing the Gospel</a></li>
+      <li><p class="rubric">Aleteia<span class="when">12 hours ago</span></p><a href="https://aleteia.org/2026/11/28/leo-last-minute-and-unusual-the-advent-devotional-to-buy-today/">Leo, last minute, and unusual: The Advent devotional to buy today</a></li>
+      <li><p class="rubric">Vatican News<span class="when">12 hours ago</span></p><a href="https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-xiv-message-italian-navy-serve-common-good-build-peace.html">Pope to Italian Navy: Serve the common good and build peace</a></li>
+      <li><p class="rubric">Aleteia<span class="when">12 hours ago</span></p><a href="https://aleteia.org/2026/11/28/why-are-we-so-fascinated-by-what-the-pope-wears/">Why are we so fascinated by what the pope wears?</a></li>
+      <li><p class="rubric">Vatican News<span class="when">12 hours ago</span></p><a href="https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-xiv-spirituality-saint-augustine-conference.html">Pope: Christians’ restless search for Truth leads us to interreligious dialogue</a></li>
+      <li><p class="rubric">EWTN News<span class="when">12 hours ago</span></p><a href="https://www.ewtnnews.com/world/us/how-the-syro-malabar-church-keeps-traditions-strong-in-the-u-s">How the Syro-Malabar Church keeps traditions strong in the U.S.</a></li>
+      <li><p class="rubric">Catholic World Report<span class="when">12 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/how-the-syro-malabar-church-keeps-traditions-strong-in-the-u-s/">How the Syro-Malabar Church keeps traditions strong in the U.S.</a></li>
+      <li><p class="rubric">Aleteia<span class="when">13 hours ago</span></p><a href="https://aleteia.org/2026/11/28/see-the-story-of-st-peters-basilica-from-the-air/">See the story of St. Peter’s Basilica from the air</a></li>
+      <li><p class="rubric">Catholic World Report<span class="when">13 hours ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/is-the-marian-title-of-co-redemptrix-worth-defending/">Is the Marian title of Co-Redemptrix worth defending?</a></li>
+      <li><p class="rubric">Aleteia<span class="when">14 hours ago</span></p><a href="https://aleteia.org/2026/11/28/the-day-the-tomb-of-st-peter-was-rediscovered/">The day the tomb of St. Peter was rediscovered</a></li>
     </ul>
   </div>
 </section>
 
-<section class="band band-tint" id="writers">
+<section class="band band-tint">
   <div class="wrap">
-    <div class="band-head"><h2>Writers we follow</h2></div>
-    <ul class="writers">
-      <li><a href="https://www.pillarcatholic.com">The Pillar</a><span>Investigative reporting on the Church</span></li>
-      <li><a href="https://wherepeteris.com">Where Peter Is</a><span>Commentary in union with the Pope</span></li>
-      <li><a href="https://traditionandrenewal.substack.com">Tradition &amp; Renewal</a><span>Catholic culture and the intellectual life</span></li>
-      <li><a href="https://thelampmagazine.substack.com">The Lamp</a><span>A Catholic literary magazine</span></li>
-      <li><a href="https://mattfradd.substack.com">Matt Fradd&#39;s Terrifying Ruminations</a><span>From the host of Pints With Aquinas</span></li>
-      <li><a href="https://jessicahootenwilson.substack.com">The Scandal of Reading</a><span>Jessica Hooten Wilson on books and holy wisdom</span></li>
-      <li><a href="https://greydanus.substack.com">SDG&#39;s Dailies &amp; Sundays</a><span>Steven Greydanus on film and the Sunday readings</span></li>
-      <li><a href="https://otherfeminisms.substack.com">Other Feminisms</a><span>Leah Libresco Sargeant on women, work and family</span></li>
-      <li><a href="https://popefrancisgeneration.substack.com">Third Space</a><span>Paul Fahey, co-founder of Where Peter Is</span></li>
-      <li><a href="https://socialcatholic.substack.com">The Social Catholic</a><span>Catholic social teaching in daily life</span></li>
-      <li><a href="https://chrisdamian.substack.com">Chris Damian writes</a><span>Essays on faith, friendship and the law</span></li>
-      <li><a href="https://brettsalkeld.substack.com">Brett Salkeld</a><span>A theologian on the Eucharist and ecumenism</span></li>
-      <li><a href="https://catholicmanhood.substack.com">Catholic Manhood</a><span>Virtue and vocation for Catholic men</span></li>
-      <li><a href="https://catholicassociation.substack.com">Catholic Conversations with TCA</a><span>Daily from The Catholic Association</span></li>
+    <div class="shelf" id="listings">
+  <nav class="rail" aria-label="Read categories">
+    <p class="rubric">In Read</p>
+    <ul>
+      <li><a href="#news"><span>News</span><span class="n">42</span></a></li>
+      <li><a href="#magazines"><span>Magazines and journals</span><span class="n">14</span></a></li>
+      <li><a href="#substacks"><span>Substacks</span><span class="n">11</span></a></li>
+      <li><a href="#publishers"><span>Publishers</span><span class="n">30</span></a></li>
+      <li><a href="#booksellers"><span>Booksellers</span><span class="n">5</span></a></li>
+      <li><a href="#bible"><span>The Bible</span><span class="n">5</span></a></li>
     </ul>
-    <p class="muted small">Know a Catholic writer who belongs here? <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest them</a>.</p>
+  </nav>
+  <div class="shelf-main">
+    <div class="shelf-filter">
+      <label for="dirq" class="sr-only">Filter the Read listings</label>
+      <input id="dirq" type="search" placeholder="Filter these 107 listings" data-dir-search autocomplete="off">
+      <p class="small muted" id="dircount" aria-live="polite"></p>
+    </div>
+    <section class="dir-cat" id="news">
+  <h2>News</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item"><a href="https://www.vaticannews.va/en.html">Vatican News</a><p>The news service of the Holy See.</p></li>
+    <li class="dir-item"><a href="https://www.ewtnnews.com/">EWTN News</a><p>News from EWTN, incorporating Catholic News Agency.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.ncregister.com/">National Catholic Register</a> <span class="place">United States</span><p>National Catholic newspaper owned by EWTN, with reporting and commentary.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.osvnews.com/">OSV News</a> <span class="place">United States</span><p>Catholic wire service from Our Sunday Visitor.</p></li>
+    <li class="dir-item"><a href="https://www.pillarcatholic.com/">The Pillar</a><p>Investigative reporting on the Church by JD Flynn and Ed Condon.</p></li>
+    <li class="dir-item"><a href="https://cruxnow.com/">Crux</a><p>Independent coverage of the Vatican and the Church worldwide.</p></li>
+    <li class="dir-item"><a href="https://www.catholicworldreport.com/">Catholic World Report</a><p>News, analysis and opinion from Ignatius Press.</p></li>
+    <li class="dir-item"><a href="https://aleteia.org/">Aleteia</a><p>Catholic news, spirituality and lifestyle in several languages.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://angelusnews.com/">Angelus News</a> <span class="place">United States</span><p>The news outlet of the Archdiocese of Los Angeles.</p></li>
+    <li class="dir-item"><a href="https://wherepeteris.com/">Where Peter Is</a><p>Commentary in union with the Pope and the teaching authority of the Church.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.oursundayvisitor.com/">Our Sunday Visitor</a> <span class="place">United States</span><p>Catholic weekly with news, commentary and parish resources.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://catholicreview.org/">Catholic Review</a> <span class="place">United States</span><p>The news outlet of the Archdiocese of Baltimore.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.detroitcatholic.com/">Detroit Catholic</a> <span class="place">United States</span><p>The news service of the Archdiocese of Detroit.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://desalesmedia.org/">De Sales Media</a> <span class="place">United States</span><p>Media group of the Diocese of Brooklyn, including NET-TV and The Tablet.</p></li>
+    <li class="dir-item"><a href="https://zenit.org/">Zenit</a><p>News agency reporting on the Pope and the Holy See.</p></li>
+    <li class="dir-item"><a href="https://www.romereports.com/en/">Rome Reports</a><p>Video news agency covering the Pope and the Vatican.</p></li>
+    <li class="dir-item"><a href="https://www.aciprensa.com/">ACI Prensa</a><p>Catholic news in Spanish, part of EWTN News.</p></li>
+    <li class="dir-item"><a href="https://www.aciafrica.org/">ACI Africa</a><p>Catholic news from across Africa, part of EWTN News.</p></li>
+    <li class="dir-item"><a href="https://www.ucanews.com/">UCA News</a><p>Catholic news from across Asia.</p></li>
+    <li class="dir-item"><a href="https://www.asianews.it/en.html">AsiaNews</a><p>News on the Church in Asia from the PIME missionaries.</p></li>
+    <li class="dir-item"><a href="https://www.fides.org/en">Agenzia Fides</a><p>News agency of the Pontifical Mission Societies.</p></li>
+    <li class="dir-item" data-cc="GB"><a href="https://thecatholicherald.com/">Catholic Herald</a> <span class="place">United Kingdom</span><p>Catholic magazine and news site founded in Britain.</p></li>
+    <li class="dir-item" data-cc="CA"><a href="https://www.catholicregister.org/">The Catholic Register</a> <span class="place">Canada</span><p>National Catholic newspaper of Canada.</p></li>
+    <li class="dir-item" data-cc="CA"><a href="https://bccatholic.ca/">The B.C. Catholic</a> <span class="place">Canada</span><p>Newspaper of the Archdiocese of Vancouver.</p></li>
+    <li class="dir-item" data-cc="AU"><a href="https://catholicweekly.com.au/">The Catholic Weekly</a> <span class="place">Australia</span><p>Newspaper of the Archdiocese of Sydney.</p></li>
+    <li class="dir-item" data-cc="AU"><a href="https://catholicleader.com.au/">The Catholic Leader</a> <span class="place">Australia</span><p>Newspaper of the Archdiocese of Brisbane.</p></li>
+    <li class="dir-item" data-cc="AU"><a href="https://melbournecatholic.org/">Melbourne Catholic</a> <span class="place">Australia</span><p>News and stories from the Archdiocese of Melbourne.</p></li>
+    <li class="dir-item" data-cc="IE"><a href="https://www.irishcatholic.com/">The Irish Catholic</a> <span class="place">Ireland</span><p>Weekly Catholic newspaper of Ireland.</p></li>
+    <li class="dir-item" data-cc="PH"><a href="https://cbcpnews.net/">CBCP News</a> <span class="place">Philippines</span><p>News service of the Catholic Bishops&#39; Conference of the Philippines.</p></li>
+    <li class="dir-item" data-cc="PH"><a href="https://www.dominusest.ph/">Dominus Est</a> <span class="place">Philippines</span><p>Catholic news and commentary from the Philippines.</p></li>
+    <li class="dir-item" data-cc="IT"><a href="https://www.avvenire.it/">Avvenire</a> <span class="place">Italy</span><p>Daily newspaper of the Italian bishops.</p></li>
+    <li class="dir-item" data-cc="IT"><a href="https://www.famigliacristiana.it/">Famiglia Cristiana</a> <span class="place">Italy</span><p>Italian Catholic family weekly.</p></li>
+    <li class="dir-item" data-cc="ES"><a href="https://alfayomega.es/">Alfa y Omega</a> <span class="place">Spain</span><p>Catholic weekly of the Archdiocese of Madrid.</p></li>
+    <li class="dir-item" data-cc="MX"><a href="https://desdelafe.mx/">Desde la Fe</a> <span class="place">Mexico</span><p>Weekly of the Archdiocese of Mexico.</p></li>
+    <li class="dir-item"><a href="https://es.catholic.net/">Catholic.net</a><p>Large Catholic portal in Spanish.</p></li>
+    <li class="dir-item" data-cc="DE"><a href="https://www.die-tagespost.de/">Die Tagespost</a> <span class="place">Germany</span><p>German Catholic weekly newspaper.</p></li>
+    <li class="dir-item" data-cc="PL"><a href="https://www.gosc.pl/">Gość Niedzielny</a> <span class="place">Poland</span><p>Polish Catholic weekly.</p></li>
+    <li class="dir-item" data-cc="PL"><a href="https://www.niedziela.pl/">Niedziela</a> <span class="place">Poland</span><p>Polish Catholic weekly based in Częstochowa.</p></li>
+    <li class="dir-item" data-cc="PL"><a href="https://www.ekai.pl/">eKAI</a> <span class="place">Poland</span><p>The Catholic Information Agency of Poland.</p></li>
+    <li class="dir-item" data-cc="FR"><a href="https://www.famillechretienne.fr/">Famille Chrétienne</a> <span class="place">France</span><p>French Catholic family weekly.</p></li>
+    <li class="dir-item" data-cc="IN"><a href="https://mattersindia.com/">Matters India</a> <span class="place">India</span><p>News on the Church and society in India.</p></li>
+    <li class="dir-item" data-cc="IN"><a href="https://www.indiancatholicmatters.org/">Indian Catholic Matters</a> <span class="place">India</span><p>News and reflection from the Church in India.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="magazines">
+  <h2>Magazines and journals</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item"><a href="https://www.firstthings.com/">First Things</a><p>Journal of religion and public life, ecumenical with many Catholic writers.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.americamagazine.org/">America</a> <span class="place">United States</span><p>The Jesuit review of faith and culture.</p></li>
+    <li class="dir-item"><a href="https://www.thecatholicthing.org/">The Catholic Thing</a><p>Daily essays on faith, culture and public life.</p></li>
+    <li class="dir-item"><a href="https://www.wordonfire.org/">Word on Fire</a><p>Articles, videos and homilies from Bishop Robert Barron&#39;s ministry.</p></li>
+    <li class="dir-item"><a href="https://churchlifejournal.nd.edu/">Church Life Journal</a><p>Journal of the McGrath Institute for Church Life at Notre Dame.</p></li>
+    <li class="dir-item"><a href="https://www.communio-icr.com/">Communio</a><p>International Catholic review founded by Balthasar, de Lubac and Ratzinger.</p></li>
+    <li class="dir-item"><a href="https://humanumreview.com/">Humanum Review</a><p>Review of the John Paul II Institute on marriage, family and the human person.</p></li>
+    <li class="dir-item"><a href="https://www.newpolity.com/">New Polity</a><p>Journal of Catholic social and political thought.</p></li>
+    <li class="dir-item"><a href="https://thelampmagazine.com/">The Lamp</a><p>Catholic literary magazine.</p></li>
+    <li class="dir-item"><a href="https://www.dappledthings.org/">Dappled Things</a><p>Quarterly of Catholic fiction, poetry and art.</p></li>
+    <li class="dir-item"><a href="https://www.hprweb.com/">Homiletic &amp; Pastoral Review</a><p>Long-running magazine for priests and pastoral ministers.</p></li>
+    <li class="dir-item"><a href="https://staustinreview.org/">St. Austin Review</a><p>Review of Catholic culture and literature edited by Joseph Pearce.</p></li>
+    <li class="dir-item"><a href="https://www.catholic.com/magazine">Catholic Answers Magazine</a><p>Apologetics and evangelization articles from Catholic Answers.</p></li>
+    <li class="dir-item"><a href="https://www.plough.com/">Plough</a><p>Magazine of faith and community from the Bruderhof. Not Catholic, and read by many Catholics.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="substacks">
+  <h2>Substacks</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item"><a href="https://traditionandrenewal.substack.com">Tradition &amp; Renewal</a><p>Catholic culture and the intellectual life.</p></li>
+    <li class="dir-item"><a href="https://mattfradd.substack.com">Matt Fradd&#39;s Terrifying Ruminations</a><p>From the host of Pints With Aquinas.</p></li>
+    <li class="dir-item"><a href="https://jessicahootenwilson.substack.com">The Scandal of Reading</a><p>Jessica Hooten Wilson on books and holy wisdom.</p></li>
+    <li class="dir-item"><a href="https://greydanus.substack.com">SDG&#39;s Dailies &amp; Sundays</a><p>Steven Greydanus on film and the Sunday readings.</p></li>
+    <li class="dir-item"><a href="https://otherfeminisms.substack.com">Other Feminisms</a><p>Leah Libresco Sargeant on women, work and family.</p></li>
+    <li class="dir-item"><a href="https://popefrancisgeneration.substack.com">Third Space</a><p>Paul Fahey, co-founder of Where Peter Is.</p></li>
+    <li class="dir-item"><a href="https://socialcatholic.substack.com">The Social Catholic</a><p>Catholic social teaching in daily life.</p></li>
+    <li class="dir-item"><a href="https://chrisdamian.substack.com">Chris Damian writes</a><p>Essays on faith, friendship and the law.</p></li>
+    <li class="dir-item"><a href="https://brettsalkeld.substack.com">Brett Salkeld</a><p>A theologian on the Eucharist and ecumenism.</p></li>
+    <li class="dir-item"><a href="https://catholicmanhood.substack.com">Catholic Manhood</a><p>Virtue and vocation for Catholic men.</p></li>
+    <li class="dir-item"><a href="https://catholicassociation.substack.com">Catholic Conversations with TCA</a><p>Daily from The Catholic Association.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="publishers">
+  <h2>Publishers</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item"><a href="https://www.ignatius.com/">Ignatius Press</a><p>Publisher founded by Fr. Joseph Fessio, S.J., home of the Ignatius Catholic Study Bible.</p></li>
+    <li class="dir-item"><a href="https://bookstore.wordonfire.org/">Word on Fire Publishing</a><p>Books and the Word on Fire Bible from Bishop Barron&#39;s ministry.</p></li>
+    <li class="dir-item"><a href="https://www.sophiainstitute.com/">Sophia Institute Press</a><p>Catholic books on the spiritual life, the saints and the tradition.</p></li>
+    <li class="dir-item"><a href="https://ascensionpress.com/">Ascension</a><p>Publisher of The Great Adventure Bible and many parish study programs.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.osv.com/">OSV</a> <span class="place">United States</span><p>Publisher of books, periodicals and parish resources.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.enroutebooksandmedia.com/">En Route Books and Media</a> <span class="place">United States</span><p>Independent Catholic publisher based in St. Louis.</p></li>
+    <li class="dir-item"><a href="https://tanbooks.com/">TAN Books</a><p>Publisher of spiritual classics, lives of the saints and doctrine.</p></li>
+    <li class="dir-item"><a href="https://litpress.org/">Liturgical Press</a><p>Publisher of Saint John&#39;s Abbey, known for liturgy and Scripture.</p></li>
+    <li class="dir-item"><a href="https://www.cuapress.org/">CUA Press</a><p>The Catholic University of America Press, publishing theology, philosophy and the Fathers.</p></li>
+    <li class="dir-item"><a href="https://focolaremedia.com/">New City Press</a><p>Publisher of the Focolare, including The Works of Saint Augustine.</p></li>
+    <li class="dir-item"><a href="https://www.franciscanmedia.org/">Franciscan Media</a><p>Franciscan publisher of books, St. Anthony Messenger and Saint of the Day.</p></li>
+    <li class="dir-item"><a href="https://www.avemariapress.com/">Ave Maria Press</a><p>Publisher of the Congregation of Holy Cross, with books and school textbooks.</p></li>
+    <li class="dir-item"><a href="https://paulinestore.com/">Pauline Books &amp; Media</a><p>Publishing house of the Daughters of St. Paul.</p></li>
+    <li class="dir-item"><a href="https://www.loyolapress.com/">Loyola Press</a><p>Jesuit publisher of books and religious education programs.</p></li>
+    <li class="dir-item"><a href="https://scepterpublishers.org/">Scepter Publishers</a><p>Publisher of spiritual reading, including the works of St. Josemaría Escrivá.</p></li>
+    <li class="dir-item"><a href="https://clunymedia.com/">Cluny Media</a><p>Publisher that returns works of the Catholic tradition to print.</p></li>
+    <li class="dir-item"><a href="https://www.paulistpress.com/">Paulist Press</a><p>Publishing house of the Paulist Fathers.</p></li>
+    <li class="dir-item"><a href="https://www.theologicalforum.org/">Midwest Theological Forum</a><p>Publisher of the Didache series, the Daily Roman Missal and liturgical books.</p></li>
+    <li class="dir-item"><a href="https://www.staugustine.net/">St. Augustine&#39;s Press</a><p>Publisher of philosophy and theology.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://undpress.nd.edu/">University of Notre Dame Press</a> <span class="place">United States</span><p>Academic press with a large list in theology and philosophy.</p></li>
+    <li class="dir-item"><a href="https://wau.org/">The Word Among Us</a><p>Daily meditations on the Mass readings, and books.</p></li>
+    <li class="dir-item"><a href="https://www.liguori.org/">Liguori Publications</a><p>Redemptorist publisher of books, pamphlets and parish resources.</p></li>
+    <li class="dir-item"><a href="https://shopmercy.org/">Marian Press</a><p>Publisher of the Marian Fathers, on Divine Mercy and Our Lady.</p></li>
+    <li class="dir-item"><a href="https://catholicbookpublishing.com/">Catholic Book Publishing</a><p>Publisher of missals, Bibles and the St. Joseph editions.</p></li>
+    <li class="dir-item"><a href="https://stpaulcenter.com/emmaus-road-publishing/">Emmaus Road Publishing</a><p>Publishing arm of the St. Paul Center for Biblical Theology.</p></li>
+    <li class="dir-item"><a href="https://www.wisebloodbooks.com/">Wiseblood Books</a><p>Publisher of Catholic fiction, poetry and essays.</p></li>
+    <li class="dir-item" data-cc="GB"><a href="https://www.ctsbooks.org/">Catholic Truth Society</a> <span class="place">United Kingdom</span><p>Publisher to the Holy See in Britain, known for its booklets.</p></li>
+    <li class="dir-item" data-cc="PH"><a href="https://wordandlife.org/">Word &amp; Life Publications</a> <span class="place">Philippines</span><p>Salesian publisher of liturgical and catechetical materials in the Philippines.</p></li>
+    <li class="dir-item" data-cc="PH"><a href="https://www.stpauls.ph/">St Pauls Philippines</a> <span class="place">Philippines</span><p>Publishing house of the Society of St. Paul in the Philippines.</p></li>
+    <li class="dir-item" data-cc="AU"><a href="https://www.parousiamedia.com/">Parousia Media</a> <span class="place">Australia</span><p>Australian distributor of Catholic books, talks and events.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="booksellers">
+  <h2>Booksellers</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item" data-cc="US"><a href="https://www.loomebooks.com/">Loome Theological Booksellers</a> <span class="place">United States</span><p>Seller of used and rare Catholic and theological books.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://catholichomeandchurch.com/">Catholic Home and Church</a> <span class="place">United States</span><p>Catholic gifts, books and church supplies.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.aquinasandmore.com/">Aquinas and More</a> <span class="place">United States</span><p>Online Catholic bookstore and gift shop.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.ewtnreligiouscatalogue.com/">EWTN Religious Catalogue</a> <span class="place">United States</span><p>Books, media and devotional goods from EWTN.</p></li>
+    <li class="dir-item"><a href="https://shop.catholic.com/">Catholic Answers Shop</a><p>Books and media from Catholic Answers.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="bible">
+  <h2>The Bible</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item"><a href="https://bible.usccb.org/bible">USCCB Bible</a><p>The New American Bible, Revised Edition, with the daily readings.</p></li>
+    <li class="dir-item"><a href="https://bible.wordonfire.org/">Word on Fire Bible</a><p>Scripture with commentary from the Fathers, the saints and Bishop Barron.</p></li>
+    <li class="dir-item"><a href="https://catenabible.com/">Catena Bible</a><p>Scripture with verse-by-verse commentary from the Church Fathers.</p></li>
+    <li class="dir-item"><a href="https://verbum.com/">Verbum</a><p>Bible study software built for Catholics.</p></li>
+    <li class="dir-item"><a href="https://www.catholic-resources.org/">Catholic Resources</a><p>Fr. Felix Just&#39;s library of lectionary tables and Scripture study aids.</p></li>
+  </ul>
+</section>
+
+  </div>
+</div>
+
+    <p class="muted small">Know a Catholic writer or publisher who belongs here? <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest them</a>.</p>
   </div>
 </section>
 </main>
@@ -487,17 +449,18 @@
     <div>
       <p class="footer-brand">Koinonia</p>
       <p class="footer-greek" lang="grc">κοινωνία, fellowship, communion</p>
-      <p class="muted small">A Catholic home on the web, kept by the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>. Updated 10:47 PM ET, November 28.</p>
+      <p class="muted small">The Catholic home base, kept by the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="../about/">About Koinonia</a>
+      <a href="../about/#standard">What we list, and what we do not</a>
       <a href="../about/#sources">Sources and how this works</a>
-      <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest a resource</a>
+      <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest something we are missing</a>
       <a href="../read/feed.xml">RSS</a>
       <a href="#" class="desktop-toggle" data-desktop-toggle>View desktop version</a>
     </nav>
   </div>
-  <p class="wrap colophon small muted">In illo uno unum. Inclusion in Koinonia is not an endorsement of every view a source publishes. © 2026 Likoudis Legacy Foundation.</p>
+  <p class="wrap colophon small muted">In illo uno unum. © 2026 Likoudis Legacy Foundation.</p>
 </footer>
 
 <div class="player" id="player" hidden>
@@ -508,6 +471,6 @@
     <button class="player-close" id="playerClose" aria-label="Close player">×</button>
   </div>
 </div>
-<script src="../assets/app.js?v=3" defer></script>
+<script src="../assets/app.js?v=5" defer></script>
 </body>
 </html>

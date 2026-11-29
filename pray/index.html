@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pray | Koinonia, a Catholic home on the web</title>
+<title>Pray | Koinonia, the Catholic home base</title>
 <meta name="description" content="Today's readings, the Liturgy of the Hours, the Rosary mysteries for today, the traditional prayers of the Church, and a place to keep your intentions.">
 <meta name="theme-color" content="#2E6B3F">
-<link rel="canonical" href="https://liquid1188.github.io/koinonia/pray/">
-<meta property="og:title" content="Koinonia, a Catholic home on the web">
-<meta property="og:description" content="Saturday of the Thirty-Fourth Week of Ordinary Time. Today's readings, writing, podcasts and prayer, gathered for Catholics.">
+<meta property="og:title" content="Koinonia, the Catholic home base">
+<meta property="og:description" content="Saturday of the Thirty-Fourth Week of Ordinary Time. Everything Catholic in one place, sorted by what you need and where you are.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/style.css?v=5">
 <style>:root{--lit:#2E6B3F;--lit-tint:#EEF5F0}</style>
+<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}</style></noscript>
 </head>
-<body class="page-pray">
+<body class="page-pray" data-base="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead-in">
@@ -25,14 +25,21 @@
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M8 13h24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="13" r="5.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       <span class="brand-word">Koinonia</span>
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
       <a href="../">Today</a>
       <a href="../read/">Read</a>
+      <a href="../watch/">Watch</a>
       <a href="../listen/">Listen</a>
-      <a href="../ask/">Ask</a>
       <a href="../pray/" aria-current="page">Pray</a>
+      <a href="../learn/">Learn</a>
+      <a href="../life/">Life</a>
       <a href="../gather/">Gather</a>
-      <a href="../directory/">Directory</a>
+      <a href="../serve/">Serve</a>
+      <a href="../shop/">Shop</a>
+      <a href="../church/">Church</a>
+      <a href="../near/">Near you</a>
+      <a href="../directory/">Search</a>
     </nav>
   </div>
   <div class="litband" title="Liturgical colour of the day: Green"></div>
@@ -44,15 +51,22 @@
   <div class="wrap">
     <h1>Pray</h1>
     <p class="lede">Saturday of the Thirty-Fourth Week of Ordinary Time. Begin with the readings of the day, pray an hour of the Divine Office, or take up one of the prayers the Church has kept for centuries.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#today">Today's prayer</a><a href="#week">The coming week</a><a href="#prayers">Prayers</a><a href="#intentions-head">Your intentions</a>
+      <a href="#listings">All 51 listings</a>
+    </nav>
+    <p class="localbar small" data-localbar hidden>Showing what is in <strong data-country-name></strong> first. <a href="../near/">Change country</a></p>
+
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="today">
   <div class="wrap pray-grid">
     <div class="pray-col">
       <h2>The day's prayer</h2>
       <ul class="sources">
         <li><a href="https://bible.usccb.org/bible/readings/112826.cfm">Mass readings for today</a><span>From the USCCB, in the lectionary used in the United States.</span></li>
+        <li><a href="https://universalis.com/mass.htm">Mass readings at Universalis</a><span>With local calendars for many other countries.</span></li>
         <li><a href="https://universalis.com/">Liturgy of the Hours at Universalis</a><span>Morning, evening and night prayer, with the Office of Readings.</span></li>
         <li><a href="https://divineoffice.org/">Divine Office audio</a><span>Pray the hours along with a recording.</span></li>
         <li><a href="https://www.masstimes.org/">Find a Mass, confession or adoration</a><span>Times for parishes near you.</span></li>
@@ -65,10 +79,23 @@
     </div>
   </div>
 </section>
+<section class="band band-week" id="week">
+  <div class="wrap">
+    <div class="band-head"><h2>The coming week</h2></div>
+    <ol class="week-row">
+      <li style="--c:#5B2A86"><span class="week-day">Sun 29</span><span class="week-title">First Sunday of Advent</span><a class="small" href="https://bible.usccb.org/bible/readings/112926.cfm">Readings</a></li>
+      <li style="--c:#A3231F"><span class="week-day">Mon 30</span><span class="week-title">Saint Andrew the Apostle</span><a class="small" href="https://bible.usccb.org/bible/readings/113026.cfm">Readings</a></li>
+      <li style="--c:#5B2A86"><span class="week-day">Tue 1</span><span class="week-title">Tuesday of the First Week of Advent</span><a class="small" href="https://bible.usccb.org/bible/readings/120126.cfm">Readings</a></li>
+      <li style="--c:#5B2A86"><span class="week-day">Wed 2</span><span class="week-title">Wednesday of the First Week of Advent</span><a class="small" href="https://bible.usccb.org/bible/readings/120226.cfm">Readings</a></li>
+      <li style="--c:#7D5F14"><span class="week-day">Thu 3</span><span class="week-title">Saint Francis Xavier, priest</span><a class="small" href="https://bible.usccb.org/bible/readings/120326.cfm">Readings</a></li>
+      <li style="--c:#5B2A86"><span class="week-day">Fri 4</span><span class="week-title">Friday of the First Week of Advent</span><a class="small" href="https://bible.usccb.org/bible/readings/120426.cfm">Readings</a></li>
+    </ol>
+  </div>
+</section>
 
 <section class="band band-tint">
   <div class="wrap">
-    <div class="band-head"><h2>Prayers of the Church</h2></div>
+    <div class="band-head" id="prayers"><h2>Prayers of the Church</h2></div>
     <div class="prayers">
       <div class="prayer-tabs" role="tablist" aria-label="Prayers">
         <button type="button" role="tab" id="tab-angelus" aria-controls="pr-angelus" aria-selected="true">The Angelus</button>
@@ -117,7 +144,7 @@
 
 <section class="band">
   <div class="wrap narrow">
-    <h2>Your intentions</h2>
+    <h2 id="intentions-head">Your intentions</h2>
     <p>Write down the people and needs you are carrying. Intentions stay private on this device; nothing is sent anywhere.</p>
     <form class="intent-form" data-intentions>
       <label for="intent" class="sr-only">An intention</label>
@@ -136,6 +163,107 @@
     </ul>
   </div>
 </section>
+<section class="band band-tint">
+  <div class="wrap">
+    <div class="shelf" id="listings">
+  <nav class="rail" aria-label="Pray categories">
+    <p class="rubric">In Pray</p>
+    <ul>
+      <li><a href="#apps"><span>Prayer apps</span><span class="n">8</span></a></li>
+      <li><a href="#hours"><span>Liturgy of the Hours</span><span class="n">5</span></a></li>
+      <li><a href="#devotions"><span>Rosary and devotions</span><span class="n">8</span></a></li>
+      <li><a href="#retreats"><span>Retreats and spiritual direction</span><span class="n">6</span></a></li>
+      <li><a href="#shrines"><span>Shrines and pilgrimage</span><span class="n">24</span></a></li>
+    </ul>
+  </nav>
+  <div class="shelf-main">
+    <div class="shelf-filter">
+      <label for="dirq" class="sr-only">Filter the Pray listings</label>
+      <input id="dirq" type="search" placeholder="Filter these 51 listings" data-dir-search autocomplete="off">
+      <p class="small muted" id="dircount" aria-live="polite"></p>
+    </div>
+    <section class="dir-cat" id="apps">
+  <h2>Prayer apps</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item"><a href="https://hallow.com/">Hallow</a><p>Catholic prayer app with guided meditation, the Rosary, novenas and Scripture.</p></li>
+    <li class="dir-item"><a href="https://apps.apple.com/us/app/laudate-1-catholic-app/id499428207">Laudate</a><p>Free app with the readings, prayers, the Rosary and the Liturgy of the Hours.</p></li>
+    <li class="dir-item"><a href="https://amenapp.org/">Amen</a><p>Free prayer app from the Augustine Institute.</p></li>
+    <li class="dir-item"><a href="https://ascensionpress.com/pages/ascension-app">Ascension app</a><p>The Bible, the Catechism and Ascension&#39;s podcasts in one app.</p></li>
+    <li class="dir-item"><a href="https://clicktopray.org/">Click To Pray</a><p>The prayer app of the Pope&#39;s Worldwide Prayer Network.</p></li>
+    <li class="dir-item"><a href="https://prayasyougo.org/">Pray As You Go</a><p>Daily audio prayer from the Jesuits in Britain.</p></li>
+    <li class="dir-item"><a href="https://www.sacredspace.com/">Sacred Space</a><p>Daily prayer online from the Irish Jesuits.</p></li>
+    <li class="dir-item"><a href="https://hozana.org/en">Hozana</a><p>Online prayer communities and novenas.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="hours">
+  <h2>Liturgy of the Hours</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item"><a href="https://universalis.com/">Universalis</a><p>The Liturgy of the Hours and the Mass readings, online and in an app.</p></li>
+    <li class="dir-item"><a href="https://divineoffice.org/">Divine Office</a><p>Text and audio of the Liturgy of the Hours.</p></li>
+    <li class="dir-item"><a href="https://www.ibreviary.org/en/">iBreviary</a><p>The breviary, the missal and prayers in several languages.</p></li>
+    <li class="dir-item"><a href="https://singthehours.org/">Sing the Hours</a><p>The Liturgy of the Hours sung and recorded each day.</p></li>
+    <li class="dir-item"><a href="https://www.ebreviary.com/">eBreviary</a><p>Printable booklets of the Liturgy of the Hours.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="devotions">
+  <h2>Rosary and devotions</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item"><a href="https://us.magnificat.net/">Magnificat</a><p>Monthly booklet with the Mass texts, prayers and meditations.</p></li>
+    <li class="dir-item"><a href="https://www.praymorenovenas.com/">Pray More Novenas</a><p>Novena reminders and prayers by email.</p></li>
+    <li class="dir-item"><a href="https://rosarycenter.org/">The Rosary Center</a><p>Dominican home of the Rosary Confraternity.</p></li>
+    <li class="dir-item"><a href="https://www.thedivinemercy.org/">The Divine Mercy</a><p>The Marian Fathers on the Divine Mercy message and devotion.</p></li>
+    <li class="dir-item"><a href="https://www.familyrosary.org/">Family Rosary</a><p>Fr. Patrick Peyton&#39;s ministry of family prayer.</p></li>
+    <li class="dir-item"><a href="https://www.popesprayer.va/">Pope&#39;s Worldwide Prayer Network</a><p>The Pope&#39;s monthly prayer intentions.</p></li>
+    <li class="dir-item"><a href="https://www.legionofmary.ie/">Legion of Mary</a><p>Worldwide lay association of prayer and apostolic work.</p></li>
+    <li class="dir-item"><a href="https://welcomehisheart.com/">Enthronement of the Sacred Heart</a><p>Help for families enthroning the Sacred Heart at home.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="retreats">
+  <h2>Retreats and spiritual direction</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item"><a href="https://www.ignatianspirituality.com/">Ignatian Spirituality</a><p>Loyola Press&#39;s guide to Ignatian prayer, the Examen and discernment.</p></li>
+    <li class="dir-item"><a href="https://www.mileschristi.org/">Miles Christi</a><p>Religious order giving the Spiritual Exercises to lay people.</p></li>
+    <li class="dir-item"><a href="https://avila-institute.org/">Avila Institute</a><p>Spiritual formation courses and help finding spiritual direction.</p></li>
+    <li class="dir-item"><a href="https://spiritualdirection.com/">SpiritualDirection.com</a><p>Articles and guidance on prayer and spiritual direction.</p></li>
+    <li class="dir-item"><a href="https://www.actsmissions.org/">ACTS Missions</a><p>Parish retreats led by lay people.</p></li>
+    <li class="dir-item" data-cc="IN"><a href="https://www.drcm.org/">Divine Retreat Centre</a> <span class="place">India</span><p>Large Catholic retreat center in Kerala.</p></li>
+  </ul>
+</section>
+<section class="dir-cat" id="shrines">
+  <h2>Shrines and pilgrimage</h2>
+  <ul class="dir-list" data-local-list>
+    <li class="dir-item" data-cc="VA"><a href="https://www.basilicasanpietro.va/en/">St. Peter&#39;s Basilica</a> <span class="place">Vatican City</span><p>The basilica over the tomb of St. Peter.</p></li>
+    <li class="dir-item"><a href="https://www.custodia.org/en">Custody of the Holy Land</a><p>The Franciscans who care for the holy places.</p></li>
+    <li class="dir-item" data-cc="FR"><a href="https://www.lourdes-france.com/en/">Sanctuary of Our Lady of Lourdes</a> <span class="place">France</span><p>The shrine at the grotto where Our Lady appeared to St. Bernadette.</p></li>
+    <li class="dir-item" data-cc="PT"><a href="https://www.fatima.pt/en">Shrine of Fátima</a> <span class="place">Portugal</span><p>The shrine of Our Lady of Fátima.</p></li>
+    <li class="dir-item" data-cc="MX"><a href="https://virgendeguadalupe.org.mx/">Basilica of Our Lady of Guadalupe</a> <span class="place">Mexico</span><p>The shrine of Our Lady of Guadalupe in Mexico City.</p></li>
+    <li class="dir-item" data-cc="IE"><a href="https://www.knockshrine.ie/">Knock Shrine</a> <span class="place">Ireland</span><p>Ireland&#39;s national Marian shrine.</p></li>
+    <li class="dir-item" data-cc="GB"><a href="https://www.walsingham.org.uk/">Shrine of Our Lady of Walsingham</a> <span class="place">United Kingdom</span><p>England&#39;s national Marian shrine.</p></li>
+    <li class="dir-item" data-cc="PL"><a href="https://jasnagora.pl/">Jasna Góra</a> <span class="place">Poland</span><p>The monastery of the Black Madonna of Częstochowa.</p></li>
+    <li class="dir-item" data-cc="FR"><a href="https://www.sacrecoeur-paray.org/">Paray-le-Monial</a> <span class="place">France</span><p>The shrine of the Sacred Heart.</p></li>
+    <li class="dir-item" data-cc="ES"><a href="https://oficinadelperegrino.com/en/">Pilgrim&#39;s Reception Office, Santiago</a> <span class="place">Spain</span><p>The cathedral&#39;s office for pilgrims walking the Camino.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.nationalshrine.org/">National Shrine of the Immaculate Conception</a> <span class="place">United States</span><p>The basilica in Washington, D.C.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://www.jp2shrine.org/">Saint John Paul II National Shrine</a> <span class="place">United States</span><p>Shrine and exhibit on the life of St. John Paul II in Washington, D.C.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://setonshrine.org/">Seton Shrine</a> <span class="place">United States</span><p>The shrine of St. Elizabeth Ann Seton in Emmitsburg, Maryland.</p></li>
+    <li class="dir-item" data-cc="US"><a href="https://championshrine.org/">Shrine of Our Lady of Champion</a> <span class="place">United States</span><p>The approved Marian apparition site in Wisconsin.</p></li>
+    <li class="dir-item" data-cc="CA"><a href="https://www.saint-joseph.org/en/">Saint Joseph&#39;s Oratory</a> <span class="place">Canada</span><p>The shrine of St. Joseph in Montreal.</p></li>
+    <li class="dir-item" data-cc="PH"><a href="https://quiapochurch.com.ph/">Quiapo Church</a> <span class="place">Philippines</span><p>The Minor Basilica and National Shrine of Jesus Nazareno in Manila.</p></li>
+    <li class="dir-item" data-cc="PH"><a href="https://santoninodecebubasilica.org/">Basilica Minore del Santo Niño de Cebu</a> <span class="place">Philippines</span><p>The shrine of the Santo Niño in Cebu.</p></li>
+    <li class="dir-item" data-cc="PH"><a href="https://manilacathedral.com.ph/">Manila Cathedral</a> <span class="place">Philippines</span><p>The cathedral basilica of the Archdiocese of Manila.</p></li>
+    <li class="dir-item" data-cc="BR"><a href="https://www.a12.com/santuario">National Shrine of Aparecida</a> <span class="place">Brazil</span><p>The shrine of Our Lady of Aparecida, patroness of Brazil.</p></li>
+    <li class="dir-item" data-cc="IN"><a href="https://www.vailankannishrine.net/">Shrine of Our Lady of Health, Velankanni</a> <span class="place">India</span><p>Marian shrine on the coast of Tamil Nadu.</p></li>
+    <li class="dir-item"><a href="https://versoministries.com/">Verso Ministries</a><p>Pilgrimages for young adults to the Holy Land, Rome and other sacred sites.</p></li>
+    <li class="dir-item"><a href="https://tektonministries.org/">Tekton Ministries</a><p>Catholic pilgrimage organizer.</p></li>
+    <li class="dir-item"><a href="https://www.206tours.com/">206 Tours</a><p>Catholic pilgrimage tour operator.</p></li>
+    <li class="dir-item"><a href="https://thecatholictravelguide.com/">The Catholic Travel Guide</a><p>Guide to shrines and places of Catholic interest around the world.</p></li>
+  </ul>
+</section>
+
+  </div>
+</div>
+
+  </div>
+</section>
 </main>
 
 <footer class="footer">
@@ -143,17 +271,18 @@
     <div>
       <p class="footer-brand">Koinonia</p>
       <p class="footer-greek" lang="grc">κοινωνία, fellowship, communion</p>
-      <p class="muted small">A Catholic home on the web, kept by the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>. Updated 10:47 PM ET, November 28.</p>
+      <p class="muted small">The Catholic home base, kept by the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="../about/">About Koinonia</a>
+      <a href="../about/#standard">What we list, and what we do not</a>
       <a href="../about/#sources">Sources and how this works</a>
-      <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest a resource</a>
+      <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest something we are missing</a>
       <a href="../read/feed.xml">RSS</a>
       <a href="#" class="desktop-toggle" data-desktop-toggle>View desktop version</a>
     </nav>
   </div>
-  <p class="wrap colophon small muted">In illo uno unum. Inclusion in Koinonia is not an endorsement of every view a source publishes. © 2026 Likoudis Legacy Foundation.</p>
+  <p class="wrap colophon small muted">In illo uno unum. © 2026 Likoudis Legacy Foundation.</p>
 </footer>
 
 <div class="player" id="player" hidden>
@@ -164,6 +293,6 @@
     <button class="player-close" id="playerClose" aria-label="Close player">×</button>
   </div>
 </div>
-<script src="../assets/app.js?v=3" defer></script>
+<script src="../assets/app.js?v=5" defer></script>
 </body>
 </html>

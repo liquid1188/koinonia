@@ -1,4 +1,4 @@
-/* Koinonia: player, ask, filters, directory search, prayer tabs, intentions. */
+/* Koinonia: menu, country, player, ask, filters, search, prayer tabs, intentions. */
 (function () {
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -6,6 +6,69 @@
   };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var base = document.body.dataset.base || '';
+  var getJSON = function (path) { return fetch(base + path).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
+
+  /* ---------- menu ---------- */
+  var mb = $('[data-menu]'), nav = $('#nav');
+  if (mb && nav) {
+    mb.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Close' : 'Menu';
+    });
+  }
+
+  /* ---------- country: guessed from the time zone, kept on this device ---------- */
+  function applyCountry(cc, names) {
+    var c = names[cc]; if (!c) return;
+    $$('[data-country-name]').forEach(function (n) { n.textContent = c.t; });
+    $$('[data-country-link]').forEach(function (a) { a.href = base + 'near/' + cc.toLowerCase() + '/'; });
+    var moved = 0;
+    $$('[data-local-list]').forEach(function (ul) {
+      var local = $$('li[data-cc]', ul).filter(function (li) { return (' ' + li.dataset.cc + ' ').indexOf(' ' + cc + ' ') > -1; });
+      var few = local.length * 2 <= ul.children.length; /* mark them only where they are the exception */
+      local.reverse().forEach(function (li) { if (few) li.classList.add('is-local'); ul.insertBefore(li, ul.firstChild); moved++; });
+    });
+    $$('[data-localbar]').forEach(function (b) { b.hidden = !moved; });
+    $$('[data-near-current]').forEach(function (b) { b.hidden = false; });
+    var panel = $('[data-near]');
+    if (panel) {
+      var href = base + 'near/' + cc.toLowerCase() + '/';
+      panel.textContent = '';
+      var h = document.createElement('h2'); h.textContent = 'The Church in ' + c.t; panel.appendChild(h);
+      var p = document.createElement('p');
+      p.textContent = c.d + (c.d === 1 ? ' diocese' : ' dioceses') + (c.e ? ' and ' + c.e + (c.e === 1 ? ' listing' : ' listings') + ' from ' + c.t + '.' : '.');
+      panel.appendChild(p);
+      var links = document.createElement('p'); links.className = 'near-links';
+      [['See the Church in ' + c.t, href], ['Find a Mass', 'https://www.masstimes.org/'], ['Change country', base + 'near/']].forEach(function (l) {
+        var a = document.createElement('a'); a.href = l[1]; a.textContent = l[0]; links.appendChild(a);
+      });
+      panel.appendChild(links);
+    }
+    $$('[data-make-home]').forEach(function (b) {
+      if (b.dataset.makeHome === cc) { b.textContent = 'This is set as your country'; b.disabled = true; }
+    });
+  }
+  var needsCountry = $('[data-local-list],[data-near],[data-near-current],[data-make-home]');
+  if (needsCountry) {
+    getJSON('assets/countries.json').then(function (names) {
+      var saved = store.get('k-cc', null);
+      if (saved && saved.cc) { applyCountry(saved.cc, names); return; }
+      if (saved && saved.none) return;
+      var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      if (!tz) return;
+      getJSON('assets/tz.json').then(function (map) {
+        var cc = map[tz]; if (!cc || !names[cc]) return;
+        store.set('k-cc', { cc: cc, auto: true }); applyCountry(cc, names);
+      });
+    });
+    $$('[data-make-home]').forEach(function (b) {
+      b.addEventListener('click', function () { store.set('k-cc', { cc: b.dataset.makeHome }); location.reload(); });
+    });
+    $$('[data-country-clear]').forEach(function (b) {
+      b.addEventListener('click', function () { store.set('k-cc', { none: true }); location.reload(); });
+    });
+  }
 
   /* ---------- podcast player ---------- */
   var player = $('#player'), audio = $('#audio');
@@ -70,18 +133,31 @@
     });
   });
 
-  /* ---------- directory search ---------- */
+  /* ---------- search everything ---------- */
   var dq = $('[data-dir-search]');
   if (dq) {
     var items = $$('.dir-item'), cnt = $('#dircount');
     items.forEach(function (i) { i.dataset.q = i.textContent.toLowerCase(); });
     var run = function () {
-      var q = dq.value.trim().toLowerCase(), shown = 0;
-      items.forEach(function (i) { var hit = !q || i.dataset.q.indexOf(q) > -1; i.hidden = !hit; if (hit) shown++; });
+      var words = dq.value.trim().toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+      items.forEach(function (i) {
+        var hit = words.every(function (w) { return i.dataset.q.indexOf(w) > -1; });
+        i.hidden = !hit; if (hit) shown++;
+      });
       $$('.dir-cat').forEach(function (c) { c.hidden = !$$('.dir-item', c).some(function (i) { return !i.hidden; }); });
-      cnt.textContent = q ? (shown ? shown + ' of ' + items.length + ' match' : 'Nothing matches "' + dq.value + '". Try a broader word.') : '';
+      $$('[data-dir-sec]').forEach(function (c) { c.hidden = !$$('.dir-cat', c).some(function (i) { return !i.hidden; }); });
+      cnt.textContent = words.length ? (shown ? shown + ' of ' + items.length + ' match' : 'Nothing matches "' + dq.value + '". Try a broader word.') : '';
     };
     dq.addEventListener('input', run);
+    var pre = new URLSearchParams(location.search).get('q');
+    if (pre) { dq.value = pre; run(); }
+  }
+  var cq = $('[data-country-search]');
+  if (cq) {
+    cq.addEventListener('input', function () {
+      var q = cq.value.trim().toLowerCase();
+      $$('.countries li').forEach(function (li) { li.hidden = q && li.dataset.country.indexOf(q) === -1; });
+    });
   }
 
   /* ---------- prayer tabs ---------- */
