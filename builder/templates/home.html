@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% from "macros.html" import story, episode, askbox %}
+{% block main %}
+<section class="today">
+  <div class="wrap today-in">
+    <div class="today-main">
+      <p class="rubric today-date">{{ today.pretty }}{% if today.season %}, {{ today.season }}{% endif %}</p>
+      <h1 class="today-title">{{ today.title }}</h1>
+      {% if today.also %}<p class="today-also">Also {{ today.also | join(', ') }}</p>{% endif %}
+      <ul class="today-links">
+        <li><a href="{{ today.readings }}">Read today's Mass readings</a></li>
+        <li><a href="https://universalis.com/">Pray the Liturgy of the Hours</a></li>
+        <li><a href="{{ base }}pray/">Prayers for today</a></li>
+      </ul>
+      <p class="vestment"><span class="swatch" aria-hidden="true"></span>The Church wears {{ today.colour_name | lower }} today.</p>
+    </div>
+    {% if week %}
+    <aside class="week" aria-label="The coming week">
+      <p class="rubric">The coming week</p>
+      <ol class="week-list">
+        {% for d in week %}
+        <li style="--c:{{ d.hex }}"><span class="week-day">{{ d.short }}</span><span class="week-title">{{ d.title }}</span></li>
+        {% endfor %}
+      </ol>
+    </aside>
+    {% endif %}
+  </div>
+</section>
+
+<section class="band band-ask">
+  <div class="wrap narrow">{{ askbox(base) }}</div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>Worth reading today</h2>
+      <a class="more" href="{{ base }}read/">All writing</a>
+    </div>
+    <div class="front-grid">
+      <div class="front-lead">
+        {% for i in front_writing[:2] %}{{ story(i, ago, big=true) }}{% endfor %}
+      </div>
+      <div class="front-rest">
+        {% for i in front_writing[2:6] %}{{ story(i, ago) }}{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-tint">
+  <div class="wrap split">
+    <div>
+      <div class="band-head"><h2>From the news</h2><a class="more" href="{{ base }}read/#news">More news</a></div>
+      <ul class="headlines">
+        {% for i in front_news %}
+        <li><p class="rubric">{{ i.source }}<span class="when">{{ ago(i.date) }}</span></p><a href="{{ i.link }}">{{ i.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <div class="band-head"><h2>New to listen to</h2><a class="more" href="{{ base }}listen/">All podcasts</a></div>
+      <ul class="eps">{% for e in front_episodes %}{{ episode(e, ago) }}{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split split-uneven">
+    <div class="gather-teaser">
+      <h2>Talk it over</h2>
+      {% if forum.threads %}
+      <ul class="threads">
+        {% for t in forum.threads[:4] %}
+        <li><a href="{{ t.url }}">{{ t.title }}</a><span class="muted small"> {{ t.replies }} repl{{ 'y' if t.replies == 1 else 'ies' }}, {{ t.category }}</span></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>The Koinonia forum is open and still quiet. Start the first conversation on a book, a homily, or a question you have been carrying.</p>
+      {% endif %}
+      <p><a class="button" href="{{ base }}gather/">Go to the forum</a></p>
+    </div>
+    <div class="dir-teaser">
+      <h2>Find your way around the Church online</h2>
+      <p>{{ directory | length }} Catholic universities, publishers, journals, apostolates and communities, described in a sentence each.</p>
+      <ul class="cat-links">
+        {% for c in cats %}<li><a href="{{ base }}directory/#{{ c | lower | replace(' ', '-') }}">{{ c }}</a></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

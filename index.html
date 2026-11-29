@@ -1,636 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Koinonia &mdash; A Catholic Digital Commons</title>
-<link rel="canonical" href="https://liquid1188.github.io/koinonia/"/>
-<meta property="og:type" content="website"/>
-<meta property="og:url" content="https://liquid1188.github.io/koinonia/"/>
-<meta property="og:title" content="Koinonia — A Catholic Digital Commons"/>
-<meta property="og:description" content="A curated portal of Catholic institutes, publishers, media, sacred art, and community — gathered in one place. A Likoudis Legacy Foundation initiative."/>
-<meta property="og:site_name" content="Koinonia"/>
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Koinonia — A Catholic Digital Commons"/>
-<meta name="twitter:description" content="A curated portal of Catholic institutes, publishers, media, sacred art, and community — gathered in one place."/>
-<meta name="description" content="Community-first Catholic digital commons. 100 curated resources, live news, discussion, prayer, and fellowship.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9767;</text></svg>">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koinonia, a Catholic home on the web</title>
+<meta name="description" content="Today's liturgy, the best Catholic writing and podcasts, a guide to the Church's teaching, prayer, and a directory of Catholic institutions, gathered in one place and updated through the day.">
+<meta name="theme-color" content="#2E6B3F">
+<link rel="canonical" href="https://liquid1188.github.io/koinonia/">
+<meta property="og:title" content="Koinonia, a Catholic home on the web">
+<meta property="og:description" content="Saturday of the Thirty-Fourth Week of Ordinary Time. Today's readings, writing, podcasts and prayer, gathered for Catholics.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#0F1B2D;--navy-light:#1A2A42;--ivory:#FAF8F3;--ivory-warm:#F5F0E8;--gold:#C5943A;--gold-light:#D4AA5C;--text:#1A1A1A;--text-light:#5A5A5A;--text-muted:#8A8A8A;--border:#E5E0D8;--red:#8B2332}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-body{font-family:'Lato',sans-serif;font-weight:400;color:var(--text);background:var(--ivory);line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-
-/* ── Header ── */
-header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(15,27,45,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(197,148,58,.25)}
-.header-inner{max-width:1180px;margin:0 auto;padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between}
-.header-brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--ivory)}
-.chi-rho{font-size:1.5rem;color:var(--gold);line-height:1}
-.header-brand h1{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;letter-spacing:.02em;line-height:1.1}
-.header-brand .subtitle{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,248,243,.55)}
-header nav{display:flex;align-items:center;gap:1.6rem}
-header nav a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:rgba(250,248,243,.75);transition:color .2s;padding:.4rem 0}
-header nav a:hover{color:var(--gold-light)}
-.nav-cta{color:var(--gold)!important;border:1px solid rgba(197,148,58,.45);padding:.42rem .95rem!important;transition:background .2s,color .2s}
-.nav-cta:hover{background:var(--gold);color:var(--navy)!important}
-.mobile-menu{display:none;background:none;border:none;color:var(--ivory);font-size:1.5rem;cursor:pointer;padding:.25rem .5rem}
-.mobile-nav{display:none;flex-direction:column;background:var(--navy);border-top:1px solid rgba(197,148,58,.2);padding:.75rem 2rem 1.25rem}
-.mobile-nav.open{display:flex}
-.mobile-nav a{color:rgba(250,248,243,.85);text-decoration:none;padding:.7rem 0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(250,248,243,.07)}
-
-/* ── Hero ── */
-.hero{position:relative;background:var(--navy);color:var(--ivory);padding:9.5rem 2rem 5rem;text-align:center;overflow:hidden}
-.hero::before{content:'κοινωνία';position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);font-family:'Cormorant Garamond',serif;font-size:clamp(7rem,22vw,24rem);max-width:100vw;overflow:hidden;font-weight:400;color:rgba(197,148,58,.05);white-space:nowrap;pointer-events:none;user-select:none}
-.hero-content{position:relative;max-width:780px;margin:0 auto}
-.greek{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--gold);letter-spacing:.35em;margin-bottom:1.1rem}
-.hero h2{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,4.6rem);font-weight:500;letter-spacing:.01em;line-height:1.05;margin-bottom:.65rem}
-.tagline{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(250,248,243,.6);margin-bottom:1.9rem}
-.hero p{font-size:1.02rem;line-height:1.85;color:rgba(250,248,243,.82);max-width:640px;margin:0 auto 1.4rem}
-.hero-curator{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:2.4rem}
-.hero-curator a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(197,148,58,.4);padding-bottom:2px}
-.hero-search{max-width:560px;margin:0 auto 2.6rem;position:relative}
-.hero-search input{width:100%;background:rgba(250,248,243,.06);border:1px solid rgba(197,148,58,.45);color:var(--ivory);font-family:'Lato',sans-serif;font-size:.95rem;padding:1rem 3.2rem 1rem 1.4rem;border-radius:2px;transition:border-color .2s,background .2s}
-.hero-search input::placeholder{color:rgba(250,248,243,.45)}
-.hero-search input:focus{outline:none;border-color:var(--gold);background:rgba(250,248,243,.1)}
-.hero-search .search-glyph{position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1rem;pointer-events:none}
-.search-count{position:absolute;left:0;right:0;top:calc(100% + .6rem);font-size:.72rem;letter-spacing:.1em;color:rgba(250,248,243,.55);text-transform:uppercase}
-.hero-quote{border-top:1px solid rgba(197,148,58,.25);max-width:520px;margin:0 auto;padding-top:1.9rem}
-.hero-quote blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;line-height:1.7;color:rgba(250,248,243,.75)}
-.hero-quote cite{display:block;margin-top:.7rem;font-style:normal;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-
-/* ── Directory index ── */
-.directory{padding:4.5rem 2rem 3.5rem;max-width:1180px;margin:0 auto}
-.section-header{text-align:center;margin-bottom:2.6rem}
-.section-header .label{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;display:flex;align-items:center;justify-content:center;gap:.6rem}
-.section-header h3{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:500;color:var(--text)}
-.section-divider{width:48px;height:1px;background:var(--gold);margin:1.1rem auto 0;position:relative}
-.section-divider::after{content:'✦';position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:inherit;color:var(--gold);font-size:.6rem;background:transparent}
-.directory-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.dir-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.45rem;padding:1.9rem 1rem 1.6rem;background:#fff;border:1px solid var(--border);border-radius:2px;text-decoration:none;transition:border-color .2s,transform .18s}
-.dir-card:hover{border-color:var(--gold);transform:translateY(-3px)}
-.glyph{width:52px;height:52px;border:1px solid rgba(197,148,58,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);margin-bottom:.35rem;transition:background .2s,color .2s}
-.dir-card:hover .glyph{background:var(--gold);color:#fff}
-.dir-card h4{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-weight:600;color:var(--text)}
-.dir-card p{font-size:.72rem;color:var(--text-light);line-height:1.45}
-.dir-card .count{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:.3rem}
-
-/* ── Category sections ── */
-.cat-section{padding:3.5rem 2rem}
-.cat-section:nth-of-type(even){background:var(--ivory-warm)}
-.cat-section .section-header{margin-bottom:2.1rem}
-.cat-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.org-card{background:#fff;border:1px solid var(--border);border-radius:2px;padding:1.5rem 1.6rem 1.3rem;text-decoration:none;display:flex;flex-direction:column;gap:.5rem;transition:border-color .2s,transform .18s;position:relative}
-.org-card::after{content:'→';position:absolute;top:1.15rem;right:1.25rem;color:var(--gold);opacity:0;transition:opacity .2s;font-size:.9rem}
-.org-card:hover{border-color:var(--gold);transform:translateY(-2px)}
-.org-card:hover::after{opacity:1}
-.org-card h4{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:600;color:var(--text);padding-right:1.2rem}
-.org-card p{font-size:.84rem;color:var(--text-light);line-height:1.65;flex:1}
-.org-url{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border-top:1px solid var(--border);padding-top:.7rem;margin-top:.2rem}
-
-/* ── Community band ── */
-.community{background:var(--navy);color:var(--ivory);padding:4.5rem 2rem}
-.community .section-header h3,.community h3{color:var(--ivory)}
-.community-grid{max-width:1180px;margin:0 auto}
-.comm-card,.comm-panel{background:var(--navy-light);border:1px solid rgba(197,148,58,.2);border-radius:2px}
-.comm-tabs{display:flex;gap:2px;margin-bottom:2px}
-.comm-tab-btn{flex:1;background:var(--navy-light);border:1px solid rgba(197,148,58,.2);color:rgba(250,248,243,.6);font-family:'Lato',sans-serif;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:.9rem;cursor:pointer;transition:color .2s,background .2s}
-.comm-tab-btn.active{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-.comm-panel{padding:1.75rem}
-.feed-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
-.feed-hdr .lbl{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.status{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,248,243,.5);display:flex;align-items:center;gap:.45rem}
-.status::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.feed-wrap{display:flex;flex-direction:column}
-.feed-item{display:flex;gap:1rem;align-items:baseline;padding:.85rem 0;border-bottom:1px solid rgba(250,248,243,.08);text-decoration:none;color:rgba(250,248,243,.88);font-size:.9rem;line-height:1.55;transition:color .2s}
-.feed-item:hover{color:var(--gold-light)}
-.feed-item .source{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap;min-width:110px}
-.feed-item .ago{margin-left:auto;font-size:.68rem;color:rgba(250,248,243,.4);white-space:nowrap}
-.feed-loading{text-align:center;padding:2rem;color:rgba(250,248,243,.5);font-size:.85rem}
-.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(197,148,58,.3);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:.5rem}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* ── Discussion ── */
-.thr-wrap{display:flex;flex-direction:column;gap:2px}
-.thread{background:rgba(250,248,243,.03);border:1px solid rgba(250,248,243,.08);padding:1.1rem 1.3rem;text-decoration:none;color:rgba(250,248,243,.85);transition:border-color .2s}
-.thread:hover{border-color:rgba(197,148,58,.5)}
-.thread-cat{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.thread-meta{font-size:.68rem;color:rgba(250,248,243,.4);margin-top:.3rem}
-.new-thread-btn{display:inline-block;margin-top:1.2rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-decoration:none;border:1px solid rgba(197,148,58,.45);padding:.7rem 1.4rem;transition:background .2s,color .2s}
-.new-thread-btn:hover{background:var(--gold);color:var(--navy)}
-
-/* ── Prayer ── */
-.prayer-tabs{display:flex;gap:2px;margin-bottom:1.2rem}
-.pray-wrap{display:flex;flex-direction:column;gap:2px}
-.prayer-card{background:rgba(250,248,243,.03);border:1px solid rgba(250,248,243,.08);padding:1.1rem 1.3rem}
-.prayer-name{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.prayer-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.02rem;line-height:1.7;color:rgba(250,248,243,.85);margin:.4rem 0 .7rem}
-.prayer-foot{display:flex;align-items:center;justify-content:space-between}
-.pray-btn{background:none;border:1px solid rgba(197,148,58,.45);color:var(--gold);font-family:'Lato',sans-serif;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:.45rem 1rem;cursor:pointer;transition:background .2s,color .2s}
-.pray-btn:hover,.pray-btn.prayed{background:var(--gold);color:var(--navy)}
-.prayer-input{width:100%;background:rgba(250,248,243,.05);border:1px solid rgba(250,248,243,.15);color:var(--ivory);font-family:'Lato',sans-serif;font-size:.9rem;padding:.85rem 1rem;margin-top:1rem}
-.prayer-input:focus{outline:none;border-color:var(--gold)}
-.prayer-modal-overlay{position:fixed;inset:0;background:rgba(15,27,45,.85);z-index:200;display:none;align-items:center;justify-content:center;padding:2rem}
-.prayer-modal-overlay.open{display:flex}
-.prayer-modal{background:var(--ivory);color:var(--text);max-width:480px;width:100%;padding:2.25rem;position:relative;border-top:3px solid var(--gold)}
-.prayer-modal-close{position:absolute;top:.8rem;right:1rem;background:none;border:none;font-size:1.4rem;color:var(--text-muted);cursor:pointer}
-
-/* ── Connect banner ── */
-.dsc-banner{background:var(--ivory-warm);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 2rem}
-.dsc-inner{max-width:900px;margin:0 auto;text-align:center}
-.dsc-badge{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
-.dsc-tagline{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;line-height:1.35;margin-bottom:1rem}
-.dsc-stats{display:flex;justify-content:center;gap:3rem;margin:1.8rem 0;flex-wrap:wrap}
-.dsc-stat .num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);font-weight:600}
-.dsc-stat .lbl{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-light)}
-.dsc-cta{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--navy);border:1px solid var(--navy);padding:.8rem 1.7rem;transition:background .2s,color .2s}
-.dsc-cta:hover{background:var(--navy);color:var(--ivory)}
-
-/* ── About / footer ── */
-.about{padding:4.5rem 2rem}
-.about-inner{max-width:720px;margin:0 auto;text-align:center}
-.about-inner p{font-size:.95rem;color:var(--text-light);line-height:1.9;margin-bottom:1.2rem;text-align:left}
-.motto{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--navy);margin-top:2rem}
-.motto-trans{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:.4rem}
-.about-links{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-top:2.2rem}
-.btn-primary,.btn-outline{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:.8rem 1.6rem;transition:background .2s,color .2s}
-.btn-primary{background:var(--navy);color:var(--ivory);border:1px solid var(--navy)}
-.btn-primary:hover{background:transparent;color:var(--navy)}
-.btn-outline{border:1px solid var(--gold);color:var(--gold)}
-.btn-outline:hover{background:var(--gold);color:#fff}
-footer{background:var(--navy);color:rgba(250,248,243,.6);padding:3.5rem 2rem 2.5rem}
-.footer-brand{text-align:center;margin-bottom:1.6rem}
-.footer-brand .chi-rho{font-size:1.6rem}
-.foundation-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--ivory);margin-top:.4rem}
-.footer-llf{font-size:.72rem;letter-spacing:.1em;text-align:center;margin-bottom:1.6rem}
-.footer-llf a{color:var(--gold-light);text-decoration:none}
-.footer-links{display:flex;justify-content:center;gap:1.8rem;flex-wrap:wrap;margin-bottom:1.8rem}
-.footer-links a{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,248,243,.6);text-decoration:none;transition:color .2s}
-.footer-links a:hover{color:var(--gold-light)}
-.copyright{text-align:center;font-size:.66rem;letter-spacing:.08em;color:rgba(250,248,243,.35)}
-.back-to-top{position:fixed;bottom:1.6rem;right:1.6rem;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold);border:1px solid rgba(197,148,58,.5);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:90}
-.back-to-top.visible{opacity:1;pointer-events:auto}
-
-/* ── Search-state helpers ── */
-.search-hidden{display:none!important}
-
-/* ── Responsive ── */
-@media(max-width:980px){
-  .directory-grid{grid-template-columns:repeat(3,1fr)}
-  .cat-grid{grid-template-columns:repeat(2,1fr)}
-  header nav{display:none}
-  .mobile-menu{display:block}
-}
-@media(max-width:640px){
-  body{overflow-x:hidden}
-  .hero{padding:8rem 1.25rem 4rem}
-  .comm-tabs,.prayer-tabs{flex-wrap:wrap}
-  .comm-tab-btn{flex:1 1 45%}
-  .directory,.cat-section,.community,.about{padding-left:1.25rem;padding-right:1.25rem}
-  .directory-grid{grid-template-columns:repeat(2,1fr)}
-  .cat-grid{grid-template-columns:1fr}
-  .dsc-stats{gap:1rem 1.6rem}
-  .dsc-stat{flex:0 1 auto}
-  .feed-item{flex-wrap:wrap;gap:.3rem}
-  .feed-item .source{min-width:0}
-  .feed-item .ago{margin-left:0;width:100%}
-}
-
-</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Koinonia","alternateName":"A Catholic Digital Commons","url":"https://liquid1188.github.io/koinonia/","description":"A curated commons of 100 Catholic institutes, publishers, media, podcasts, formation resources, and communities.","publisher":{"@type":"Organization","name":"Likoudis Legacy Foundation","url":"https://likoudislegacy.com"}}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=3">
+<style>:root{--lit:#2E6B3F;--lit-tint:#EEF5F0}</style>
 </head>
-<body>
-
-<header>
-  <div class="header-inner">
-    <a href="#top" class="header-brand">
-      <span class="chi-rho">&#9767;</span>
-      <div><h1>Koinonia</h1><span class="subtitle">A Catholic Digital Commons</span></div>
+<body class="page-home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="" aria-label="Koinonia home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M8 13h24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="13" r="5.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="brand-word">Koinonia</span>
     </a>
-
-    <nav>
-      <a href="#directory">Directory</a>
-      <a href="#comm-feed-section">Live Feed</a>
-      <a href="#comm-discuss-section">Discussion</a>
-      <a href="#comm-prayer-section">Prayer</a>
-      <a href="#connect">Connect IRL</a>
-      <a href="#about">About</a>
-      <a href="https://likoudislegacy.com" target="_blank" class="nav-cta">LLF &rarr;</a>
+    <nav class="nav" aria-label="Main">
+      <a href="" aria-current="page">Today</a>
+      <a href="read/">Read</a>
+      <a href="listen/">Listen</a>
+      <a href="ask/">Ask</a>
+      <a href="pray/">Pray</a>
+      <a href="gather/">Gather</a>
+      <a href="directory/">Directory</a>
     </nav>
-
-    <button class="mobile-menu" id="menuBtn">&#9776;</button>
   </div>
-  <div class="mobile-nav" id="mobileNav">
-    <a href="#directory">Directory</a>
-    <a href="#comm-feed-section">Live Feed</a>
-    <a href="#comm-discuss-section">Discussion</a>
-    <a href="#comm-prayer-section">Prayer</a>
-    <a href="#connect">Connect IRL</a>
-    <a href="#about">About</a>
-    <a href="https://likoudislegacy.com" target="_blank">LLF &rarr;</a>
-  </div>
+  <div class="litband" title="Liturgical colour of the day: Green"></div>
 </header>
 
-<section class="hero" id="top">
-  <div class="hero-content">
-    <div class="greek">&kappa;&omicron;&iota;&nu;&omega;&nu;&#x03AF;&alpha;</div>
-    <h2>Koinonia</h2>
-    <p class="tagline">A Catholic Digital Commons</p><p>One hundred curated Catholic institutes, publishers, media outlets, podcasts, and communities &mdash; gathered in one commons for the faithful who seek formation and fellowship.</p><p class="hero-curator">Curated by the <a href="https://likoudislegacy.com" target="_blank" rel="noopener">Likoudis Legacy Foundation</a></p><div class="hero-search"><input type="search" id="koinoniaSearch" placeholder="Search the directory &mdash; e.g. &ldquo;liturgy&rdquo;, &ldquo;press&rdquo;, &ldquo;podcast&rdquo;" aria-label="Search 100 curated resources"><span class="search-glyph">&#8981;</span><div class="search-count" id="searchCount"></div></div>
-    <div class="hero-quote">
-      &ldquo;The Eucharist is the sacrament of the unity of the Church, which results from the fact that many are one in Christ.&rdquo;
-      <cite>St. Thomas Aquinas</cite>
+<main id="main">
+<section class="today">
+  <div class="wrap today-in">
+    <div class="today-main">
+      <p class="rubric today-date">Saturday, November 28, 2026, Ordinary Time</p>
+      <h1 class="today-title">Saturday of the Thirty-Fourth Week of Ordinary Time</h1>
+<p class="today-also">Also the Saturday memorial of the Blessed Virgin Mary</p>      <ul class="today-links">
+        <li><a href="https://bible.usccb.org/bible/readings/112826.cfm">Read today's Mass readings</a></li>
+        <li><a href="https://universalis.com/">Pray the Liturgy of the Hours</a></li>
+        <li><a href="pray/">Prayers for today</a></li>
+      </ul>
+      <p class="vestment"><span class="swatch" aria-hidden="true"></span>The Church wears green today.</p>
     </div>
+    <aside class="week" aria-label="The coming week">
+      <p class="rubric">The coming week</p>
+      <ol class="week-list">
+        <li style="--c:#5B2A86"><span class="week-day">Sun 29</span><span class="week-title">First Sunday of Advent</span></li>
+        <li style="--c:#A3231F"><span class="week-day">Mon 30</span><span class="week-title">Saint Andrew the Apostle</span></li>
+        <li style="--c:#5B2A86"><span class="week-day">Tue 1</span><span class="week-title">Tuesday of the First Week of Advent</span></li>
+        <li style="--c:#5B2A86"><span class="week-day">Wed 2</span><span class="week-title">Wednesday of the First Week of Advent</span></li>
+        <li style="--c:#9C7A2B"><span class="week-day">Thu 3</span><span class="week-title">Saint Francis Xavier, priest</span></li>
+        <li style="--c:#5B2A86"><span class="week-day">Fri 4</span><span class="week-title">Friday of the First Week of Advent</span></li>
+      </ol>
+    </aside>
   </div>
 </section>
 
-
-<section class="directory" id="directory">
-  <div class="section-header">
-    <div class="label">Directory</div>
-    <h3>Explore the Catholic World</h3>
-    <p>100 curated organizations, institutions, and resources across the life of the Church.</p>
-    <div class="section-divider"></div>
+<section class="band band-ask">
+  <div class="wrap narrow"><form class="ask" data-ask action="https://www.magisterium.com/" target="_blank">
+  <label for="askq" class="ask-label">Ask what the Church teaches</label>
+  <div class="ask-row">
+    <input id="askq" name="q" type="text" autocomplete="off" placeholder="Why do Catholics confess to a priest?" required>
+    <button type="submit">Ask Magisterium AI</button>
   </div>
-  <div class="directory-grid">
-    <a class="dir-card" href="#institutes"><span class="glyph">Α</span><h4>Institutes</h4><p>Catholic higher education</p><span class="count">11 resources</span></a>
-    <a class="dir-card" href="#publishers"><span class="glyph">Β</span><h4>Publishers</h4><p>Catholic presses</p><span class="count">11 resources</span></a>
-    <a class="dir-card" href="#news"><span class="glyph">Λ</span><h4>News & Media</h4><p>Catholic journalism</p><span class="count">13 resources</span></a>
-    <a class="dir-card" href="#podcasts"><span class="glyph">Φ</span><h4>Podcasts</h4><p>Audio formation</p><span class="count">9 resources</span></a>
-    <a class="dir-card" href="#formation"><span class="glyph">Π</span><h4>Formation</h4><p>Online learning & catechesis</p><span class="count">8 resources</span></a>
-    <a class="dir-card" href="#theology"><span class="glyph">Θ</span><h4>Theology</h4><p>Academic centers & journals</p><span class="count">7 resources</span></a>
-    <a class="dir-card" href="#art"><span class="glyph">Μ</span><h4>Art & Music</h4><p>Beauty as evangelization</p><span class="count">12 resources</span></a>
-    <a class="dir-card" href="#young-adults"><span class="glyph">Ν</span><h4>Young Adults</h4><p>Community & ministry</p><span class="count">11 resources</span></a>
-    <a class="dir-card" href="#evangelization"><span class="glyph">Ε</span><h4>Evangelization</h4><p>Faith active in the world</p><span class="count">11 resources</span></a>
-    <a class="dir-card" href="#social"><span class="glyph">Κ</span><h4>Social & Apps</h4><p>Catholic connection</p><span class="count">7 resources</span></a>
-  </div>
-</section>
-
-
-<section class="cat-section" id="institutes"><div class="section-header"><div class="label"><span class="glyph" style="width:34px;height:34px;font-size:1.05rem">Α</span>Institutes & Universities</div><h3>Catholic Higher Education</h3><div class="section-divider"></div></div>
-<div class="cat-grid">
-<a class="org-card" href="https://institute.wordonfire.org/" target="_blank"><h4>Word on Fire Institute</h4><p>Bishop Barron's academic arm, offering graduate certificates in evangelization and Catholic culture. A leading voice in the new evangelization combining theological depth with digital reach.</p><span class="org-url">institute.wordonfire.org</span></a>
-<a class="org-card" href="https://www.franciscan.edu/" target="_blank"><h4>Franciscan University</h4><p>One of the leading Catholic universities in the U.S., known for faithful orthodoxy and vibrant campus life in Steubenville, Ohio.</p><span class="org-url">franciscan.edu</span></a>
-<a class="org-card" href="https://www.christendom.edu/" target="_blank"><h4>Christendom College</h4><p>A Catholic liberal arts college in the Shenandoah Valley committed to restoring Christian culture.</p><span class="org-url">christendom.edu</span></a>
-<a class="org-card" href="https://www.cua.edu/" target="_blank"><h4>Catholic University of America</h4><p>The national university of the Catholic Church in the U.S., chartered by the bishops and approved by the Holy See.</p><span class="org-url">cua.edu</span></a>
-<a class="org-card" href="https://thomasaquinas.edu/" target="_blank"><h4>Thomas Aquinas College</h4><p>Great books education rooted in the Thomistic tradition, with campuses in California and New England.</p><span class="org-url">thomasaquinas.edu</span></a>
-<a class="org-card" href="https://www.avemaria.edu/" target="_blank"><h4>Ave Maria University</h4><p>A Catholic university in southwest Florida grounded in fidelity to the Magisterium.</p><span class="org-url">avemaria.edu</span></a>
-<a class="org-card" href="https://www.jp2institute.org/" target="_blank"><h4>John Paul II Institute</h4><p>Advanced studies in marriage, family, and the theology of the body at CUA.</p><span class="org-url">jp2institute.org</span></a>
-<a class="org-card" href="https://www.udallas.edu/" target="_blank"><h4>University of Dallas</h4><p>A Catholic liberal arts university with a renowned Core curriculum and Rome program.</p><span class="org-url">udallas.edu</span></a>
-<a class="org-card" href="https://www.benedictine.edu/" target="_blank"><h4>Benedictine College</h4><p>A Benedictine liberal arts college in Atchison, Kansas, with strong Catholic identity and community.</p><span class="org-url">benedictine.edu</span></a>
-<a class="org-card" href="https://belmontabbeycollege.edu/" target="_blank"><h4>Belmont Abbey College</h4><p>The South's only Benedictine college, in Belmont, North Carolina, with deep monastic roots.</p><span class="org-url">belmontabbeycollege.edu</span></a>
-<a class="org-card" href="https://wyomingcatholic.edu/" target="_blank"><h4>Wyoming Catholic College</h4><p>Liberal arts in the wilderness &mdash; a unique curriculum combining Great Books with outdoor leadership.</p><span class="org-url">wyomingcatholic.org</span></a>
-</div></section>
-<!-- PUBLISHERS (12) -->
-<section class="cat-section" id="publishers"><div class="section-header"><div class="label"><span class="glyph" style="width:34px;height:34px;font-size:1.05rem">Β</span>Publishers</div><h3>Catholic Presses</h3><div class="section-divider"></div></div>
-<div class="cat-grid">
-<a class="org-card" href="https://www.ignatius.com/" target="_blank"><h4>Ignatius Press</h4><p>The premier Catholic publisher in the English-speaking world, founded by Fr. Joseph Fessio, S.J. Publisher of the works of Benedict XVI, Hans Urs von Balthasar, and the Ignatius Catholic Study Bible.</p><span class="org-url">ignatius.com</span></a>
-<a class="org-card" href="https://www.tanbooks.com/" target="_blank"><h4>TAN Books</h4><p>Traditional Catholic publishing with a rich catalog of spiritual classics, history, and doctrine.</p><span class="org-url">tanbooks.com</span></a>
-<a class="org-card" href="https://www.sophiainstitute.com/" target="_blank"><h4>Sophia Institute Press</h4><p>Catholic books that change lives &mdash; publishing works on the intellectual tradition, saints, and spiritual life.</p><span class="org-url">sophiainstitute.com</span></a>
-<a class="org-card" href="https://www.enroutebooksandmedia.com/" target="_blank"><h4>En Route Books</h4><p>Publisher of Faith in Crisis, The Unmoored Generation, and other works of Catholic scholarship and renewal.</p><span class="org-url">enroutebooksandmedia.com</span></a>
-<a class="org-card" href="https://www.osv.com/" target="_blank"><h4>Our Sunday Visitor</h4><p>Catholic publishing, periodicals, and parish resources serving the Church since 1912.</p><span class="org-url">osv.com</span></a>
-<a class="org-card" href="https://litpress.org/" target="_blank"><h4>Liturgical Press</h4><p>The publishing arm of Saint John's Abbey &mdash; academic theology, liturgy, and the Collegeville Bible Commentary.</p><span class="org-url">litpress.org</span></a>
-<a class="org-card" href="https://www.cuapress.org/" target="_blank"><h4>IVP Academic / CUA Press</h4><p>Academic publishing houses for serious Catholic theology and philosophy.</p><span class="org-url">cuapress.org</span></a>
-<a class="org-card" href="https://www.catholiccompany.com/" target="_blank"><h4>Catholic Company</h4><p>Catholic books, gifts, and sacramentals &mdash; a curated marketplace for the faithful life.</p><span class="org-url">catholiccompany.com</span></a>
-<a class="org-card" href="https://www.newcitypress.com/" target="_blank"><h4>New City Press</h4><p>Publisher of the Works of the Church Fathers and Focolare spirituality.</p><span class="org-url">newcitypress.com</span></a>
-<a class="org-card" href="https://www.ascensionpress.com/" target="_blank"><h4>Ascension Press</h4><p>The Bible in a Year, The Catechism in a Year, and parish programs reaching millions.</p><span class="org-url">ascensionpress.com</span></a>
-<a class="org-card" href="https://www.franciscanmedia.org/" target="_blank"><h4>Franciscan Media</h4><p>Catholic publishing rooted in the Franciscan tradition, including St. Anthony Messenger.</p><span class="org-url">franciscanmedia.org</span></a>
-</div></section>
-
-<!-- NEWS (14) -->
-<section class="cat-section" id="news"><div class="section-header"><div class="label"><span class="glyph" style="width:34px;height:34px;font-size:1.05rem">Λ</span>News & Media</div><h3>Catholic Journalism</h3><div class="section-divider"></div></div>
-<div class="cat-grid">
-<a class="org-card" href="https://www.ncregister.com/" target="_blank"><h4>National Catholic Register</h4><p>America's most trusted Catholic newspaper &mdash; in-depth reporting, commentary, and analysis faithful to the Magisterium since 1927.</p><span class="org-url">ncregister.com</span></a>
-<a class="org-card" href="https://www.ewtn.com/news" target="_blank"><h4>EWTN News</h4><p>The news division of the Eternal Word Television Network &mdash; global Catholic coverage.</p><span class="org-url">ewtn.com/news</span></a>
-<a class="org-card" href="https://www.ewtnnews.com/" target="_blank"><h4>Catholic News Agency</h4><p>Real-time Catholic news from Rome, Washington, and around the world.</p><span class="org-url">ewtnnews.com</span></a>
-<a class="org-card" href="https://www.pillarcatholic.com/" target="_blank"><h4>The Pillar</h4><p>Investigative Catholic journalism by JD Flynn and Ed Condon.</p><span class="org-url">pillarcatholic.com</span></a>
-<a class="org-card" href="https://www.americamagazine.org/" target="_blank"><h4>America Magazine</h4><p>The Jesuit Review &mdash; Catholic commentary since 1909.</p><span class="org-url">americamagazine.org</span></a>
-<a class="org-card" href="https://www.firstthings.com/" target="_blank"><h4>First Things</h4><p>Religion, culture, and public life &mdash; interdenominational with strong Catholic representation.</p><span class="org-url">firstthings.com</span></a>
-<a class="org-card" href="https://www.thecatholicthing.org/" target="_blank"><h4>The Catholic Thing</h4><p>Daily essays on faith, culture, and reason from leading Catholic thinkers.</p><span class="org-url">thecatholicthing.org</span></a>
-<a class="org-card" href="https://wherepeteris.com/" target="_blank"><h4>Where Peter Is</h4><p>Commentary in support of Pope Francis and the teaching authority of the Church.</p><span class="org-url">wherepeteris.com</span></a>
-<a class="org-card" href="https://www.commonwealmagazine.org/" target="_blank"><h4>Commonweal</h4><p>Lay Catholic opinion journal since 1924 &mdash; independent, intellectually honest.</p><span class="org-url">commonwealmagazine.org</span></a>
-<a class="org-card" href="https://www.catholicworldreport.com/" target="_blank"><h4>Catholic World Report</h4><p>News, analysis, and opinion from Ignatius Press.</p><span class="org-url">catholicworldreport.com</span></a>
-<a class="org-card" href="https://cruxnow.com/" target="_blank"><h4>Crux</h4><p>Taking the Catholic pulse &mdash; Vatican and world Church coverage by John Allen Jr.</p><span class="org-url">cruxnow.com</span></a>
-<a class="org-card" href="https://www.ncronline.org/" target="_blank"><h4>National Catholic Reporter</h4><p>Independent Catholic journalism since 1964 &mdash; news, opinion, and global Church coverage.</p><span class="org-url">ncronline.org</span></a>
-<a class="org-card" href="https://www.vaticannews.va/en.html" target="_blank"><h4>Vatican News</h4><p>The official news portal of the Holy See.</p><span class="org-url">vaticannews.va</span></a>
-</div></section>
-
-<!-- VISUAL BREAK 2 -->
-<div class="vbreak vbreak-warm">
-<blockquote>&ldquo;In the evening of life, we will be judged on love alone.&rdquo;</blockquote>
-<cite>St. John of the Cross</cite>
+  <p class="ask-note small muted" data-ask-note>Opens Magisterium AI, which answers from Church documents with citations. Your question is copied so you can paste it there.</p>
+</form>
 </div>
-
-<!-- PODCASTS (12) -->
-<section class="cat-section" id="podcasts"><div class="section-header"><div class="label"><span class="glyph" style="width:34px;height:34px;font-size:1.05rem">Φ</span>Podcasts</div><h3>Catholic Audio</h3><div class="section-divider"></div></div>
-<div class="cat-grid">
-<a class="org-card" href="https://media.ascensionpress.com/category/ascension-podcasts/bibleinayear/" target="_blank"><h4>The Bible in a Year</h4><p>Fr. Mike Schmitz reads through the entire Bible in 365 episodes with commentary. The #1 Catholic podcast.</p><span class="org-url">ascensionpress.com</span></a>
-<a class="org-card" href="https://www.wordonfire.org/videos/wordonfire-show/" target="_blank"><h4>Word on Fire Show</h4><p>Bishop Barron on faith, culture, and the new evangelization.</p><span class="org-url">wordonfire.org</span></a>
-<a class="org-card" href="https://www.youtube.com/@PintsWithAquinas" target="_blank"><h4>Pints with Aquinas</h4><p>Matt Fradd hosts conversations on philosophy, theology, and Catholic life.</p><span class="org-url">youtube.com/@PintsWithAquinas</span></a>
-
-
-<a class="org-card" href="https://www.catholic.com/audio/cot" target="_blank"><h4>The Counsel of Trent</h4><p>Trent Horn&rsquo;s weekly apologetics podcast from Catholic Answers &mdash; practical tools for defending the faith with anyone.</p><span class="org-url">catholic.com/audio/cot</span></a>
-<a class="org-card" href="https://www.catholic.com/audio" target="_blank"><h4>Catholic Answers Live</h4><p>The largest Catholic apologetics apostolate &mdash; live Q&A on questions of faith.</p><span class="org-url">catholic.com</span></a>
-<a class="org-card" href="https://www.chesterton.org/" target="_blank"><h4>The Dale Ahlquist Show</h4><p>Chesterton and Catholic culture from the American Chesterton Society president.</p><span class="org-url">chesterton.org</span></a>
-<a class="org-card" href="https://www.godsplaining.org/" target="_blank"><h4>Godsplaining</h4><p>Dominican friars on the Catholic intellectual tradition.</p><span class="org-url">godsplaining.org</span></a>
-<a class="org-card" href="https://www.thethomasticsinstitute.com/" target="_blank"><h4>Thomistic Institute Lectures</h4><p>Free lectures on philosophy, theology, and Catholic thought from Dominican scholars.</p><span class="org-url">thomisticinstitute.org</span></a>
-
-<a class="org-card" href="https://www.catholicsocialthought.org/" target="_blank"><h4>CST Podcast</h4><p>Catholic Social Teaching applied to contemporary issues and the common good.</p><span class="org-url">catholicsocialthought.org</span></a>
-</div></section>
-
-<!-- FORMATION (10) -->
-<section class="cat-section" id="formation"><div class="section-header"><div class="label"><span class="glyph" style="width:34px;height:34px;font-size:1.05rem">Π</span>Digital Formation</div><h3>Online Learning & Catechesis</h3><div class="section-divider"></div></div>
-<div class="cat-grid">
-<a class="org-card" href="https://www.formed.org/" target="_blank"><h4>FORMED</h4><p>The Catholic Netflix &mdash; thousands of films, courses, audio, and ebooks for parishes and individuals.</p><span class="org-url">formed.org</span></a>
-<a class="org-card" href="https://www.augustineinstitute.org/" target="_blank"><h4>Augustine Institute</h4><p>Graduate school and producer of FORMED, leading Catholic distance education.</p><span class="org-url">augustineinstitute.org</span></a>
-<a class="org-card" href="https://institute-christ-king.org/" target="_blank"><h4>Institute of Christ the King</h4><p>Seminary and apostolate dedicated to the traditional Roman liturgy and priestly formation.</p><span class="org-url">institute-christ-king.org</span></a>
-<a class="org-card" href="https://stpaulcenter.com/" target="_blank"><h4>St. Paul Center</h4><p>Dr. Scott Hahn's center for Biblical theology &mdash; courses, publications, and the Letter & Spirit journal.</p><span class="org-url">stpaulcenter.com</span></a>
-<a class="org-card" href="https://www.kofc.org/" target="_blank"><h4>Knights of Columbus</h4><p>Fraternal organization for Catholic men &mdash; charity, unity, fraternity, patriotism. 2M+ members worldwide.</p><span class="org-url">kofc.org</span></a>
-<a class="org-card" href="https://www.dynamiccatholic.com/" target="_blank"><h4>Dynamic Catholic</h4><p>Matthew Kelly's initiative &mdash; Best Lent Ever, Best Advent Ever, and the Decision Point Confirmation program.</p><span class="org-url">dynamiccatholic.com</span></a>
-<a class="org-card" href="https://www.catholic.com/" target="_blank"><h4>Catholic Answers</h4><p>The largest Catholic apologetics apostolate &mdash; tracts, Q&A, and the Catholic Answers Forum.</p><span class="org-url">catholic.com</span></a>
-<a class="org-card" href="https://www.lighthousecatholicmedia.org/" target="_blank"><h4>Lighthouse Catholic Media</h4><p>CDs, books, and pamphlets for parish evangelization at accessible prices.</p><span class="org-url">lighthousecatholicmedia.org</span></a>
-
-</div></section>
-
-<!-- VISUAL BREAK 3 -->
-<div class="vbreak vbreak-dark">
-<blockquote>&ldquo;The essence of Christianity is neither an idea nor a system of ideas, but a Person: Jesus of Nazareth.&rdquo;</blockquote>
-<cite>Romano Guardini</cite>
-</div>
-
-<!-- THEOLOGY (8) -->
-<section class="cat-section" id="theology"><div class="section-header"><div class="label"><span class="glyph" style="width:34px;height:34px;font-size:1.05rem">Θ</span>Theology & Philosophy</div><h3>Academic Centers & Journals</h3><div class="section-divider"></div></div>
-<div class="cat-grid">
-<a class="org-card" href="https://thomisticinstitute.org/" target="_blank"><h4>Thomistic Institute</h4><p>Free lectures from Dominican scholars on Aquinas, philosophy, and Catholic thought at major universities.</p><span class="org-url">thomisticinstitute.org</span></a>
-<a class="org-card" href="https://www.communio-icr.com/" target="_blank"><h4>Communio</h4><p>The international Catholic review founded by Balthasar, de Lubac, and Ratzinger.</p><span class="org-url">communio-icr.com</span></a>
-<a class="org-card" href="https://www.newpolity.com/" target="_blank"><h4>New Polity</h4><p>Young Catholic journal of social thought bridging theology and political economy.</p><span class="org-url">newpolity.com</span></a>
-<a class="org-card" href="https://churchlifejournal.nd.edu/" target="_blank"><h4>Church Life Journal</h4><p>Notre Dame's McGrath Institute journal on theology, culture, and the Church.</p><span class="org-url">churchlifejournal.nd.edu</span></a>
-<a class="org-card" href="https://www.humanum.xyz/" target="_blank"><h4>Humanum Review</h4><p>A journal of the John Paul II Institute on marriage, family, and the person.</p><span class="org-url">humanum.xyz</span></a>
-<a class="org-card" href="https://plough.com/" target="_blank"><h4>Plough Quarterly</h4><p>Faith, community, and justice from the Bruderhof &mdash; ecumenical with strong Catholic readership.</p><span class="org-url">plough.com</span></a>
-<a class="org-card" href="https://www.renovatio.org/" target="_blank"><h4>Renovatio</h4><p>Zaytuna College's journal on the renewal of sacred knowledge and perennial philosophy.</p><span class="org-url">renovatio.org</span></a>
-</div></section>
-
-<!-- ART, LITURGY, YOUNG ADULTS combined for brevity -->
-<section class="cat-section" id="art"><div class="section-header"><div class="label"><span class="glyph" style="width:34px;height:34px;font-size:1.05rem">Μ</span>Sacred Art, Music & Liturgy</div><h3>Beauty as Evangelization</h3><div class="section-divider"></div></div>
-<div class="cat-grid">
-
-<a class="org-card" href="https://www.musica-sacra.com/" target="_blank"><h4>Musica Sacra</h4><p>Church Music Association of America &mdash; chant resources, training, and the annual Colloquium.</p><span class="org-url">musica-sacra.com</span></a>
-<a class="org-card" href="https://www.catholic-resources.org/" target="_blank"><h4>Catholic Resources</h4><p>Felix Just's exhaustive library of liturgical calendars, lectionary resources, and biblical tools.</p><span class="org-url">catholic-resources.org</span></a>
-<a class="org-card" href="https://www.sacredarchitecture.org/" target="_blank"><h4>Institute for Sacred Architecture</h4><p>Promoting beauty in church design through Sacred Architecture journal and resources.</p><span class="org-url">sacredarchitecture.org</span></a>
-<a class="org-card" href="https://universalis.com/" target="_blank"><h4>Universalis</h4><p>The Liturgy of the Hours and daily Mass readings online and in app form.</p><span class="org-url">universalis.com</span></a>
-<a class="org-card" href="https://divineoffice.org/" target="_blank"><h4>Divine Office</h4><p>Free audio recordings of the Liturgy of the Hours &mdash; pray with the Church daily.</p><span class="org-url">divineoffice.org</span></a>
-<a class="org-card" href="https://www.ccwatershed.org/" target="_blank"><h4>Corpus Christi Watershed</h4><p>Free sacred music scores, organ accompaniments, and liturgical resources for parishes.</p><span class="org-url">ccwatershed.org</span></a>
-
-<a class="org-card" href="https://www.higherword.org/" target="_blank"><h4>Higher Word</h4><p>Catholic orchestra and all-Christian choir performing Allegri, Fauré, Mozart, and Beethoven in sacred spaces across Manhattan and beyond.</p><span class="org-url">higherword.org</span></a>
-<a class="org-card" href="https://www.floriani.org/" target="_blank"><h4>Floriani</h4><p>Male a cappella schola of Thomas Aquinas College alumni &mdash; musical missionaries restoring chant and polyphony in parishes across America. Home of The Chant School podcast.</p><span class="org-url">floriani.org</span></a>
-<a class="org-card" href="https://www.appaloosafestival.com/" target="_blank"><h4>Appaloosa Music Festival</h4><p>Americana and Celtic music festival with a Catholic soul in Front Royal, Virginia. Sunday Mass with schola, 8,000+ attendees, and the Fedoryka brothers'ion of beauty as evangelization.</p><span class="org-url">appaloosafestival.com</span></a>
-<a class="org-card" href="https://www.baltimorebasilica.org/" target="_blank"><h4>Basilica Schola Cantorum</h4><p>The choir of the Baltimore Basilica &mdash; Mahler, Duruflé, and the living tradition of sacred music beneath America's first cathedral dome.</p><span class="org-url">baltimorebasilica.org</span></a>
-<a class="org-card" href="https://benedictinstitute.org/" target="_blank"><h4>Benedict XVI Institute</h4><p>Archbishop Cordileone's apostolate opening the door of beauty to God &mdash; commissioning new sacred music, parish schola formation, and a Catholic culture of the arts. Based at St. Patrick's Seminary, Menlo Park.</p><span class="org-url">benedictinstitute.org</span></a>
-<a class="org-card" href="https://catholicinstituteofsacredmusic.org/" target="_blank"><h4>Catholic Institute of Sacred Music</h4><p>Jennifer Donelson-Nowicka's graduate institute at St. Patrick's Seminary &mdash; summer courses, schola formation, the Square Notes podcast, and the Fons et Culmen Sacred Liturgy Summit.</p><span class="org-url">catholicinstituteofsacredmusic.org</span></a>
-</div></section>
-
-<!-- NEW: YOUNG ADULTS SECTION -->
-<section class="cat-section" id="young-adults"><div class="section-header"><div class="label"><span class="glyph" style="width:34px;height:34px;font-size:1.05rem">Ν</span>Young Adults</div><h3>Community, Ministry & Connection</h3><div class="section-divider"></div></div>
-<div class="cat-grid">
-<a class="org-card" href="https://www.focus.org/" target="_blank"><h4>FOCUS</h4><p>Fellowship of Catholic University Students &mdash; missionaries on 200+ campuses. Organizers of the SEEK conference (26,000+ attendees).</p><span class="org-url">focus.org</span></a>
-<a class="org-card" href="https://lifeteen.com/" target="_blank"><h4>Life Teen</h4><p>Catholic youth ministry empowering parishes to build vibrant communities for teens and young adults.</p><span class="org-url">lifeteen.com</span></a>
-<a class="org-card" href="https://www.youngcatholicprofessionals.org/" target="_blank"><h4>Young Catholic Professionals</h4><p>YCP chapters in 30+ cities &mdash; networking, mentoring, and faith formation for Catholic professionals.</p><span class="org-url">youngcatholicprofessionals.org</span></a>
-<a class="org-card" href="https://www.catholicyoungadultgroups.org/" target="_blank"><h4>Catholic Young Adult Groups</h4><p>Find Catholic young adult communities near you &mdash; directory of groups across the U.S.</p><span class="org-url">catholicyoungadultgroups.org</span></a>
-<a class="org-card" href="https://www.dcsocialcollective.com/" target="_blank"><h4>DC Social Collective</h4><p>The largest young adult Catholic community in the DMV &mdash; 4,000+ members, monthly premier events.</p><span class="org-url">dcsocialcollective.com</span></a>
-<a class="org-card" href="https://www.reallifecatholic.com/" target="_blank"><h4>Real Life Catholic</h4><p>Chris Stefanick's apostolate empowering young Catholics to live boldly.</p><span class="org-url">reallifecatholic.com</span></a>
-<a class="org-card" href="https://www.catholicscomehome.org/" target="_blank"><h4>Catholics Come Home</h4><p>Outreach to inactive Catholics &mdash; welcoming those exploring or returning to the faith.</p><span class="org-url">catholicscomehome.org</span></a>
-<a class="org-card" href="https://www.id916.com/" target="_blank"><h4>i.d. 9:16</h4><p>Renewal Ministries program helping young adults discover their identity in Christ.</p><span class="org-url">id916.com</span></a>
-<a class="org-card" href="https://versoministries.com/" target="_blank"><h4>Verso Ministries</h4><p>Catholic pilgrimages for young adults to the Holy Land, Rome, and sacred sites.</p><span class="org-url">versoministries.com</span></a>
-<a class="org-card" href="https://paradisusdei.org/that-man-is-you/" target="_blank"><h4>That Man Is You!</h4><p>Interactive men's program combining Scripture, Church teaching, and the latest science.</p><span class="org-url">paradisusdei.org</span></a>
-<a class="org-card" href="https://www.endowgroups.org/" target="_blank"><h4>ENDOW</h4><p>Educating on the Nature and Dignity of Women &mdash; small group studies rooted in JPII's theology.</p><span class="org-url">endowgroups.org</span></a>
-</div></section>
-
-<!-- EVANGELIZATION & CHARITY combined -->
-<section class="cat-section" id="evangelization"><div class="section-header"><div class="label"><span class="glyph" style="width:34px;height:34px;font-size:1.05rem">Ε</span>Evangelization, Service & Public Life</div><h3>Faith Active in the World</h3><div class="section-divider"></div></div>
-<div class="cat-grid">
-<a class="org-card" href="https://www.usccb.org/" target="_blank"><h4>USCCB</h4><p>United States Conference of Catholic Bishops &mdash; official teaching, daily readings, and resources.</p><span class="org-url">usccb.org</span></a>
-<a class="org-card" href="https://www.vatican.va/" target="_blank"><h4>The Holy See</h4><p>Encyclicals, documents, and the official voice of the universal Church.</p><span class="org-url">vatican.va</span></a>
-<a class="org-card" href="https://www.crs.org/" target="_blank"><h4>Catholic Relief Services</h4><p>The overseas humanitarian agency of the Catholic community in the U.S.</p><span class="org-url">crs.org</span></a>
-<a class="org-card" href="https://ssvpusa.org/" target="_blank"><h4>Society of St. Vincent de Paul</h4><p>Person-to-person service to the poor through homeits, food pantries, and charity.</p><span class="org-url">ssvpusa.org</span></a>
-<a class="org-card" href="https://www.catholiccharitiesusa.org/" target="_blank"><h4>Catholic Charities USA</h4><p>The largest private social service network in the U.S. &mdash; serving 15 million people annually.</p><span class="org-url">catholiccharitiesusa.org</span></a>
-<a class="org-card" href="https://www.becketfund.org/" target="_blank"><h4>Becket Fund</h4><p>Religious liberty for all &mdash; premier legal defense of religious freedom across traditions.</p><span class="org-url">becketfund.org</span></a>
-<a class="org-card" href="https://www.acton.org/" target="_blank"><h4>Acton Institute</h4><p>The intersection of faith and free markets &mdash; promoting a society that is free and virtuous.</p><span class="org-url">acton.org</span></a>
-<a class="org-card" href="https://www.catholicvote.org/" target="_blank"><h4>CatholicVote</h4><p>Catholic civic engagement &mdash; advocacy, education, and The LOOP daily news digest.</p><span class="org-url">catholicvote.org</span></a>
-<a class="org-card" href="https://www.ewtn.com/" target="_blank"><h4>EWTN</h4><p>The Eternal Word Television Network &mdash; the largest religious media network in the world.</p><span class="org-url">ewtn.com</span></a>
-<a class="org-card" href="https://runwithsaints.org/" target="_blank"><h4>Run with Saints</h4><p>Connecting Catholics by shared interests &mdash; hiking, pickleball, concerts, and more.</p><span class="org-url">runwithsaints.org</span></a>
-<a class="org-card" href="https://desalesmedia.org/" target="_blank"><h4>De Sales Media</h4><p>Digital-first Catholic media &mdash; NET-TV, The Tablet, and parish communications.</p><span class="org-url">desalesmedia.org</span></a>
-</div></section>
-
-<!-- NEW: SOCIAL & DATING -->
-<section class="cat-section" id="social"><div class="section-header"><div class="label"><span class="glyph" style="width:34px;height:34px;font-size:1.05rem">Κ</span>Social, Dating & Apps</div><h3>Catholic Connection</h3><div class="section-divider"></div></div>
-<div class="cat-grid">
-<a class="org-card" href="https://www.sacredspark.app/" target="_blank"><h4>SacredSpark</h4><p>Catholic dating app co-founded by Emily Wilson Hussem &mdash; matchmaking, formation, and community for intentional dating.</p><span class="org-url">sacredspark.app</span></a>
-<a class="org-card" href="https://www.catholicmatch.com/" target="_blank"><h4>CatholicMatch</h4><p>The original Catholic dating site &mdash; connecting faithful singles since 1999.</p><span class="org-url">catholicmatch.com</span></a>
-<a class="org-card" href="https://www.hallow.com/" target="_blank"><h4>Hallow</h4><p>The #1 Catholic prayer app &mdash; guided meditations, rosary, novenas, and daily prayers. 10M+ downloads.</p><span class="org-url">hallow.com</span></a>
-<a class="org-card" href="https://www.pray.com/" target="_blank"><h4>Pray.com</h4><p>Daily prayer, Bible stories, and faith-based audio content for the whole family.</p><span class="org-url">pray.com</span></a>
-<a class="org-card" href="https://apps.apple.com/us/app/laudate-1-catholic-app/id499428207" target="_blank"><h4>Laudate</h4><p>Free comprehensive Catholic app &mdash; rosary, chaplet, Liturgy of the Hours, daily readings.</p><span class="org-url">Laudate (App Store)</span></a>
-<a class="org-card" href="https://www.catholicsingles.com/" target="_blank"><h4>Catholic Singles</h4><p>Faith-based dating for devout Catholic singles seeking marriage.</p><span class="org-url">catholicsingles.com</span></a>
-<a class="org-card" href="https://www.masstimes.org/" target="_blank"><h4>MassTimes.org</h4><p>Find Mass, Confession, and Adoration times at any Catholic parish worldwide.</p><span class="org-url">masstimes.org</span></a>
-</div></section>
-
-
-<!-- LIVE FEED -->
-<section class="cat-section" id="comm-feed-section">
-  <div class="section-header"><div class="label">&#128240; Live Feed</div><h3>Catholic News Now</h3><p>Aggregated from 8 Catholic news sources, updated in real time.</p><div class="section-divider"></div></div>
-  <div class="feed-wrap" id="rss"><div class="feed-loading"><div class="spinner"></div><br>Loading Catholic news feeds...</div></div>
 </section>
 
-<!-- DISCUSSION -->
-<section class="cat-section" id="comm-discuss-section" style="background:var(--ivory-warm)">
-  <div class="section-header"><div class="label">&#128172; Discussion</div><h3>Join the Conversation</h3><p>Theology, culture, liturgy, and the life of the Church. Discussions live on GitHub &mdash; pick a topic starter below, or begin your own.</p><div class="section-divider"></div></div>
-  <div class="thr-wrap">
-    <button class="new-thread-btn" onclick="window.open('https://github.com/liquid1188/koinonia/discussions/new/choose','_blank')">+ Start a New Discussion on GitHub</button>
-    <div id="thr"></div>
-  </div>
-</section>
-
-<!-- PRAYER WALL -->
-<section class="cat-section" id="comm-prayer-section">
-  <div class="section-header"><div class="label">&#128591; Prayer Wall</div><h3>Pray for One Another</h3><p><em>&ldquo;Where two or three are gathered in my name, there am I among them.&rdquo;</em> &mdash; Mt 18:20</p><p style="font-size:.75rem;color:var(--text-muted);margin-top:.4rem">Add your own intentions &mdash; they stay privately on your device &mdash; and join in praying for the intentions of the Church below.</p><div class="section-divider"></div></div>
-  <div class="pray-wrap">
-    <div class="prayer-input"><textarea id="prayerInput" placeholder="Share your prayer intention..."></textarea><button id="prayerSubmit">Submit</button></div>
-    <div id="prayerGrid"></div>
-  </div>
-</section>
-
-
-<section class="dsc-banner" id="connect">
-  <div class="dsc-inner">
-    <h3>Don&rsquo;t Just Connect Online &mdash; Show Up.</h3>
-    <p class="dsc-tagline">The Christian life is lived in person. Here&rsquo;s where to find it.</p>
-    <p>Koinonia promotes DC Social Collective as the best place for young Catholics in the DMV to find real-world community. From barn dances to ballroom soirees, vineyard nights to marina mixers, DSC brings hundreds of young Catholics together every month for events rooted in friendship, joy, and the art of gathering well. If you&rsquo;re in the DC area, this is where you should be.</p>
-    <div class="dsc-stats">
-      <div class="dsc-stat"><span class="num">4,000+</span><span class="lbl">Members</span></div>
-      <div class="dsc-stat"><span class="num">DC/MD/VA</span><span class="lbl">Region</span></div>
-      <div class="dsc-stat"><span class="num">Monthly</span><span class="lbl">Events</span></div>
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>Worth reading today</h2>
+      <a class="more" href="read/">All writing</a>
     </div>
-    <a href="https://www.dcsocialcollective.com/events" target="_blank" class="dsc-cta">See Upcoming Events &rarr;</a>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="about-inner">
-    <div class="foundation-name">A Likoudis Legacy Foundation Initiative</div>
-    <h3>About Koinonia</h3>
-    <p>Koinonia &mdash; from the Greek &#954;&#959;&#953;&#957;&#969;&#957;&#943;&#945;, meaning fellowship, communion, and shared participation &mdash; names the bond that unites Christians in the Body of Christ. It is, in the fullest sense, the life of the Church herself.</p>
-    <p>This portal exists to gather the richness of the Catholic digital world into a single, curated commons: institutes and universities, publishers and media outlets, sacred art and sacred music, evangelization and service. It is a project of the Likoudis Legacy Foundation, a 501(c)(3) research institute dedicated to ecumenism, interreligious dialogue, and religious liberty.</p>
-    <p>Whether you are a scholar seeking resources, a catechist looking for formation, or a Catholic simply seeking fellowship in a fragmented digital landscape &mdash; Koinonia is for you.</p>
-    <div class="motto">In Illo Uno Unum.</div>
-    <div class="motto-trans">In the One, we are one.</div>
-    <div class="about-links">
-      <a href="https://likoudislegacy.com" target="_blank" class="btn-primary">Likoudis Legacy Foundation &rarr;</a>
-      <a href="https://andrewlikoudis.com" target="_blank" class="btn-outline">AndrewLikoudis.com &rarr;</a>
-      <a href="https://traditionandrenewal.substack.com" target="_blank" class="btn-outline">Tradition &amp; Renewal &rarr;</a>
+    <div class="front-grid">
+      <div class="front-lead">
+<article class="story story-big">
+<a class="story-img" href="https://catholicassociation.substack.com/p/congress-can-protect-our-children" tabindex="-1" aria-hidden="true"><img src="https://substackcdn.com/image/fetch/$s_!dhpP!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8ff0f5ed-118e-415d-bf92-0016d32590da_1600x900.png" alt="" loading="lazy" referrerpolicy="no-referrer"></a>  <p class="rubric">Catholic Conversations with TCA<span class="when">6 hours ago</span></p>
+  <h3 class="story-title"><a href="https://catholicassociation.substack.com/p/congress-can-protect-our-children">Congress Can Protect Our Children. Will It Finally Pass KOSA?</a></h3>
+<p class="story-sum">The Wall Street Journal recently warned Congress not to waste its remaining weeks in session. Passing legislation to protect children should be high on its agenda.</p><p class="byline">Ashley McGuire</p></article>
+<article class="story story-big">
+  <p class="rubric">Where Peter Is<span class="when">10 hours ago</span></p>
+  <h3 class="story-title"><a href="https://wherepeteris.com/morning-keys-spadaro-sees-a-mystic-in-francis-diary/">Morning Keys: Spadaro sees a mystic in Francis’ diary</a></h3>
+<p class="story-sum">Fr. Antonio Spadaro says Pope Francis&#39; private diary reveals a mystic who made his decisions in prayer. Plus Pope Leo XIV begins his Advent parish visits and calls for a faith that becomes charity. The post Morning Keys: Spadaro sees a…</p><p class="byline">Morning Keys</p></article>
+      </div>
+      <div class="front-rest">
+<article class="story">
+  <p class="rubric">The Pillar<span class="when">21 hours ago</span></p>
+  <h3 class="story-title"><a href="https://www.pillarcatholic.com/p/nuncio-to-zdk-synodality-is-above">Nuncio to ZdK: Synodality is ‘above all listening to the Lord’</a></h3>
+<p class="story-sum">The new apostolic nuncio to Germany met with members of an influential lay group Friday.</p></article>
+<article class="story">
+  <p class="rubric">Chris Damian writes<span class="when">1 day ago</span></p>
+  <h3 class="story-title"><a href="https://chrisdamian.substack.com/p/on-the-mezzo-podcast-crimes-and-cover">On the Mezzo podcast: crimes and cover-up at FOCUS</a></h3>
+<p class="story-sum">What I’ve found from police reports, court records, and even victims themselves...</p></article>
+<article class="story">
+  <p class="rubric">Tradition &amp; Renewal<span class="when">3 days ago</span></p>
+  <h3 class="story-title"><a href="https://traditionandrenewal.substack.com/p/the-fault-lines-of-the-contemporary">The Fault Lines of the Contemporary Church</a></h3>
+<p class="story-sum">Traditionalist dissent and the changing nature of the Catholic crisis of faith</p></article>
+<article class="story">
+  <p class="rubric">Catholic Manhood<span class="when">3 days ago</span></p>
+  <h3 class="story-title"><a href="https://catholicmanhood.substack.com/p/worrying-doesnt-work-do-this-instead-000">Worrying Doesn’t Work. Do this instead.</a></h3>
+<p class="story-sum">Action cures anxiety.</p></article>
+      </div>
     </div>
   </div>
 </section>
 
-<a href="#top" class="back-to-top">&uarr; Back to Top</a>
-
-<footer>
-  <div class="footer-brand"><span class="chi-rho">&#9767;</span><div class="foundation-name">Koinonia</div></div>
-  <div class="footer-llf">A <a href="https://likoudislegacy.com" target="_blank" rel="noopener">Likoudis Legacy Foundation</a> initiative &mdash; <em style="font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:0">In Illo Uno Unum</em></div>
-  <div class="footer-links">
-    <a href="https://likoudislegacy.com" target="_blank" rel="noopener">The Foundation</a>
-    <a href="https://likoudislegacy.com/bookclub" target="_blank" rel="noopener">Reading Circle</a>
-    <a href="https://likoudislegacy.com/east-west" target="_blank" rel="noopener">East&ndash;West Guide</a>
-    <a href="https://traditionandrenewal.substack.com" target="_blank" rel="noopener">Tradition &amp; Renewal</a>
-    <a href="https://instagram.com/likoudislegacy" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://x.com/A_lickity_split" target="_blank" rel="noopener">X</a>
-    <a href="mailto:alikoudis@likoudislegacy.com?subject=Koinonia%20resource%20suggestion">Suggest a resource</a>
+<section class="band band-tint">
+  <div class="wrap split">
+    <div>
+      <div class="band-head"><h2>From the news</h2><a class="more" href="read/#news">More news</a></div>
+      <ul class="headlines">
+        <li><p class="rubric">Crux<span class="when">1 min ago</span></p><a href="https://cruxnow.com/news-analysis/2026/11/fernandezs-diary-book-a-new-chapter-in-an-old-story-not-the-one-you-think/">Fernandez’s ‘Diary’ book a new chapter in an old story (not the one you think)</a></li>
+        <li><p class="rubric">Catholic World Report<span class="when">46 min ago</span></p><a href="https://www.catholicworldreport.com/2026/11/28/canadian-bishops-deeply-concerned-after-high-court-rules-in-favor-of-religious-symbol-ban/">Canadian bishops ‘deeply concerned’ after high court rules in favor of religious symbol ban</a></li>
+        <li><p class="rubric">EWTN News<span class="when">1 hour ago</span></p><a href="https://www.ewtnnews.com/world/middle-east/new-catholic-podcast-gives-southern-iraq-s-christians-a-voice">New Catholic podcast gives southern Iraq&#39;s Christians a voice</a></li>
+        <li><p class="rubric">OSV News<span class="when">10 hours ago</span></p><a href="https://www.osvnews.com/the-advent-grace-of-running/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=the-advent-grace-of-running">The Advent grace of running</a></li>
+        <li><p class="rubric">Aleteia<span class="when">10 hours ago</span></p><a href="https://aleteia.org/2026/11/28/7-places-to-find-blessed-mcgivney/">7 Places to find Blessed McGivney</a></li>
+        <li><p class="rubric">Vatican News<span class="when">10 hours ago</span></p><a href="https://www.vaticannews.va/en/vatican-city/news/2026-11/cardinal-semeraro-beatification-mass-spain-martyrs-alaez-vaquero.html">Cardinal Semeraro beatifies Spaniard Ignacio Aláez Vaquero and companions</a></li>
+        <li><p class="rubric">National Catholic Reporter<span class="when">13 hours ago</span></p><a href="https://www.ncronline.org/culture/book-reviews/finally-middle-grade-saints-series-young-readers">Finally, a middle grade saints series for young readers</a></li>
+        <li><p class="rubric">Angelus<span class="when">14 hours ago</span></p><a href="https://angelusnews.com/faith/catherine-laboure">Saint of the day: Catherine Labouré</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="band-head"><h2>New to listen to</h2><a class="more" href="listen/">All podcasts</a></div>
+      <ul class="eps"><li class="ep">
+  <button class="play" type="button" data-audio="https://mcdn.podbean.com/mf/web/3q69dc992w4t3vy9/2026_Advent_Lectio_Week_19f6zy.mp3" data-title="First Sunday of Advent | God Is Closer Than You Think" data-show="Godsplaining" data-art="https://pbcdn1.podbean.com/imglogo/ep-logo/pbblog15097508/Bonus_119_3_bfr1p.png" aria-label="Play First Sunday of Advent | God Is Closer Than You Think">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+  </button>
+  <div class="ep-text">
+<p class="rubric">Godsplaining<span class="when">13 hours ago</span></p>    <p class="ep-title"><a href="https://godsplaining.podbean.com/e/first-sunday-of-advent-god-is-closer-than-you-think/">First Sunday of Advent | God Is Closer Than You Think</a></p>
   </div>
-  <div class="copyright">&copy; 2026 Likoudis Legacy Foundation. All rights reserved.</div>
+</li>
+<li class="ep">
+  <button class="play" type="button" data-audio="https://dts.podtrac.com/redirect.mp3/aphid.fireside.fm/d/1437767933/c6354d0d-bd10-4eed-b811-1bb569d46efd/60536097-dbc2-499b-b5e0-1eca67634c2a.mp3" data-title="Day 332: Barnabas and Paul On Mission (2026)" data-show="The Bible in a Year" data-art="https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/c/c6354d0d-bd10-4eed-b811-1bb569d46efd/cover.jpg?v=3" aria-label="Play Day 332: Barnabas and Paul On Mission (2026)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+  </button>
+  <div class="ep-text">
+<p class="rubric">The Bible in a Year<span class="when">14 hours ago</span></p>    <p class="ep-title"><a href="https://bibleinayear.fireside.fm/day-332-2026">Day 332: Barnabas and Paul On Mission (2026)</a></p>
+  </div>
+</li>
+<li class="ep">
+  <button class="play" type="button" data-audio="https://dts.podtrac.com/redirect.mp3/aphid.fireside.fm/d/1437767933/cdfbae20-3944-4880-bb6c-5860a901b00a/d41f9494-5f10-41fd-9208-08fd1052edca.mp3" data-title="Day 332: Prayer Converts Our Heart (2026)" data-show="The Catechism in a Year" data-art="https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/c/cdfbae20-3944-4880-bb6c-5860a901b00a/cover.jpg?v=1" aria-label="Play Day 332: Prayer Converts Our Heart (2026)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+  </button>
+  <div class="ep-text">
+<p class="rubric">The Catechism in a Year<span class="when">14 hours ago</span></p>    <p class="ep-title"><a href="https://catechisminayear.fireside.fm/day-332-2026">Day 332: Prayer Converts Our Heart (2026)</a></p>
+  </div>
+</li>
+<li class="ep">
+  <button class="play" type="button" data-audio="https://audio.cohostcdn.com/show/fedb9eb7-b992-446b-be01-01cd62afd823/episode/5c86506c-0065-4cbc-b848-ccf75f450de7/episode_bd98d88c62e34ce2ef477f422d4ba3e5.mp3" data-title="Miracles Under Scrutiny - Prof. Christopher Malloy" data-show="The Thomistic Institute" data-art="https://files.cohostpodcasting.com/cohost/1ec23f95-40fe-429d-a0f3-244bca6fbb8f/shows/fedb9eb7-b992-446b-be01-01cd62afd823/episodes/5c86506c-0065-4cbc-b848-ccf75f450de7/8c09f45ee8.jpg" aria-label="Play Miracles Under Scrutiny - Prof. Christopher Malloy">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+  </button>
+  <div class="ep-text">
+<p class="rubric">The Thomistic Institute<span class="when">1 day ago</span></p>    <p class="ep-title"><a href="https://podcast.thomisticinstitute.org">Miracles Under Scrutiny - Prof. Christopher Malloy</a></p>
+  </div>
+</li>
+<li class="ep">
+  <button class="play" type="button" data-audio="https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/pfx.vpixl.com/kb0yJ/claritaspod.com/measure/mgln.ai/e/121/traffic.megaphone.fm/BVDWV6956612931.mp3" data-title="5 Famous Philosophical Dilemmas Explained | Dr. Alex Plato | Last Call Ep. 42" data-show="Pints With Aquinas" data-art="https://megaphone-images.spotifycdn.com/podcasts/690fb412-d080-11f0-95d5-2bd7a59460fd/image/4d72a28e532671bf0798760a193c31d6.png?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress" aria-label="Play 5 Famous Philosophical Dilemmas Explained | Dr. Alex Plato | Last Call Ep. 42">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+  </button>
+  <div class="ep-text">
+<p class="rubric">Pints With Aquinas<span class="when">2 days ago</span></p>    <p class="ep-title"><a href="None">5 Famous Philosophical Dilemmas Explained | Dr. Alex Plato | Last Call Ep. 42</a></p>
+  </div>
+</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split split-uneven">
+    <div class="gather-teaser">
+      <h2>Talk it over</h2>
+      <p>The Koinonia forum is open and still quiet. Start the first conversation on a book, a homily, or a question you have been carrying.</p>
+      <p><a class="button" href="gather/">Go to the forum</a></p>
+    </div>
+    <div class="dir-teaser">
+      <h2>Find your way around the Church online</h2>
+      <p>88 Catholic universities, publishers, journals, apostolates and communities, described in a sentence each.</p>
+      <ul class="cat-links">
+<li><a href="directory/#church">Church</a></li><li><a href="directory/#news-and-commentary">News and commentary</a></li><li><a href="directory/#journals-and-theology">Journals and theology</a></li><li><a href="directory/#universities-and-institutes">Universities and institutes</a></li><li><a href="directory/#publishers">Publishers</a></li><li><a href="directory/#formation-and-apologetics">Formation and apologetics</a></li><li><a href="directory/#prayer-and-liturgy">Prayer and liturgy</a></li><li><a href="directory/#sacred-music-and-art">Sacred music and art</a></li><li><a href="directory/#young-adults-and-community">Young adults and community</a></li><li><a href="directory/#charity-and-public-life">Charity and public life</a></li><li><a href="directory/#dating">Dating</a></li>      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div>
+      <p class="footer-brand">Koinonia</p>
+      <p class="footer-greek" lang="grc">κοινωνία, fellowship, communion</p>
+      <p class="muted small">A Catholic home on the web, kept by the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>. Updated 10:46 PM ET, November 28.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="about/">About Koinonia</a>
+      <a href="about/#sources">Sources and how this works</a>
+      <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest a resource</a>
+      <a href="read/feed.xml">RSS</a>
+      <a href="#" class="desktop-toggle" data-desktop-toggle>View desktop version</a>
+    </nav>
+  </div>
+  <p class="wrap colophon small muted">In illo uno unum. Inclusion in Koinonia is not an endorsement of every view a source publishes. © 2026 Likoudis Legacy Foundation.</p>
 </footer>
 
-<!-- PRAYER MODAL -->
-<div class="prayer-modal-overlay" id="prayerModal">
-<div class="prayer-modal">
-<button class="prayer-modal-close" id="prayerModalClose">&times;</button>
-<h3>Daily Prayer</h3>
-<div class="prayer-tabs" id="prayerTabs">
-<button class="active" data-p="angelus">Angelus</button>
-<button data-p="michael">St. Michael</button>
-<button data-p="memorare">Memorare</button>
-<button data-p="suscipe">Suscipe</button>
-<button data-p="anima">Anima Christi</button>
-<button data-p="profundis">De Profundis</button>
+<div class="player" id="player" hidden>
+  <div class="wrap player-in">
+    <img class="player-art" id="playerArt" alt="">
+    <div class="player-text"><p class="player-show" id="playerShow"></p><p class="player-title" id="playerTitle"></p></div>
+    <audio id="audio" controls preload="none"></audio>
+    <button class="player-close" id="playerClose" aria-label="Close player">×</button>
+  </div>
 </div>
-<div class="prayer-text" id="prayerText"></div>
-</div>
-</div>
-
-<script>
-// Mobile menu
-document.getElementById('menuBtn').addEventListener('click',function(){document.getElementById('mobileNav').classList.toggle('open')});
-
-// RSS FEEDS
-var FEEDS=[
-{n:'The Pillar',u:'https://www.pillarcatholic.com/feed',i:'pillarcatholic.com'},
-{n:'Catholic News Agency',u:'https://www.ewtnnews.com/feed',i:'ewtnnews.com'},
-{n:'America Magazine',u:'https://www.americamagazine.org/feed',i:'americamagazine.org'},
-{n:'First Things',u:'https://www.firstthings.com/feed',i:'firstthings.com'},
-{n:'National Catholic Register',u:'https://www.ncregister.com/feed',i:'ncregister.com'},
-{n:'Commonweal',u:'https://www.commonwealmagazine.org/feed',i:'commonwealmagazine.org'},
-{n:'Church Life Journal',u:'https://churchlifejournal.nd.edu/feed/',i:'churchlifejournal.nd.edu'},
-{n:'Where Peter Is',u:'https://wherepeteris.com/feed/',i:'wherepeteris.com'}
-];
-function ago(d){var s=Math.floor((Date.now()-new Date(d))/1e3);if(s<60)return s+'s ago';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago'}
-function fetchF(f){return fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f.u)).then(function(r){return r.json()}).then(function(d){return d.status==='ok'?{n:f.n,i:f.i,items:(d.items||[]).slice(0,5)}:null}).catch(function(){return null})}
-Promise.all(FEEDS.map(fetchF)).then(function(res){
-var c=document.getElementById('rss'),all=[];
-res.forEach(function(r){if(!r)return;r.items.forEach(function(it){it._s=r.n;it._i=r.i;all.push(it)})});
-all.sort(function(a,b){return new Date(b.pubDate)-new Date(a.pubDate)});
-if(!all.length){c.innerHTML='<div class="feed-loading">Unable to load feeds. Try refreshing.</div>';return}
-var h='';all.slice(0,30).forEach(function(it){
-var d=(it.description||'').replace(/<[^>]*>/g,'').substring(0,160);if(d.length>=160)d+='\u2026';
-h+='<div class="feed-item"><div class="feed-hdr"><img src="https://www.google.com/s2/favicons?domain='+it._i+'&sz=16" alt=""><span class="source">'+it._s+'</span><span class="ago">'+ago(it.pubDate)+'</span></div><h3><a href="'+it.link+'" target="_blank">'+it.title+'</a></h3>';
-if(d)h+='<p>'+d+'</p>';h+='</div>'});c.innerHTML=h});
-
-// DISCUSSION TOPIC STARTERS (conversations live on GitHub Discussions)
-var TH=[
-{t:'What book most shaped your faith?',c:'Books',d:'Share the book that was most formative for you.'},
-{t:'How do you pray the Liturgy of the Hours?',c:'Prayer',d:'Tips for integrating the Divine Office into a busy lay schedule.'},
-{t:'Beauty as evangelization: does it work?',c:'Culture',d:'Can sacred art really bring people to faith in 2026?'},
-{t:'The renewal of sacred music in American parishes',c:'Sacred Music',d:'From the Catholic Sacred Music Project to the Benedict XVI Institute.'},
-{t:'Navigating faith at a secular university',c:'Young Adults',d:'How do you maintain your Catholic identity when you\u2019re the only one?'},
-{t:'Best Catholic podcasts for the commute?',c:'Podcasts',d:'Looking for recs beyond Bible in a Year and Pints with Aquinas.'},
-{t:'What does \u2018synodality\u2019 actually mean?',c:'Theology',d:'Cutting through the buzzwords to the substance.'},
-{t:'Chesterton reading group: starting Orthodoxy',c:'Books',d:'Anyone want to join a chapter-a-week read-through?'}
-];
-!function(){var g=document.getElementById('thr'),h='';TH.forEach(function(t){h+='<a class="thread" href="https://github.com/liquid1188/koinonia/discussions/new/choose" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><span class="thread-cat">'+t.c+'</span><h3>'+t.t+'</h3><p>'+t.d+'</p><div class="thread-meta"><span>Start this conversation \u2192</span></div></a>'});g.innerHTML=h}();
-
-// PRAYER WALL
-var PRAYERS=[
-{t:'For the Church and for Christian unity.'},
-{t:'For the Holy Father and all our bishops.'},
-{t:'For all young adults discerning their vocation.'},
-{t:'For seminarians and for an increase in priestly vocations.'},
-{t:'For those who have fallen away from the faith.'},
-{t:'For peace in the world and an end to war.'},
-{t:'For the sick and the suffering, and those who care for them.'},
-{t:'For the souls in Purgatory, especially the most forgotten.'},
-{t:'For conversion of sinners and for missionaries worldwide.'},
-{t:'For families, that they may grow in faith and holiness.'}
-];
-!function(){var K='kP7',items=JSON.parse(localStorage.getItem(K)||'null')||PRAYERS;
-function render(){var g=document.getElementById('prayerGrid');g.innerHTML='';items.forEach(function(it,i){g.innerHTML+='<div class="prayer-card"><p>\u201C'+String(it.t).replace(/</g,'&lt;')+'\u201D</p><div class="prayer-foot"><span class="prayer-name">'+(it.mine?'Your intention':'Intention')+'</span><button class="pray-btn'+(it.prayed?' prayed':'')+'" data-i="'+i+'">\ud83d\ude4f '+(it.prayed?'Prayed':'I prayed')+'</button></div></div>'})}render();
-document.getElementById('prayerGrid').addEventListener('click',function(e){var b=e.target.closest('.pray-btn');if(!b)return;var i=+b.dataset.i;items[i].prayed=!items[i].prayed;localStorage.setItem(K,JSON.stringify(items));render()});
-document.getElementById('prayerSubmit').addEventListener('click',function(){var inp=document.getElementById('prayerInput'),txt=inp.value.trim();if(!txt)return;items.unshift({t:txt,mine:true});if(items.length>30)items.pop();localStorage.setItem(K,JSON.stringify(items));inp.value='';render()});}();
-
-// PRAYER MODAL
-var prayers={angelus:'<p><strong>The Angelus</strong></p><p>V. The Angel of the Lord declared unto Mary,<br>R. And she conceived of the Holy Spirit.</p><p><em>Hail Mary...</em></p><p>V. Behold the handmaid of the Lord,<br>R. Be it done unto me according to thy word.</p><p><em>Hail Mary...</em></p><p>V. And the Word was made flesh,<br>R. And dwelt among us.</p><p><em>Hail Mary...</em></p><p>V. Pray for us, O holy Mother of God,<br>R. That we may be made worthy of the promises of Christ.</p><p><strong>Let us pray.</strong> Pour forth, we beseech Thee, O Lord, Thy grace into our hearts, that we to whom the Incarnation of Christ Thy Son was made known by the message of an angel, may by His Passion and Cross be brought to the glory of His Resurrection. Through the same Christ our Lord. Amen.</p>',michael:'<p><strong>Prayer to St. Michael</strong></p><p>Saint Michael the Archangel, defend us in battle. Be our protection against the wickedness and snares of the devil; may God rebuke him, we humbly pray; and do thou, O Prince of the Heavenly Host, by the power of God, thrust into hell Satan and all evil spirits who prowl about the world seeking the ruin of souls. Amen.</p>',memorare:'<p><strong>The Memorare</strong></p><p>Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thy intercession was left unaided. Inspired with this confidence, I fly unto thee, O Virgin of virgins, my Mother; to thee do I come; before thee I stand, sinful and sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in thy mercy hear and answer me. Amen.</p>',suscipe:'<p><strong>Suscipe</strong></p><p>Take, Lord, and receive all my liberty, my memory, my understanding, and my entire will &mdash; all I have and call my own. You have given all to me. To you, Lord, I return it. Everything is yours; do with it what you will. Give me only your love and your grace, that is enough for me.</p>',anima:'<p><strong>Anima Christi</strong></p><p>Soul of Christ, sanctify me.<br>Body of Christ, save me.<br>Blood of Christ, inebriate me.<br>Water from the side of Christ, wash me.<br>Passion of Christ, strengthen me.<br>O good Jesus, hear me.<br>Within Thy wounds, hide me.<br>Suffer me not to be separated from Thee.<br>From the malicious enemy, defend me.<br>In the hour of my death, call me<br>and bid me come unto Thee,<br>that with Thy saints I may praise Thee<br>forever and ever. Amen.</p>',profundis:'<p><strong>De Profundis (Psalm 130)</strong></p><p>Out of the depths I cry to you, O Lord; Lord, hear my voice. Let your ears be attentive to my voice in supplication.</p><p>If you, O Lord, mark iniquities, Lord, who can stand? But with you is forgiveness, that you may be revered.</p><p>I trust in the Lord; my soul trusts in his word. My soul waits for the Lord more than sentinels wait for the dawn.</p><p>More than sentinels wait for the dawn, let Israel wait for the Lord. For with the Lord is kindness and with him is plenteous redemption; and he will redeem Israel from all their iniquities.</p>'};
-document.getElementById('prayerText').innerHTML=prayers.angelus;
-document.getElementById('prayerTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.getElementById('prayerText').innerHTML=prayers[b.dataset.p]||''});
-
-// Scroll reveal
-!function(){var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='none';io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.cat-section,.directory,.dsc-banner,.about,.community').forEach(function(el){el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .6s,transform .6s';io.observe(el)})}();
-</script>
-<script>
-(function(){
-  var input=document.getElementById('koinoniaSearch');
-  var countEl=document.getElementById('searchCount');
-  if(!input) return;
-  var cards=[].slice.call(document.querySelectorAll('.org-card'));
-  var sections=[].slice.call(document.querySelectorAll('.cat-section'));
-  var dirIndex=document.getElementById('directory');
-  var total=cards.length;
-  cards.forEach(function(c){ c.dataset.q=(c.textContent||'').toLowerCase(); });
-  function apply(){
-    var q=input.value.trim().toLowerCase();
-    if(!q){
-      cards.forEach(function(c){c.classList.remove('search-hidden')});
-      sections.forEach(function(sec){sec.classList.remove('search-hidden')});
-      if(dirIndex) dirIndex.classList.remove('search-hidden');
-      countEl.textContent='';
-      return;
-    }
-    var shown=0;
-    sections.forEach(function(sec){
-      var vis=0;
-      [].slice.call(sec.querySelectorAll('.org-card')).forEach(function(c){
-        var hit=c.dataset.q.indexOf(q)>-1;
-        c.classList.toggle('search-hidden',!hit);
-        if(hit) vis++;
-      });
-      sec.classList.toggle('search-hidden',vis===0);
-      shown+=vis;
-    });
-    if(dirIndex) dirIndex.classList.toggle('search-hidden', false);
-    countEl.textContent=shown===0?'No matches \u2014 try a broader term':shown+' of '+total+' resources';
-  }
-  var t;
-  input.addEventListener('input',function(){clearTimeout(t);t=setTimeout(apply,120)});
-  input.addEventListener('keydown',function(e){if(e.key==='Escape'){input.value='';apply();input.blur();}});
-})();
-</script>
+<script src="assets/app.js?v=3" defer></script>
 </body>
 </html>

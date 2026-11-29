@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap narrow">
+    <h1>About Koinonia</h1>
+    <p class="lede">Koinonia, from the Greek κοινωνία, means fellowship and communion: the bond that makes many believers one Body in Christ. This site is a small attempt to give that bond a home on the web.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap narrow prose">
+    <h2>What it is for</h2>
+    <p>Catholic life online is scattered across hundreds of Substacks, podcasts, journals, apps and forums. Koinonia gathers the best of it around the one thing every Catholic shares, the liturgical day, so you can open one page each morning and find the readings, something worth reading, something worth hearing, an answer to a question, and other people to talk with.</p>
+    <h2>What it is not</h2>
+    <p>It is not a news outlet and it does not publish its own opinion. Every story, essay and episode links to the person who made it. Sources come from across the Church, and including one is not an endorsement of every view it publishes.</p>
+    <h2 id="sources">How it works</h2>
+    <p>Every few hours Koinonia reads the public feeds of {{ sources_count }} publications and {{ shows | length }} podcasts, checks the Roman calendar for the coming week, and rebuilds these pages. If a source is unreachable, its last good copy stays up until it returns. No analytics or tracking scripts run here, and the only thing stored on your device is your own list of intentions and where you stopped in a podcast.</p>
+    <table class="status">
+      <caption class="sr-only">Sources and their status</caption>
+      <thead><tr><th scope="col">Source</th><th scope="col">Kind</th><th scope="col">Items</th></tr></thead>
+      <tbody>
+      {% for s in status %}
+        <tr><td>{{ s.name }}</td><td>{{ {'substacks': 'Substack', 'news': 'News', 'journals': 'Journal', 'podcasts': 'Podcast'}[s.group] }}</td><td>{{ s.count }}{% if not s.fresh %} <span class="muted">(saved copy)</span>{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <h2>Who keeps it</h2>
+    <p>Koinonia is an initiative of the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>, a Catholic research institute in Baltimore devoted to the unity of the Churches, East and West, in the tradition of the apologist James Likoudis. Suggestions for writers, podcasts and institutions are welcome on the <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">forum</a>.</p>
+  </div>
+</section>
+{% endblock %}

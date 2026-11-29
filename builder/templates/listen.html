@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros.html" import episode %}
+{% block description %}The newest episodes from Catholic podcasts, playable right on the page.{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Listen</h1>
+    <p class="lede">The newest episodes from {{ shows | length }} Catholic podcasts. Press play and keep scrolling. The player sits at the bottom of the screen and remembers where you stopped if you open another page.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap shows">
+    {% for s in shows %}
+    <article class="show" id="{{ s.name | lower | replace(' ', '-') | replace("'", '') }}">
+      <header class="show-head">
+        {% if s.art %}<img class="show-art" src="{{ s.art }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+        <div>
+          <p class="rubric">{{ s.kind }}</p>
+          <h2 class="show-name">{{ s.name }}</h2>
+          <p class="muted small">{{ s.host }}</p>
+        </div>
+      </header>
+      <ul class="eps">{% for e in s.episodes[:4] %}{{ episode(e, ago, show_name=false) }}{% endfor %}</ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

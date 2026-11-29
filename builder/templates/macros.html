@@ -1,0 +1,33 @@
+{% macro story(i, ago, big=false) %}
+<article class="story{% if big %} story-big{% endif %}">
+  {% if big and i.image %}<a class="story-img" href="{{ i.link }}" tabindex="-1" aria-hidden="true"><img src="{{ i.image }}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>{% endif %}
+  <p class="rubric">{{ i.source }}{% if i.date %}<span class="when">{{ ago(i.date) }}</span>{% endif %}</p>
+  <h3 class="story-title"><a href="{{ i.link }}">{{ i.title }}</a></h3>
+  {% if i.summary %}<p class="story-sum">{{ i.summary }}</p>{% endif %}
+  {% if i.author and big %}<p class="byline">{{ i.author }}</p>{% endif %}
+</article>
+{% endmacro %}
+
+{% macro episode(e, ago, show_name=true) %}
+<li class="ep">
+  <button class="play" type="button" data-audio="{{ e.audio }}" data-title="{{ e.title }}" data-show="{{ e.source }}" data-art="{{ e.art or '' }}" aria-label="Play {{ e.title }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+  </button>
+  <div class="ep-text">
+    {% if show_name %}<p class="rubric">{{ e.source }}<span class="when">{{ ago(e.date) }}</span></p>{% endif %}
+    <p class="ep-title"><a href="{{ e.link }}">{{ e.title }}</a></p>
+    {% if not show_name %}<p class="ep-meta muted small">{{ ago(e.date) }}{% if e.duration %}, {{ e.duration }}{% endif %}</p>{% endif %}
+  </div>
+</li>
+{% endmacro %}
+
+{% macro askbox(base, compact=false) %}
+<form class="ask{% if compact %} ask-compact{% endif %}" data-ask action="https://www.magisterium.com/" target="_blank">
+  <label for="askq" class="ask-label">Ask what the Church teaches</label>
+  <div class="ask-row">
+    <input id="askq" name="q" type="text" autocomplete="off" placeholder="Why do Catholics confess to a priest?" required>
+    <button type="submit">Ask Magisterium AI</button>
+  </div>
+  <p class="ask-note small muted" data-ask-note>Opens Magisterium AI, which answers from Church documents with citations. Your question is copied so you can paste it there.</p>
+</form>
+{% endmacro %}

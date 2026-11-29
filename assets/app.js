@@ -1,0 +1,135 @@
+/* Koinonia: player, ask, filters, directory search, prayer tabs, intentions. */
+(function () {
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- podcast player ---------- */
+  var player = $('#player'), audio = $('#audio');
+  function openPlayer(d, autoplay, at) {
+    if (!player) return;
+    player.hidden = false; document.body.classList.add('has-player');
+    $('#playerShow').textContent = d.show || '';
+    $('#playerTitle').textContent = d.title || '';
+    var art = $('#playerArt');
+    if (d.art) { art.src = d.art; art.hidden = false; } else { art.hidden = true; }
+    if (audio.getAttribute('src') !== d.audio) { audio.src = d.audio; }
+    if (at) { audio.addEventListener('loadedmetadata', function once() { audio.currentTime = at; audio.removeEventListener('loadedmetadata', once); }); }
+    if (autoplay) { audio.play().catch(function () {}); }
+    $$('.play').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.audio === d.audio ? 'true' : 'false'); });
+    store.set('k-now', { audio: d.audio, title: d.title, show: d.show, art: d.art, t: at || 0 });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.play');
+    if (!b) return;
+    if (b.dataset.audio === audio.getAttribute('src') && !audio.paused) { audio.pause(); return; }
+    openPlayer({ audio: b.dataset.audio, title: b.dataset.title, show: b.dataset.show, art: b.dataset.art }, true);
+  });
+  if (audio) {
+    var last = 0;
+    audio.addEventListener('timeupdate', function () {
+      if (Math.abs(audio.currentTime - last) < 5) return;
+      last = audio.currentTime;
+      var n = store.get('k-now', null); if (n) { n.t = audio.currentTime; store.set('k-now', n); }
+    });
+    $('#playerClose').addEventListener('click', function () {
+      audio.pause(); player.hidden = true; document.body.classList.remove('has-player'); store.set('k-now', null);
+      $$('.play').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    });
+    var saved = store.get('k-now', null);
+    if (saved && saved.audio) openPlayer(saved, false, saved.t);
+  }
+
+  /* ---------- ask ---------- */
+  $$('[data-ask]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = f.querySelector('input').value.trim();
+      if (!q) return;
+      var note = f.querySelector('[data-ask-note]');
+      var done = function () { if (note) note.textContent = 'Your question is copied. Paste it into Magisterium AI in the tab that just opened.'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(q).then(done, done); else done();
+      window.open('https://www.magisterium.com/', '_blank', 'noopener');
+    });
+  });
+  $$('.suggestion').forEach(function (b) {
+    b.addEventListener('click', function () { var i = $('#askq'); i.value = b.dataset.q; i.focus(); });
+  });
+
+  /* ---------- source filter chips ---------- */
+  $$('[data-filter]').forEach(function (bar) {
+    var list = document.getElementById(bar.dataset.filter);
+    bar.addEventListener('click', function (e) {
+      var c = e.target.closest('.chip'); if (!c) return;
+      $$('.chip', bar).forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      var v = c.dataset.value;
+      $$('[data-source]', list).forEach(function (it) { it.hidden = v && it.dataset.source !== v; });
+    });
+  });
+
+  /* ---------- directory search ---------- */
+  var dq = $('[data-dir-search]');
+  if (dq) {
+    var items = $$('.dir-item'), cnt = $('#dircount');
+    items.forEach(function (i) { i.dataset.q = i.textContent.toLowerCase(); });
+    var run = function () {
+      var q = dq.value.trim().toLowerCase(), shown = 0;
+      items.forEach(function (i) { var hit = !q || i.dataset.q.indexOf(q) > -1; i.hidden = !hit; if (hit) shown++; });
+      $$('.dir-cat').forEach(function (c) { c.hidden = !$$('.dir-item', c).some(function (i) { return !i.hidden; }); });
+      cnt.textContent = q ? (shown ? shown + ' of ' + items.length + ' match' : 'Nothing matches "' + dq.value + '". Try a broader word.') : '';
+    };
+    dq.addEventListener('input', run);
+  }
+
+  /* ---------- prayer tabs ---------- */
+  var tabs = $$('.prayer-tabs [role=tab]');
+  function select(t) {
+    tabs.forEach(function (x) {
+      var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); var n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); }
+    });
+  });
+
+  /* ---------- intentions (stay on this device) ---------- */
+  var form = $('[data-intentions]');
+  if (form) {
+    var ul = $('#intentions'), list = store.get('k-intentions', []);
+    var render = function () {
+      ul.innerHTML = '';
+      list.forEach(function (t, i) {
+        var li = document.createElement('li'); var s = document.createElement('span'); s.textContent = t;
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Remove';
+        b.setAttribute('aria-label', 'Remove intention: ' + t);
+        b.addEventListener('click', function () { list.splice(i, 1); store.set('k-intentions', list); render(); });
+        li.appendChild(s); li.appendChild(b); ul.appendChild(li);
+      });
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); var inp = form.querySelector('input'), v = inp.value.trim(); if (!v) return;
+      list.unshift(v); list = list.slice(0, 40); store.set('k-intentions', list); inp.value = ''; render();
+    });
+    render();
+  }
+
+  /* ---------- view desktop version (mobile) ---------- */
+  var vp = document.querySelector('meta[name=viewport]');
+  if (store.get('k-desktop', false)) vp.setAttribute('content', 'width=1200');
+  $$('[data-desktop-toggle]').forEach(function (a) {
+    if (store.get('k-desktop', false)) a.textContent = 'View mobile version';
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); var on = !store.get('k-desktop', false); store.set('k-desktop', on);
+      vp.setAttribute('content', on ? 'width=1200' : 'width=device-width, initial-scale=1');
+      a.textContent = on ? 'View mobile version' : 'View desktop version';
+    });
+  });
+})();

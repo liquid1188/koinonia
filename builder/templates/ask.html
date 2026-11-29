@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "macros.html" import askbox %}
+{% block description %}Ask what the Catholic Church teaches, with Magisterium AI and the primary sources: the Catechism, the Councils, papal documents and canon law.{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap narrow">
+    <h1>Ask</h1>
+    <p class="lede">Questions about the faith deserve answers from the sources. Magisterium AI is built on the Church's own documents and cites them, and the documents themselves are linked below so you can read the passage in full.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap narrow">
+    {{ askbox(base) }}
+    <p class="rubric try">Questions people often bring</p>
+    <ul class="suggest">
+      {% for q in ["What does the Church teach about the Real Presence?", "Why do Catholics pray to the saints?", "What is papal infallibility, and when does it apply?", "What separates the Catholic and Orthodox Churches today?", "How should I prepare for my first confession in years?", "What does Catholic social teaching say about work and wages?", "What is the Church's teaching on artificial intelligence?", "How does the Church read the Book of Genesis?"] %}
+      <li><button type="button" class="suggestion" data-q="{{ q }}">{{ q }}</button></li>
+      {% endfor %}
+    </ul>
+    <aside class="caution">
+      <p>AI can be wrong. Treat an answer as a starting point, check the citation it gives, and bring serious questions of conscience to a priest.</p>
+    </aside>
+  </div>
+</section>
+<section class="band band-tint">
+  <div class="wrap">
+    <div class="band-head"><h2>Read the sources yourself</h2></div>
+    <ul class="sources">
+      <li><a href="https://www.vatican.va/archive/ENG0015/_INDEX.HTM">Catechism of the Catholic Church</a><span>The full text, arranged by part and article.</span></li>
+      <li><a href="https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html">Compendium of the Catechism</a><span>The Catechism in short questions and answers.</span></li>
+      <li><a href="https://www.vatican.va/archive/hist_councils/ii_vatican_council/index.htm">Documents of the Second Vatican Council</a><span>The sixteen constitutions, decrees and declarations.</span></li>
+      <li><a href="https://www.vatican.va/content/vatican/en/holy-father.html">The popes and their writings</a><span>Encyclicals, exhortations and homilies from Leo XIII to today.</span></li>
+      <li><a href="https://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html">Code of Canon Law</a><span>The law of the Latin Church, book by book.</span></li>
+      <li><a href="https://www.vatican.va/roman_curia/pontifical_councils/justpeace/documents/rc_pc_justpeace_doc_20060526_compendio-dott-soc_en.html">Compendium of the Social Doctrine of the Church</a><span>Catholic social teaching gathered in one volume.</span></li>
+      <li><a href="https://www.newadvent.org/fathers/">The Church Fathers</a><span>Translations of the early Christian writers, at New Advent.</span></li>
+      <li><a href="https://www.usccb.org/bible">The New American Bible</a><span>The translation read at Mass in the United States.</span></li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

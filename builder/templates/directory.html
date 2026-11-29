@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block description %}A directory of Catholic universities, publishers, journals, news outlets, apostolates and communities, each described in a sentence.{% endblock %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Directory</h1>
+    <p class="lede">{{ directory | length }} places to know in the Catholic world online, from the Holy See to a schola in Baltimore. Search by name or by what you are looking for.</p>
+    <div class="dir-search">
+      <label for="dirq" class="sr-only">Search the directory</label>
+      <input id="dirq" type="search" placeholder="Try chant, Thomism, dating, Benedictine" data-dir-search>
+      <p class="small muted" id="dircount" aria-live="polite"></p>
+    </div>
+    <nav class="jump" aria-label="Categories">
+      {% for c in cats %}<a href="#{{ c | lower | replace(' ', '-') }}">{{ c }}</a>{% endfor %}
+    </nav>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    {% for c in cats %}
+    <section class="dir-cat" id="{{ c | lower | replace(' ', '-') }}">
+      <h2>{{ c }}</h2>
+      <ul class="dir-list">
+        {% for e in directory if e.cat == c %}
+        <li class="dir-item"><a href="{{ e.url }}">{{ e.name }}</a><p>{{ e.desc }}</p></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    <p class="muted small">Missing something, or found a broken link? <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Tell us</a>.</p>
+  </div>
+</section>
+{% endblock %}
