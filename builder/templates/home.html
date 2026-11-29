@@ -4,6 +4,7 @@
 <section class="hero">
   <div class="wrap hero-in">
     <article class="day" style="--day:{{ today.hex }}">
+      <span class="day-mark"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor" fill-opacity=".58"><circle cx="24" cy="13.500" r="12"/><circle cx="34.500" cy="24" r="12"/><circle cx="24" cy="34.500" r="12"/><circle cx="13.500" cy="24" r="12"/></g></svg></span>
       <p class="day-date">{{ today.pretty }}</p>
       <h1 class="day-title">{{ today.title }}</h1>
       {% if today.also %}<p class="day-also">Also {{ today.also | join(', ') }}</p>{% endif %}
@@ -11,7 +12,7 @@
       <p class="day-meta"><span class="chip"><span class="dot"></span>{{ today.colour_name }}{% if today.season %}, {{ today.season }}{% endif %}</span>{% if week %}<span class="chip">Tomorrow: {{ week[0].title }}</span>{% endif %}</p>
       <div class="day-actions">
         <a class="btn" href="{{ today.readings }}">Mass readings</a>
-        <a class="btn btn-quiet" href="https://universalis.com/">Liturgy of the Hours</a>
+        <a class="btn btn-quiet" href="https://universalis.com/" data-hours>Liturgy of the Hours</a>
         <a class="btn btn-quiet" href="{{ base }}pray/">Pray</a>
       </div>
     </article>
@@ -42,6 +43,13 @@
       <li><a class="app" href="{{ base }}near/" style="--h:{{ hues.near }}"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span><span class="app-sub">Dioceses, cathedrals and schools by country</span></a></li>
       <li><a class="app" href="{{ base }}browse/" style="--h:245"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span><span class="app-sub">The whole tree, room by room</span></a></li>
     </ul>
+  </div>
+</section>
+
+<section class="band band-saved" data-saved-home hidden>
+  <div class="wrap">
+    <div class="band-head"><h2>Saved by you</h2><a class="more" href="{{ base }}saved/">All saved</a></div>
+    <ul class="dir-list" data-saved-list data-limit="6"></ul>
   </div>
 </section>
 

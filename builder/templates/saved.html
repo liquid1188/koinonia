@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "macros.html" import pagehead %}
+{% block description %}The listings you have saved on Koinonia.{% endblock %}
+{% block main %}
+{% call pagehead(none, 'browse') %}
+    <h1>Saved</h1>
+    <p class="lede">Tap the bookmark on any listing to keep it here. Your list stays on this device.</p>
+{% endcall %}
+<section class="band">
+  <div class="wrap">
+    <ul class="dir-list" data-saved-list></ul>
+    <div class="empty-saved" data-saved-empty>
+      <p>Nothing saved yet.</p>
+      <p><a class="btn" href="{{ base }}browse/">Browse everything</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

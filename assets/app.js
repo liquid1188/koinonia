@@ -17,9 +17,19 @@
     return open;
   }
   if (mb && nav) mb.addEventListener('click', function () { toggleMenu(); });
+  var sheet = $('#sheet');
   $$('[data-rooms]').forEach(function (b) {
-    b.addEventListener('click', function () { if (toggleMenu()) window.scrollTo({ top: 0 }); });
+    b.addEventListener('click', function () { if (sheet) sheet.hidden = !sheet.hidden; else if (toggleMenu()) window.scrollTo({ top: 0 }); });
   });
+  if (sheet) sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.hidden = true; });
+
+  /* ---------- the prayer button follows the clock ---------- */
+  var hb = $('[data-hours]');
+  if (hb) {
+    var hr = new Date().getHours();
+    var pick = (hr >= 20 || hr < 4) ? ['Night Prayer', 'compline'] : hr < 11 ? ['Morning Prayer', 'lauds'] : hr < 16 ? ['Midday Prayer', 'sext'] : ['Evening Prayer', 'vespers'];
+    hb.textContent = pick[0]; hb.href = 'https://universalis.com/' + pick[1] + '.htm';
+  }
 
   /* ---------- pictures that fail to load step aside ---------- */
   document.addEventListener('error', function (e) {
@@ -39,10 +49,13 @@
   });
 
   /* ---------- search over any page ---------- */
+  var HUE = { Read: 255, Books: 255, Watch: 25, Listen: 300, Pray: 160, Learn: 80, Life: 350, Gather: 200, Serve: 50, Shop: 130, Church: 275, 'Near you': 225,
+    Cathedrals: 275, Basilicas: 275, Churches: 275, Dioceses: 275, 'National shrines': 160, 'Universities and colleges': 80, Seminaries: 80, Schools: 80 };
   var so = $('#so'), soq = $('#soq'), sor = $('#sor'), sohint = $('#sohint'), index = null, lastFocus = null;
   function soRender() {
     var words = soq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     sor.textContent = '';
+    var rooms = $('#sorooms'); if (rooms) rooms.hidden = words.length > 0;
     if (!words.length || !index) { sohint.hidden = false; sohint.textContent = 'Try marriage, rosary, jobs, or the name of a country.'; return; }
     var hits = index.filter(function (r) { return words.every(function (w) { return r.q.indexOf(w) > -1; }); });
     hits.sort(function (a, b) { return (b.n.indexOf(words[0]) > -1) - (a.n.indexOf(words[0]) > -1); });
@@ -50,7 +63,7 @@
     hits.slice(0, 30).forEach(function (r) {
       var li = document.createElement('li'), a = document.createElement('a');
       a.href = /^https?:/.test(r.u) ? r.u : base + r.u;
-      var m = document.createElement('span'); m.className = 'tile-m'; m.textContent = (r.name.replace(/^(The|A|An|St\.?|Saint)\s+/i, '').match(/[A-Za-z0-9]/) || ['+'])[0].toUpperCase();
+      var m = document.createElement('span'); m.className = 'tile-m'; m.style.setProperty('--h', HUE[r.room] || 245); m.textContent = (r.name.replace(/^(The|A|An|St\.?|Saint)\s+/i, '').match(/[A-Za-z0-9]/) || ['+'])[0].toUpperCase();
       var t = document.createElement('div'), b = document.createElement('b'), rm = document.createElement('span'), d = document.createElement('span');
       b.textContent = r.name; rm.className = 'r'; rm.textContent = r.room; b.appendChild(rm); d.className = 'd'; d.textContent = r.desc;
       t.appendChild(b); t.appendChild(d); a.appendChild(m); a.appendChild(t); li.appendChild(a); sor.appendChild(li);
@@ -90,9 +103,17 @@
       }
     });
     soq.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { var first = $('a', sor); if (first) location.href = first.href; }
+      var items = $$('a', sor), cur = items.indexOf($('a.is-active', sor));
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); if (!items.length) return;
+        var next = e.key === 'ArrowDown' ? (cur + 1) % items.length : (cur <= 0 ? items.length - 1 : cur - 1);
+        if (cur > -1) items[cur].classList.remove('is-active');
+        items[next].classList.add('is-active'); items[next].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') { var go = items[cur > -1 ? cur : 0]; if (go) location.href = go.href; }
     });
     document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sheet && !sheet.hidden) sheet.hidden = true;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (so.hidden) soOpen(); else soClose(); return; }
       if (e.key === 'Escape' && !so.hidden) soClose();
       else if (e.key === '/' && so.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); soOpen(); }
     });
@@ -235,7 +256,10 @@
       $$('[data-dir-sec]').forEach(function (c) { c.hidden = !$$('.dir-cat', c).some(function (i) { return !i.hidden; }); });
       cnt.textContent = words.length ? (shown ? shown + ' of ' + items.length + ' match' : 'Nothing matches "' + dq.value + '". Try a broader word.') : '';
     };
-    dq.addEventListener('input', run);
+    dq.addEventListener('input', function () {
+      $$('.is-collapsed').forEach(function (u) { u.classList.remove('is-collapsed'); }); $$('.show-all').forEach(function (b) { b.remove(); });
+      run();
+    });
     var pre = new URLSearchParams(location.search).get('q');
     if (pre) { dq.value = pre; run(); }
   }
@@ -295,4 +319,64 @@
       a.textContent = on ? 'View mobile version' : 'View desktop version';
     });
   });
+
+  /* ---------- saved: a bookmark on every listing, kept on this device ---------- */
+  var saved = store.get('k-saved', []) || [];
+  function isSaved(u) { return saved.some(function (x) { return x.u === u; }); }
+  function paintCount() { $$('[data-saved-count]').forEach(function (n) { n.hidden = !saved.length; n.textContent = saved.length; }); }
+  function addSaveButtons(root) {
+    $$('.dir-item', root).forEach(function (li) {
+      if (li.querySelector('.save')) return;
+      var a = li.querySelector('a[href]'); if (!a) return;
+      var u = a.href, b = document.createElement('button');
+      b.type = 'button'; b.className = 'save';
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11v16l-5.5-3.8L6.5 20z"/></svg>';
+      b.setAttribute('aria-pressed', isSaved(u)); b.setAttribute('aria-label', 'Save ' + a.textContent);
+      b.addEventListener('click', function () {
+        var on = !isSaved(u);
+        if (on) { var p = li.querySelector('p'), t = li.querySelector('.tile-m'); saved.unshift({ n: a.textContent, u: u, d: p ? p.textContent : '', m: t ? t.textContent : a.textContent.charAt(0) }); }
+        else saved = saved.filter(function (x) { return x.u !== u; });
+        store.set('k-saved', saved); b.setAttribute('aria-pressed', on); paintCount(); renderSaved();
+      });
+      li.appendChild(b);
+    });
+  }
+  function renderSaved() {
+    $$('[data-saved-list]').forEach(function (ul) {
+      var lim = +ul.dataset.limit || 999; ul.textContent = '';
+      saved.slice(0, lim).forEach(function (x) {
+        var li = document.createElement('li'), t = document.createElement('span'), d = document.createElement('div'), a = document.createElement('a'), p = document.createElement('p');
+        li.className = 'dir-item'; t.className = 'tile-m'; t.textContent = x.m; a.href = x.u; a.textContent = x.n; p.textContent = x.d;
+        d.appendChild(a); d.appendChild(p); li.appendChild(t); li.appendChild(d); ul.appendChild(li);
+      });
+      addSaveButtons(ul);
+    });
+    $$('[data-saved-home]').forEach(function (x) { x.hidden = !saved.length; });
+    $$('[data-saved-empty]').forEach(function (x) { x.hidden = saved.length > 0; });
+  }
+  addSaveButtons(document); paintCount(); renderSaved();
+
+  /* ---------- long lists open on request ---------- */
+  $$('.shelf .dir-list').forEach(function (ul) {
+    if (ul.children.length <= 7) return;
+    ul.classList.add('is-collapsed');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-quiet show-all'; b.textContent = 'Show all ' + ul.children.length;
+    b.addEventListener('click', function () { ul.classList.remove('is-collapsed'); b.remove(); });
+    ul.after(b);
+  });
+
+  /* ---------- the rail follows the category on screen ---------- */
+  var rail = $('.rail');
+  if (rail && 'IntersectionObserver' in window) {
+    var links = {}; $$('a[href^="#"]', rail).forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var a = links[e.target.id]; if (!e.isIntersecting || !a) return;
+        $$('a[aria-current]', rail).forEach(function (x) { x.removeAttribute('aria-current'); });
+        a.setAttribute('aria-current', 'true');
+        if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' });
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    $$('.shelf .dir-cat').forEach(function (x) { io.observe(x); });
+  }
 })();

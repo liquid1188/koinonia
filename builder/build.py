@@ -510,6 +510,7 @@ def build():
     render("credits/index.html", "credits.html", "about", "Picture credits")
     render("read/books/index.html", "books.html", "read", "Books")
     render("browse/index.html", "browse.html", "browse", "Browse everything")
+    render("saved/index.html", "saved.html", "saved", "Saved")
     for c in countries.values():
         for g in c["places"]:
             render(f"near/{c['slug']}/{g['id']}/index.html", "places.html", "near", f"{g['label']} in {c['the']}", c=c, g=g)
@@ -553,7 +554,7 @@ def build():
         ensure_ascii=False, separators=(",", ":")))
     (ROOT / "manifest.webmanifest").write_text(json.dumps({
         "name": "Koinonia", "short_name": "Koinonia", "description": "Everything Catholic, in one place.", "start_url": "./", "scope": "./",
-        "display": "standalone", "background_color": "#FFFFFF", "theme_color": "#211C2B",
+        "display": "standalone", "background_color": "#FFFFFF", "theme_color": "#3340E0",
         "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
     (ROOT / "status.json").write_text(json.dumps({"built": now.isoformat(), "entries": total, "sources": status}, indent=1))

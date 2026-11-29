@@ -120,7 +120,7 @@
 {% macro catalog(sec, base='', skip=[]) %}
 {% for cat in sec.cats if cat.entries and cat.id not in skip %}
 <section class="dir-cat" id="{{ cat.id }}">
-  <h2>{{ cat.label }}</h2>
+  <h2>{{ cat.label }} <span class="n">{{ cat.entries | length }}</span></h2>
   <ul class="dir-list" data-local-list>
     {% for e in cat.entries %}{{ entry(e, base) }}{% endfor %}
   </ul>
