@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T09:14:23.992798+00:00",
+ "built": "2026-11-29T09:15:25.202699+00:00",
  "entries": 688,
  "sources": [
   {
@@ -18,73 +18,73 @@
    "name": "Tradition & Renewal",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Lamp",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Matt Fradd's Terrifying Ruminations",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Scandal of Reading",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "SDG's Dailies & Sundays",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Other Feminisms",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Third Space",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Social Catholic",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Chris Damian writes",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Brett Salkeld",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Catholic Manhood",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Catholic Conversations with TCA",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Vatican News",
@@ -192,7 +192,7 @@
    "name": "The Pillar Podcast",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Gospel Simplicity",
