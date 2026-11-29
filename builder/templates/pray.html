@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import shelf, localbar %}
+{% from "macros.html" import shelf, localbar, pagehead, entry %}
 {% block description %}Today's readings, the Liturgy of the Hours, the Rosary mysteries for today, the traditional prayers of the Church, and a place to keep your intentions.{% endblock %}
 {% block main %}
 {% set wd = today.weekday if today.weekday is defined else '' %}
@@ -12,8 +12,7 @@
   'Glorious': ['The Resurrection', 'The Ascension', 'The Descent of the Holy Spirit', 'The Assumption', 'The Coronation of Mary'],
   'Luminous': ['The Baptism of the Lord', 'The Wedding at Cana', 'The Proclamation of the Kingdom', 'The Transfiguration', 'The Institution of the Eucharist']} %}
 
-<section class="page-head">
-  <div class="wrap">
+{% call pagehead(sec.art) %}
     <h1>Pray</h1>
     <p class="lede">{{ today.title }}. Begin with the readings of the day, pray an hour of the Divine Office, or take up one of the prayers the Church has kept for centuries.</p>
     <nav class="jump" aria-label="On this page">
@@ -21,8 +20,7 @@
       <a href="#listings">All {{ sec.count }} listings</a>
     </nav>
     {{ localbar(base) }}
-  </div>
-</section>
+{% endcall %}
 
 <section class="band" id="today">
   <div class="wrap pray-grid">
@@ -124,7 +122,7 @@
 </section>
 <section class="band band-tint">
   <div class="wrap">
-    {{ shelf(sec) }}
+    {{ shelf(sec, base) }}
   </div>
 </section>
 {% endblock %}

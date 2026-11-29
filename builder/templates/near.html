@@ -1,8 +1,8 @@
 {% extends "base.html" %}
+{% from "macros.html" import pagehead, entry %}
 {% block description %}The Catholic Church in {{ n_countries }} countries: bishops' conferences, {{ dioceses }} dioceses, universities and Catholic life near you.{% endblock %}
 {% block main %}
-<section class="page-head">
-  <div class="wrap">
+{% call pagehead(art.near) %}
     <h1>Near you</h1>
     <p class="lede">The Church is one, and it is also local. Choose a country to see its bishops' conference, its dioceses, its universities and the Catholic life listed there.</p>
     <div class="near-current" data-near-current hidden>
@@ -13,8 +13,7 @@
       <label for="ccq" class="sr-only">Find a country</label>
       <input id="ccq" type="search" placeholder="Find a country" data-country-search autocomplete="off">
     </div>
-  </div>
-</section>
+{% endcall %}
 <section class="band">
   <div class="wrap">
     <ul class="countries">

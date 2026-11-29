@@ -1,9 +1,8 @@
 {% extends "base.html" %}
-{% from "macros.html" import episode, shelf, localbar %}
+{% from "macros.html" import episode, shelf, localbar, pagehead, entry %}
 {% block description %}The newest episodes from Catholic podcasts, playable on the page, with Catholic radio, sacred music and musicians.{% endblock %}
 {% block main %}
-<section class="page-head">
-  <div class="wrap">
+{% call pagehead(sec.art) %}
     <h1>Listen</h1>
     <p class="lede">The newest episodes from {{ shows | length }} Catholic podcasts, then radio, sacred music and musicians. Press play and keep scrolling. The player stays at the bottom of the screen.</p>
     <nav class="jump" aria-label="On this page">
@@ -11,8 +10,7 @@
       <a href="#listings">All {{ sec.count }} listings</a>
     </nav>
     {{ localbar(base) }}
-  </div>
-</section>
+{% endcall %}
 <section class="band" id="episodes">
   <div class="wrap shows">
     {% for s in shows %}
@@ -32,7 +30,7 @@
 </section>
 <section class="band band-tint">
   <div class="wrap">
-    {{ shelf(sec) }}
+    {{ shelf(sec, base) }}
   </div>
 </section>
 {% endblock %}

@@ -37,6 +37,9 @@ SRC = json.loads((B / "data/sources.json").read_text())
 CHANNELS = json.loads((B / "data/channels.json").read_text())
 TAXONOMY = json.loads((B / "data/taxonomy.json").read_text())
 WORLD = json.loads((B / "data/world.json").read_text())
+IMAGES = json.loads((B / "data/images.json").read_text())
+BOOKS = json.loads((B / "data/books.json").read_text())
+PEOPLE = B / "assets/people"  # a square portrait named <slug>.jpg shows on that creator's card
 FEED_GROUPS = ("substacks", "news", "journals", "podcasts", "videos")
 # country names that read wrongly without "the"
 ARTICLE = {"Philippines", "United States", "United Kingdom", "Netherlands", "Bahamas", "Gambia", "Central African Republic",
@@ -79,6 +82,23 @@ def fmt_dur(d):
 
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def monogram(name):
+    """The letter on a listing's tile: its first letter, past any leading article or title."""
+    n = re.sub(r"^(The|A|An|St\.?|Saint|Fr\.?|Bishop|Dr\.?)\s+", "", name.strip(), flags=re.I)
+    m = re.search(r"[^\W_]", n or name)
+    return m.group(0).upper() if m else "+"
+
+
+def portrait(name):
+    f = PEOPLE / f"{slugify(name)}.jpg"
+    return f"assets/people/{f.name}" if f.exists() else ""
+
+
+def ytid(link):
+    m = re.search(r"[?&]v=([\w-]{6,})", link or "")
+    return m.group(1) if m else ""
 
 
 def cached(name, fn):
@@ -142,9 +162,16 @@ def build_sections(entries, feeds):
     for c in CHANNELS:
         auto.append({"section": "watch", "cat": "channels", "name": c["name"], "url": f"https://www.youtube.com/channel/{c['id']}",
                      "cc": c.get("cc", []), "desc": c["desc"]})
+    covers = {}
+    for i in feeds["podcasts"]:
+        covers.setdefault(i["source"], i.get("art") or "")
     allent = auto + entries
     for e in allent:
         e["places"] = ", ".join(country_name(c) for c in e["cc"])
+        e["m"] = monogram(e["name"])
+        e["img"] = covers.get(e["name"], "") if e["cat"] == "podcasts" else ""
+        e["person"] = e["cat"] in ("channels", "substacks")
+        e["photo"] = portrait(e["name"]) if e["person"] else ""
     sections = []
     for t in TAXONOMY:
         cats = []
@@ -152,7 +179,7 @@ def build_sections(entries, feeds):
             es = [e for e in allent if e["section"] == t["id"] and e["cat"] == cid]
             # catalog order is kept, with the feed-backed sources first
             cats.append({"id": cid, "label": label, "entries": es})
-        sections.append({**t, "cats": cats, "count": sum(len(c["entries"]) for c in cats)})
+        sections.append({**t, "cats": cats, "count": sum(len(c["entries"]) for c in cats), "art": IMAGES["art"].get(t["id"])})
     known = {(t["id"], c[0]) for t in TAXONOMY for c in t["cats"]}
     for e in allent:
         if (e["section"], e["cat"]) not in known:
@@ -169,7 +196,8 @@ def build_countries(allent):
             es = [e for e in local if e["section"] == t["id"]]
             if es:
                 groups.append({"label": t["label"], "id": t["id"], "entries": es})
-        out[cc] = {**c, "cc": cc, "slug": cc.lower(), "groups": groups, "listed": len(local), "the": the(c["name"])}
+        out[cc] = {**c, "cc": cc, "slug": cc.lower(), "groups": groups, "listed": len(local), "the": the(c["name"]),
+                   "photo": IMAGES["countries"].get(cc)}
     return dict(sorted(out.items(), key=lambda kv: kv[1]["name"]))
 
 
@@ -208,6 +236,7 @@ def read_feed(src, group, limit=8):
                     continue
                 item["summary"] = ""
                 item["views"] = int((e.get("media_statistics") or {}).get("views") or 0)
+                item["vid"] = e.get("yt_videoid") or ytid(item["link"])
             items.append(item)
         return items
     items, fresh = cached(f"feed-{group}-{slugify(src['name'])}", run)
@@ -405,6 +434,12 @@ def build():
         "hex": COLOURS["green"][1], "tint": COLOURS["green"][2], "colour_name": "Green", "colour": "green",
         "season": "", "also": [], "readings": "https://bible.usccb.org/"}
     writing = sorted(feeds["substacks"] + feeds["journals"], key=lambda i: i.get("date") or "", reverse=True)
+    season_key = {"Advent": "advent", "Christmas": "christmas", "Lent": "lent", "Easter": "easter"}.get(today.get("season"), "ordinary")
+    for v in feeds["videos"]:
+        v.setdefault("vid", ytid(v["link"]))
+        v["m"] = monogram(v["source"])
+    for e in episodes:
+        e["m"] = monogram(e["source"])
     total = len(allent)
     dioceses = sum(len(c["dioceses"]) for c in countries.values())
 
@@ -416,7 +451,8 @@ def build():
         front_episodes=list(latest_by_show.values())[:5], shows=shows, forum=forum,
         videos=spread(feeds["videos"], 24), most_watched=most_watched, channels=CHANNELS,
         status=status, now=now, total=total, dioceses=dioceses, n_countries=len(countries),
-        world_fetched=WORLD.get("fetched", ""),
+        world_fetched=WORLD.get("fetched", ""), art=IMAGES["art"], hero=IMAGES["art"].get(season_key), books=BOOKS,
+        photos=sorted(((c["name"], c["photo"]) for c in countries.values() if c["photo"]), key=lambda x: x[0]),
         updated=now.astimezone(TZ).strftime("%-I:%M %p ET, %B %-d"), year=now.year,
         site_url=SITE_URL, ago=lambda iso: ago(iso, now), views=views, num=lambda n: f"{n:,}",
         sources_count=sum(1 for g in FEED_GROUPS[:3] for s in SRC[g] if not s.get("hold")),
@@ -441,12 +477,13 @@ def build():
     render("directory/index.html", "directory.html", "directory", "Everything")
     render("about/index.html", "about.html", "about", "About")
     render("near/index.html", "near.html", "near", "Near you")
+    render("credits/index.html", "credits.html", "about", "Picture credits")
     for cc, c in countries.items():
         render(f"near/{c['slug']}/index.html", "country.html", "near", f"The Church in {c['the']}", c=c)
 
     # the not-found page can be served from any depth, so its links are absolute
     (ROOT / "404.html").write_text(env.get_template("404.html").render(**ctx, page="404", title="Page not found", base=SITE_URL + "/"))
-    paths = [""] + [f"{s['id']}/" for s in sections] + ["learn/becoming-catholic/", "ask/", "directory/", "near/", "about/"] \
+    paths = [""] + [f"{s['id']}/" for s in sections] + ["learn/becoming-catholic/", "ask/", "directory/", "near/", "about/", "credits/"] \
         + [f"near/{c['slug']}/" for c in countries.values()]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + "".join(f"<url><loc>{SITE_URL}/{x}</loc></url>" for x in paths) + "</urlset>")
@@ -466,8 +503,18 @@ def build():
 
     shutil.copytree(B / "assets", ROOT / "assets", dirs_exist_ok=True)
     (ROOT / "assets/countries.json").write_text(json.dumps(
-        {cc: {"n": c["name"], "t": c["the"], "d": len(c["dioceses"]), "e": c["listed"]} for cc, c in countries.items()},
+        {cc: {"n": c["name"], "t": c["the"], "d": len(c["dioceses"]), "e": c["listed"],
+              **({"p": c["photo"]["src"], "pn": c["photo"]["name"]} if c["photo"] else {})} for cc, c in countries.items()},
         ensure_ascii=False, separators=(",", ":")))
+    (ROOT / "assets/search.json").write_text(json.dumps(
+        [[f"The Church in {c['the']}", f"{len(c['dioceses'])} dioceses, the bishops' conference and Catholic life.", f"near/{c['slug']}/", "Near you", c["name"]]
+         for c in countries.values()]
+        + [[e["name"], e["desc"], e["url"], by_id[e["section"]]["label"], e["places"]] for e in allent], ensure_ascii=False, separators=(",", ":")))
+    (ROOT / "manifest.webmanifest").write_text(json.dumps({
+        "name": "Koinonia", "short_name": "Koinonia", "description": "Everything Catholic, in one place.", "start_url": "./", "scope": "./",
+        "display": "standalone", "background_color": "#FFFFFF", "theme_color": "#211C2B",
+        "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
     (ROOT / "status.json").write_text(json.dumps({"built": now.isoformat(), "entries": total, "sources": status}, indent=1))
     ok = sum(1 for s in status if s["count"])
     print(f"Built {len(sections) + 7 + len(countries)} pages: {total} catalog entries, {len(countries)} countries, "

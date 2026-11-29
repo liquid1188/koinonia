@@ -24,7 +24,7 @@
         <h3>{{ cat.label }}</h3>
         <ul class="dir-list" data-local-list>
           {% for e in cat.entries %}
-          <li class="dir-item"{% if e.cc %} data-cc="{{ e.cc | join(' ') }}"{% endif %}><a href="{{ e.url }}">{{ e.name }}</a>{% if e.places %} <span class="place">{{ e.places }}</span>{% endif %}<p>{{ e.desc }}</p></li>
+          {{ m.entry(e, base) }}
           {% endfor %}
         </ul>
       </section>

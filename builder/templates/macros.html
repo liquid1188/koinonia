@@ -1,3 +1,43 @@
+{# A picture from Wikimedia with its caption. Public-domain art shows the caption alone; a photograph also credits its author and licence. #}
+{% macro figure(a, cls='', eager=false, sizes='(max-width: 760px) 100vw, 560px') %}
+<figure class="art {{ cls }}">
+  <img src="{{ a.src }}"{% if a.small %} srcset="{{ a.small }} 500w, {{ a.src }} {{ a.w }}w" sizes="{{ sizes }}"{% endif %} width="{{ a.w }}" height="{{ a.h }}" alt="{{ a.caption or a.name }}"{% if a.focus %} style="object-position:{{ a.focus }}"{% endif %} {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" referrerpolicy="no-referrer">
+  <figcaption><a href="{{ a.page }}">{{ a.caption or a.name }}</a>{% if not a.pd %}. Photo by {{ a.by or 'a Wikimedia Commons contributor' }}, {{ a.licence }}{% endif %}</figcaption>
+</figure>
+{% endmacro %}
+
+{% macro pagehead(a=none) %}
+<section class="page-head{% if a %} has-art{% endif %}">
+  <div class="wrap page-head-in">
+    <div class="page-head-text">{{ caller() }}</div>
+    {% if a %}{{ figure(a, 'page-art', true) }}{% endif %}
+  </div>
+</section>
+{% endmacro %}
+
+{# One listing: a lettered tile (or a cover, or an approved portrait), the name, where it is, and one line. #}
+{% macro entry(e, base='') %}
+<li class="dir-item{% if e.person %} is-person{% endif %}"{% if e.cc %} data-cc="{{ e.cc | join(' ') }}"{% endif %}>
+  {% if e.img %}<img class="tile-img" src="{{ e.img }}" alt="" width="52" height="52" loading="lazy" referrerpolicy="no-referrer">
+  {% elif e.photo %}<img class="tile-img" src="{{ base }}{{ e.photo }}" alt="" width="52" height="52" loading="lazy">
+  {% else %}<span class="tile-m" aria-hidden="true">{{ e.m }}</span>{% endif %}
+  <div><a href="{{ e.url }}">{{ e.name }}</a>{% if e.places %} <span class="place">{{ e.places }}</span>{% endif %}<p>{{ e.desc }}</p></div>
+</li>
+{% endmacro %}
+
+{# A video that plays in place when tapped. The tile is drawn by the site; the player is the channel's own. #}
+{% macro vidtile(v, ago, views) %}
+<li class="vid">
+  <button class="vid-poster" type="button" data-yt="{{ v.vid }}" aria-label="Play {{ v.title }}">
+    <span class="vid-m" aria-hidden="true">{{ v.m }}</span>
+    <span class="vid-src">{{ v.source }}</span>
+    <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+  </button>
+  <p class="rubric">{{ v.source }}<span class="when">{{ ago(v.date) }}{% if v.views %}, {{ views(v.views) }}{% endif %}</span></p>
+  <a class="vid-title" href="{{ v.link }}">{{ v.title }}</a>
+</li>
+{% endmacro %}
+
 {% macro story(i, ago, big=false) %}
 <article class="story{% if big %} story-big{% endif %}">
   <p class="rubric">{{ i.source }}{% if i.date %}<span class="when">{{ ago(i.date) }}</span>{% endif %}</p>
@@ -8,7 +48,8 @@
 {% endmacro %}
 
 {% macro episode(e, ago, show_name=true) %}
-<li class="ep">
+<li class="ep{% if e.art and show_name %} has-cover{% endif %}">
+  {% if e.art and show_name %}<img class="ep-cover" src="{{ e.art }}" alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer">{% endif %}
   <button class="play" type="button" data-audio="{{ e.audio }}" data-title="{{ e.title }}" data-show="{{ e.source }}" data-art="{{ e.art or '' }}" aria-label="Play {{ e.title }}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
   </button>
@@ -36,21 +77,19 @@
 {% endmacro %}
 
 {# Every entry in a section, category by category. Entries tied to a place carry data-cc so the page can lift local ones to the top. #}
-{% macro catalog(sec, skip=[]) %}
+{% macro catalog(sec, base='', skip=[]) %}
 {% for cat in sec.cats if cat.entries and cat.id not in skip %}
 <section class="dir-cat" id="{{ cat.id }}">
   <h2>{{ cat.label }}</h2>
   <ul class="dir-list" data-local-list>
-    {% for e in cat.entries %}
-    <li class="dir-item"{% if e.cc %} data-cc="{{ e.cc | join(' ') }}"{% endif %}><a href="{{ e.url }}">{{ e.name }}</a>{% if e.places %} <span class="place">{{ e.places }}</span>{% endif %}<p>{{ e.desc }}</p></li>
-    {% endfor %}
+    {% for e in cat.entries %}{{ entry(e, base) }}{% endfor %}
   </ul>
 </section>
 {% endfor %}
 {% endmacro %}
 
 {# A section's listings with a rail of its categories and a filter box. #}
-{% macro shelf(sec, filter=true) %}
+{% macro shelf(sec, base='', filter=true) %}
 <div class="shelf" id="listings">
   <nav class="rail" aria-label="{{ sec.label }} categories">
     <p class="rubric">In {{ sec.label }}</p>
@@ -68,7 +107,7 @@
       <p class="small muted" id="dircount" aria-live="polite"></p>
     </div>
     {% endif %}
-    {{ catalog(sec) }}
+    {{ catalog(sec, base) }}
   </div>
 </div>
 {% endmacro %}

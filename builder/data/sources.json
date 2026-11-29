@@ -142,6 +142,11 @@
       "name": "Word on Fire",
       "feed": "https://www.wordonfire.org/feed/",
       "site": "https://www.wordonfire.org"
+    },
+    {
+      "name": "Commonweal",
+      "feed": "https://www.commonwealmagazine.org/rss.xml",
+      "site": "https://www.commonwealmagazine.org"
     }
   ],
   "podcasts": [

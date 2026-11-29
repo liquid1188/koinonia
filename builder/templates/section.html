@@ -1,15 +1,13 @@
 {% extends "base.html" %}
-{% from "macros.html" import shelf, localbar, askbox %}
+{% from "macros.html" import shelf, localbar, askbox, pagehead, entry %}
 {% block description %}{{ sec.lede }}{% endblock %}
 {% block main %}
-<section class="page-head">
-  <div class="wrap">
+{% call pagehead(sec.art) %}
     <h1>{{ sec.label }}</h1>
     <p class="lede">{{ sec.lede }}</p>
     {% if sec.note %}<p class="caution">{{ sec.note }}</p>{% endif %}
     {{ localbar(base) }}
-  </div>
-</section>
+{% endcall %}
 {% if sec.id == 'learn' %}
 <section class="band band-ask">
   <div class="wrap split">
@@ -28,7 +26,7 @@
 {% endif %}
 <section class="band">
   <div class="wrap">
-    {{ shelf(sec) }}
+    {{ shelf(sec, base) }}
     <p class="muted small">Something missing, or a link that no longer works? <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Tell us</a>.</p>
   </div>
 </section>

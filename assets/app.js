@@ -9,12 +9,80 @@
   var base = document.body.dataset.base || '';
   var getJSON = function (path) { return fetch(base + path).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
 
-  /* ---------- menu ---------- */
+  /* ---------- menu (the Menu button, and Rooms on the phone tab bar) ---------- */
   var mb = $('[data-menu]'), nav = $('#nav');
-  if (mb && nav) {
-    mb.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Close' : 'Menu';
+  function toggleMenu(force) {
+    var open = nav.classList.toggle('open', force);
+    if (mb) { mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Close' : 'Menu'; }
+    return open;
+  }
+  if (mb && nav) mb.addEventListener('click', function () { toggleMenu(); });
+  $$('[data-rooms]').forEach(function (b) {
+    b.addEventListener('click', function () { if (toggleMenu()) window.scrollTo({ top: 0 }); });
+  });
+
+  /* ---------- pictures that fail to load step aside ---------- */
+  document.addEventListener('error', function (e) {
+    var t = e.target; if (!t || t.tagName !== 'IMG') return;
+    var f = t.closest('figure'); if (f) f.classList.add('noimg'); else t.style.visibility = 'hidden';
+  }, true);
+
+  /* ---------- videos play in place; the player loads only on a tap ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.vid-poster[data-yt]'); if (!b || !b.dataset.yt) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.yt) + '?autoplay=1&rel=0';
+    f.title = b.getAttribute('aria-label') || 'Video';
+    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    f.allowFullscreen = true; f.loading = 'lazy';
+    b.replaceWith(f);
+  });
+
+  /* ---------- search over any page ---------- */
+  var so = $('#so'), soq = $('#soq'), sor = $('#sor'), sohint = $('#sohint'), index = null, lastFocus = null;
+  function soRender() {
+    var words = soq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    sor.textContent = '';
+    if (!words.length || !index) { sohint.hidden = false; sohint.textContent = 'Try marriage, rosary, jobs, or the name of a country.'; return; }
+    var hits = index.filter(function (r) { return words.every(function (w) { return r.q.indexOf(w) > -1; }); });
+    hits.sort(function (a, b) { return (b.n.indexOf(words[0]) > -1) - (a.n.indexOf(words[0]) > -1); });
+    sohint.hidden = hits.length > 0; if (!hits.length) sohint.textContent = 'Nothing matches. Try a broader word.';
+    hits.slice(0, 30).forEach(function (r) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = /^https?:/.test(r.u) ? r.u : base + r.u;
+      var m = document.createElement('span'); m.className = 'tile-m'; m.textContent = (r.name.replace(/^(The|A|An|St\.?|Saint)\s+/i, '').match(/[A-Za-z0-9]/) || ['+'])[0].toUpperCase();
+      var t = document.createElement('div'), b = document.createElement('b'), rm = document.createElement('span'), d = document.createElement('span');
+      b.textContent = r.name; rm.className = 'r'; rm.textContent = r.room; b.appendChild(rm); d.className = 'd'; d.textContent = r.desc;
+      t.appendChild(b); t.appendChild(d); a.appendChild(m); a.appendChild(t); li.appendChild(a); sor.appendChild(li);
+    });
+    if (hits.length > 30) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.className = 'so-all'; a.href = base + 'directory/?q=' + encodeURIComponent(soq.value.trim()); a.textContent = 'See all ' + hits.length + ' results';
+      li.appendChild(a); sor.appendChild(li);
+    }
+  }
+  function soOpen() {
+    if (!so) return; lastFocus = document.activeElement;
+    so.hidden = false; document.body.classList.add('so-open'); soq.focus();
+    if (!index) getJSON('assets/search.json').then(function (rows) {
+      index = (rows.length ? rows : []).map(function (r) {
+        return { name: r[0], desc: r[1], u: r[2], room: r[3], n: r[0].toLowerCase(), q: (r[0] + ' ' + r[1] + ' ' + r[3] + ' ' + r[4]).toLowerCase() };
+      });
+      soRender();
+    });
+  }
+  function soClose() { so.hidden = true; document.body.classList.remove('so-open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  if (so) {
+    $$('[data-search-open]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); soOpen(); }); });
+    $$('[data-so-close]').forEach(function (b) { b.addEventListener('click', soClose); });
+    so.addEventListener('click', function (e) { if (e.target === so) soClose(); });
+    soq.addEventListener('input', soRender);
+    soq.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { var first = $('a', sor); if (first) location.href = first.href; }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !so.hidden) soClose();
+      else if (e.key === '/' && so.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); soOpen(); }
     });
   }
 
@@ -44,6 +112,13 @@
         var a = document.createElement('a'); a.href = l[1]; a.textContent = l[0]; links.appendChild(a);
       });
       panel.appendChild(links);
+      var wrap = $('[data-near-wrap]');
+      if (wrap && c.p) {
+        var fig = document.createElement('figure'), im = document.createElement('img'), cap = document.createElement('figcaption'), cr = document.createElement('a');
+        fig.className = 'near-photo'; im.src = c.p; im.alt = c.pn; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer';
+        cap.textContent = c.pn + '. '; cr.href = base + 'credits/'; cr.textContent = 'Photo credit'; cap.appendChild(cr);
+        fig.appendChild(im); fig.appendChild(cap); wrap.insertBefore(fig, wrap.firstChild); wrap.classList.add('has-photo');
+      }
     }
     $$('[data-make-home]').forEach(function (b) {
       if (b.dataset.makeHome === cc) { b.textContent = 'This is set as your country'; b.disabled = true; }

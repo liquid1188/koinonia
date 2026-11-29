@@ -1,21 +1,19 @@
 {% extends "base.html" %}
-{% from "macros.html" import shelf, localbar %}
+{% from "macros.html" import shelf, localbar, pagehead, entry %}
 {% block description %}Catholic young adult groups, campus ministries, movements, events and lay organizations, with the Koinonia forum.{% endblock %}
 {% block main %}
-<section class="page-head">
-  <div class="wrap">
+{% call pagehead(sec.art) %}
     <h1>Gather</h1>
     <p class="lede">{{ sec.lede }}</p>
     <nav class="jump" aria-label="On this page">
       <a href="#listings">All {{ sec.count }} listings</a><a href="#forum">The forum</a>
     </nav>
     {{ localbar(base) }}
-  </div>
-</section>
+{% endcall %}
 
 <section class="band">
   <div class="wrap">
-    {{ shelf(sec) }}
+    {{ shelf(sec, base) }}
     <p class="muted small">Run a Catholic group that meets in person? <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Tell us about it</a> and we will add it.</p>
   </div>
 </section>

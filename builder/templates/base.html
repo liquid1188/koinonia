@@ -9,11 +9,16 @@
 <meta property="og:title" content="Koinonia, the Catholic home base">
 <meta property="og:description" content="{{ today.title }}. Everything Catholic in one place, sorted by what you need and where you are.">
 <meta property="og:type" content="website">
+{% if hero %}<meta property="og:image" content="{{ hero.src }}">{% endif %}
 <link rel="icon" href="{{ base }}assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ base }}assets/icon-180.png">
+<link rel="manifest" href="{{ base }}manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Koinonia">
+<link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ base }}assets/style.css?v=5">
+<link rel="stylesheet" href="{{ base }}assets/style.css?v=6">
 <style>:root{--lit:{{ today.hex }};--lit-tint:{{ today.tint }}}</style>
 <noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}</style></noscript>
 </head>
@@ -32,7 +37,7 @@
       <a href="{{ base }}{{ s.id }}/"{% if page == s.id %} aria-current="page"{% endif %}>{{ s.label }}</a>
       {% endfor %}
       <a href="{{ base }}near/"{% if page == 'near' %} aria-current="page"{% endif %}>Near you</a>
-      <a href="{{ base }}directory/"{% if page == 'directory' %} aria-current="page"{% endif %}>Search</a>
+      <a href="{{ base }}directory/" data-search-open{% if page == 'directory' %} aria-current="page"{% endif %}>Search</a>
     </nav>
   </div>
   <div class="litband" title="Liturgical colour of the day: {{ today.colour_name }}"></div>
@@ -53,6 +58,7 @@
       <a href="{{ base }}about/">About Koinonia</a>
       <a href="{{ base }}about/#standard">What we list, and what we do not</a>
       <a href="{{ base }}about/#sources">Sources and how this works</a>
+      <a href="{{ base }}credits/">Picture credits</a>
       <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Suggest something we are missing</a>
       <a href="{{ base }}read/feed.xml">RSS</a>
       <a href="#" class="desktop-toggle" data-desktop-toggle>View desktop version</a>
@@ -60,6 +66,25 @@
   </div>
   <p class="wrap colophon small muted">In illo uno unum. © {{ year }} Likoudis Legacy Foundation.</p>
 </footer>
+
+<nav class="tabbar" aria-label="Quick links">
+  <a href="{{ base }}"{% if not page %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6 9h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Today</a>
+  <button type="button" data-rooms><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Rooms</button>
+  <a href="{{ base }}near/"{% if page == 'near' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.500" r="2.300" fill="currentColor"/></svg>Near you</a>
+  <a href="{{ base }}directory/" data-search-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.500 15.500L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Search</a>
+</nav>
+
+<div class="so" id="so" hidden role="dialog" aria-modal="true" aria-label="Search Koinonia">
+  <div class="so-box">
+    <div class="so-top">
+      <label for="soq" class="sr-only">Search Koinonia</label>
+      <input id="soq" type="search" placeholder="Search for anything Catholic" autocomplete="off">
+      <button type="button" class="so-close" data-so-close>Close</button>
+    </div>
+    <p class="so-hint small muted" id="sohint">Try marriage, rosary, jobs, or the name of a country.</p>
+    <ul class="so-results" id="sor"></ul>
+  </div>
+</div>
 
 <div class="player" id="player" hidden>
   <div class="wrap player-in">
@@ -69,6 +94,6 @@
     <button class="player-close" id="playerClose" aria-label="Close player">×</button>
   </div>
 </div>
-<script src="{{ base }}assets/app.js?v=5" defer></script>
+<script src="{{ base }}assets/app.js?v=6" defer></script>
 </body>
 </html>
