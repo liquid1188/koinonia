@@ -1,72 +1,485 @@
 [
- {
-  "title": "Confessions",
-  "author": "St. Augustine",
-  "url": "https://www.newadvent.org/fathers/1101.htm"
- },
- {
-  "title": "The City of God",
-  "author": "St. Augustine",
-  "url": "https://www.newadvent.org/fathers/1201.htm"
- },
- {
-  "title": "The Rule of St. Benedict",
-  "author": "St. Benedict",
-  "url": "https://www.ccel.org/ccel/benedict/rule.html"
- },
- {
-  "title": "Summa Theologiae",
-  "author": "St. Thomas Aquinas",
-  "url": "https://www.newadvent.org/summa/"
- },
- {
-  "title": "The Little Flowers of St. Francis",
-  "author": "Brother Ugolino",
-  "url": "https://www.ccel.org/ccel/ugolino/flowers.html"
- },
- {
-  "title": "The Imitation of Christ",
-  "author": "Thomas à Kempis",
-  "url": "https://www.ccel.org/ccel/kempis/imitation.html"
- },
- {
-  "title": "The Interior Castle",
-  "author": "St. Teresa of Ávila",
-  "url": "https://www.ccel.org/ccel/teresa/castle2.html"
- },
- {
-  "title": "Dark Night of the Soul",
-  "author": "St. John of the Cross",
-  "url": "https://www.ccel.org/ccel/john_cross/dark_night.html"
- },
- {
-  "title": "Introduction to the Devout Life",
-  "author": "St. Francis de Sales",
-  "url": "https://www.ccel.org/ccel/desales/devout_life.html"
- },
- {
-  "title": "The Practice of the Presence of God",
-  "author": "Brother Lawrence",
-  "url": "https://www.ccel.org/ccel/lawrence/practice.html"
- },
- {
-  "title": "Apologia Pro Vita Sua",
-  "author": "St. John Henry Newman",
-  "url": "https://www.newmanreader.org/works/apologia65/index.html"
- },
- {
-  "title": "The Story of a Soul",
-  "author": "St. Thérèse of Lisieux",
-  "url": "https://www.ccel.org/ccel/therese/autobio.html"
- },
- {
-  "title": "Orthodoxy",
-  "author": "G. K. Chesterton",
-  "url": "https://www.ccel.org/ccel/chesterton/orthodoxy.html"
- },
- {
-  "title": "The Everlasting Man",
-  "author": "G. K. Chesterton",
-  "url": "https://www.ccel.org/ccel/chesterton/everlasting.html"
- }
+{
+"title": "Catholicism",
+"author": "Bishop Robert Barron",
+"url": "https://openlibrary.org/works/OL16239209W",
+"cover": "https://covers.openlibrary.org/b/id/11601373-M.jpg",
+"shelf": "Start here"
+},
+{
+"title": "Rome Sweet Home",
+"author": "Scott Hahn",
+"url": "https://openlibrary.org/works/OL82159W",
+"cover": "https://covers.openlibrary.org/b/id/698202-M.jpg",
+"shelf": "Start here"
+},
+{
+"title": "Why We're Catholic",
+"author": "Trent Horn",
+"url": "https://openlibrary.org/works/OL24319807W",
+"cover": "https://covers.openlibrary.org/b/id/10838214-M.jpg",
+"shelf": "Start here"
+},
+{
+"title": "Rediscover Catholicism",
+"author": "Matthew Kelly",
+"url": "https://openlibrary.org/works/OL41906649W",
+"cover": "https://covers.openlibrary.org/b/id/14909654-M.jpg",
+"shelf": "Start here"
+},
+{
+"title": "The Lamb's Supper",
+"author": "Scott Hahn",
+"url": "https://openlibrary.org/works/OL24276974W",
+"cover": "https://covers.openlibrary.org/b/id/10774649-M.jpg",
+"shelf": "Start here"
+},
+{
+"title": "Jesus of Nazareth",
+"author": "Joseph Ratzinger",
+"url": "https://openlibrary.org/works/OL21246944W",
+"cover": "https://covers.openlibrary.org/b/id/11658520-M.jpg",
+"shelf": "Start here"
+},
+{
+"title": "Catholic Christianity",
+"author": "Peter Kreeft",
+"url": "https://openlibrary.org/works/OL15829732W",
+"cover": "https://covers.openlibrary.org/b/id/6793930-M.jpg",
+"shelf": "Start here"
+},
+{
+"title": "Surprised by Truth 2",
+"author": "Patrick Madrid",
+"url": "https://openlibrary.org/works/OL5757847W",
+"cover": "https://covers.openlibrary.org/b/id/952967-M.jpg",
+"shelf": "Start here"
+},
+{
+"title": "Something Other Than God",
+"author": "Jennifer Fulwiler",
+"url": "https://openlibrary.org/works/OL21802469W",
+"cover": "https://covers.openlibrary.org/b/id/12480233-M.jpg",
+"shelf": "Start here"
+},
+{
+"title": "Jesus and the Jewish Roots of the Eucharist",
+"author": "Brant James Pitre",
+"url": "https://openlibrary.org/works/OL15587467W",
+"cover": "https://covers.openlibrary.org/b/id/7105685-M.jpg",
+"shelf": "Scripture and belief"
+},
+{
+"title": "The Case for Jesus",
+"author": "Brant Pitre",
+"url": "https://openlibrary.org/works/OL21119030W",
+"cover": "https://covers.openlibrary.org/b/id/15144842-M.jpg",
+"shelf": "Scripture and belief"
+},
+{
+"title": "A Biblical Walk Through the Mass",
+"author": "Edward Sri",
+"url": "https://openlibrary.org/works/OL17495158W",
+"cover": "https://covers.openlibrary.org/b/id/7692112-M.jpg",
+"shelf": "Scripture and belief"
+},
+{
+"title": "A Father Who Keeps His Promises",
+"author": "Scott Hahn",
+"url": "https://openlibrary.org/works/OL15004829W",
+"cover": "https://covers.openlibrary.org/b/id/691676-M.jpg",
+"shelf": "Scripture and belief"
+},
+{
+"title": "Hail, Holy Queen",
+"author": "Scott Hahn",
+"url": "https://openlibrary.org/works/OL82165W",
+"cover": "https://covers.openlibrary.org/b/id/242195-M.jpg",
+"shelf": "Scripture and belief"
+},
+{
+"title": "Handbook of Christian Apologetics",
+"author": "Peter Kreeft",
+"url": "https://openlibrary.org/works/OL540764W",
+"cover": "https://covers.openlibrary.org/b/id/633469-M.jpg",
+"shelf": "Scripture and belief"
+},
+{
+"title": "The Fourth Cup",
+"author": "Scott Hahn",
+"url": "https://openlibrary.org/works/OL20176629W",
+"cover": "https://covers.openlibrary.org/b/id/8823566-M.jpg",
+"shelf": "Scripture and belief"
+},
+{
+"title": "Theology for Beginners",
+"author": "Frank J. Sheed",
+"url": "https://openlibrary.org/works/OL3970137W",
+"cover": "https://covers.openlibrary.org/b/id/691645-M.jpg",
+"shelf": "Scripture and belief"
+},
+{
+"title": "The Spirit of the Liturgy",
+"author": "Joseph Ratzinger",
+"url": "https://openlibrary.org/works/OL15325384W",
+"cover": "https://covers.openlibrary.org/b/id/698404-M.jpg",
+"shelf": "Scripture and belief"
+},
+{
+"title": "Life of Christ",
+"author": "Fulton J. Sheen",
+"url": "https://openlibrary.org/works/OL111056W",
+"cover": "https://covers.openlibrary.org/b/id/238253-M.jpg",
+"shelf": "Scripture and belief"
+},
+{
+"title": "Walking with God",
+"author": "Jeff Cavins",
+"url": "https://openlibrary.org/works/OL25199370W",
+"cover": "https://covers.openlibrary.org/b/id/11980441-M.jpg",
+"shelf": "Scripture and belief"
+},
+{
+"title": "Searching for and Maintaining Peace",
+"author": "Jacques Philippe",
+"url": "https://openlibrary.org/works/OL9159541W",
+"cover": "https://covers.openlibrary.org/b/id/617523-M.jpg",
+"shelf": "Prayer and the inner life"
+},
+{
+"title": "Interior Freedom",
+"author": "Jacques Philippe",
+"url": "https://openlibrary.org/works/OL9159536W",
+"cover": "https://covers.openlibrary.org/b/id/1988744-M.jpg",
+"shelf": "Prayer and the inner life"
+},
+{
+"title": "Time for God",
+"author": "Jacques Philippe",
+"url": "https://openlibrary.org/works/OL29177222W",
+"cover": "https://covers.openlibrary.org/b/id/13758450-M.jpg",
+"shelf": "Prayer and the inner life"
+},
+{
+"title": "The Power of Silence",
+"author": "Robert Sarah",
+"url": "https://openlibrary.org/works/OL17833791W",
+"cover": "https://covers.openlibrary.org/b/id/8127386-M.jpg",
+"shelf": "Prayer and the inner life"
+},
+{
+"title": "He Leadeth Me",
+"author": "Walter J. Ciszek",
+"url": "https://openlibrary.org/works/OL3368454W",
+"cover": "https://covers.openlibrary.org/b/id/698238-M.jpg",
+"shelf": "Prayer and the inner life"
+},
+{
+"title": "The Return of the Prodigal Son",
+"author": "Henri J. M. Nouwen",
+"url": "https://openlibrary.org/works/OL1913415W",
+"cover": "https://covers.openlibrary.org/b/id/240748-M.jpg",
+"shelf": "Prayer and the inner life"
+},
+{
+"title": "Consecration to St. Joseph",
+"author": "Fr Donald Calloway",
+"url": "https://openlibrary.org/works/OL24141612W",
+"cover": "https://covers.openlibrary.org/b/id/10539126-M.jpg",
+"shelf": "Prayer and the inner life"
+},
+{
+"title": "Be Healed",
+"author": "Bob Schuchts",
+"url": "https://openlibrary.org/works/OL23328614W",
+"cover": "https://covers.openlibrary.org/b/id/14032680-M.jpg",
+"shelf": "Prayer and the inner life"
+},
+{
+"title": "Love and Responsibility",
+"author": "John Paul II",
+"url": "https://openlibrary.org/works/OL58918W",
+"cover": "https://covers.openlibrary.org/b/id/4609077-M.jpg",
+"shelf": "Love, family and work"
+},
+{
+"title": "Theology of the Body for Beginners",
+"author": "Christopher West",
+"url": "https://openlibrary.org/works/OL18180539W",
+"cover": "https://covers.openlibrary.org/b/id/960224-M.jpg",
+"shelf": "Love, family and work"
+},
+{
+"title": "Men, Women and the Mystery of Love",
+"author": "Edward Sri",
+"url": "https://openlibrary.org/works/OL8952213W",
+"cover": "https://covers.openlibrary.org/b/id/2671118-M.jpg",
+"shelf": "Love, family and work"
+},
+{
+"title": "Three to Get Married",
+"author": "Fulton J. Sheen",
+"url": "https://openlibrary.org/works/OL111054W",
+"cover": "https://covers.openlibrary.org/b/id/712879-M.jpg",
+"shelf": "Love, family and work"
+},
+{
+"title": "One Beautiful Dream",
+"author": "Jennifer Fulwiler",
+"url": "https://openlibrary.org/works/OL19748103W",
+"cover": "https://covers.openlibrary.org/b/id/9214714-M.jpg",
+"shelf": "Love, family and work"
+},
+{
+"title": "The Grace of Enough",
+"author": "Haley Stewart",
+"url": "https://openlibrary.org/works/OL20171044W",
+"cover": "https://covers.openlibrary.org/b/id/8817555-M.jpg",
+"shelf": "Love, family and work"
+},
+{
+"title": "The Catholic Table",
+"author": "Emily Stimpson Chapman",
+"url": "https://openlibrary.org/works/OL24574715W",
+"cover": "https://covers.openlibrary.org/b/id/11228361-M.jpg",
+"shelf": "Love, family and work"
+},
+{
+"title": "Emotional Virtue",
+"author": "Sarah Swafford",
+"url": "https://openlibrary.org/works/OL20099554W",
+"cover": "https://covers.openlibrary.org/b/id/8761791-M.jpg",
+"shelf": "Love, family and work"
+},
+{
+"title": "The Temperament God Gave You",
+"author": "Art Bennett",
+"url": "https://openlibrary.org/works/OL23934970W",
+"cover": "https://covers.openlibrary.org/b/id/961306-M.jpg",
+"shelf": "Love, family and work"
+},
+{
+"title": "The Seven Storey Mountain",
+"author": "Thomas Merton",
+"url": "https://openlibrary.org/works/OL461723W",
+"cover": "https://covers.openlibrary.org/b/id/116508-M.jpg",
+"shelf": "Lives"
+},
+{
+"title": "The Long Loneliness",
+"author": "Dorothy Day",
+"url": "https://openlibrary.org/works/OL81883W",
+"cover": "https://covers.openlibrary.org/b/id/32044-M.jpg",
+"shelf": "Lives"
+},
+{
+"title": "Witness to Hope",
+"author": "George Weigel",
+"url": "https://openlibrary.org/works/OL13307430W",
+"cover": "https://covers.openlibrary.org/b/id/7884170-M.jpg",
+"shelf": "Lives"
+},
+{
+"title": "Left to Tell",
+"author": "Immaculée Ilibagiza",
+"url": "https://openlibrary.org/works/OL25002492W",
+"cover": "https://covers.openlibrary.org/b/id/12378141-M.jpg",
+"shelf": "Lives"
+},
+{
+"title": "Come Be My Light",
+"author": "Mother Teresa",
+"url": "https://openlibrary.org/works/OL16630935W",
+"cover": "https://covers.openlibrary.org/b/id/243018-M.jpg",
+"shelf": "Lives"
+},
+{
+"title": "With God in Russia",
+"author": "Walter J. Ciszek",
+"url": "https://openlibrary.org/works/OL3368455W",
+"cover": "https://covers.openlibrary.org/b/id/698258-M.jpg",
+"shelf": "Lives"
+},
+{
+"title": "Treasure in Clay",
+"author": "Fulton J. Sheen",
+"url": "https://openlibrary.org/works/OL111043W",
+"cover": "https://covers.openlibrary.org/b/id/238304-M.jpg",
+"shelf": "Lives"
+},
+{
+"title": "My Sisters the Saints",
+"author": "Colleen Carroll Campbell",
+"url": "https://openlibrary.org/works/OL20669195W",
+"cover": "https://covers.openlibrary.org/b/id/9337414-M.jpg",
+"shelf": "Lives"
+},
+{
+"title": "The Story of a Soul",
+"author": "Saint Thérèse de Lisieux",
+"url": "https://openlibrary.org/works/OL20965683W",
+"cover": "https://covers.openlibrary.org/b/id/694403-M.jpg",
+"shelf": "Lives"
+},
+{
+"title": "The Fellowship of the Ring",
+"author": "J.R.R. Tolkien",
+"url": "https://openlibrary.org/works/OL27513W",
+"cover": "https://covers.openlibrary.org/b/id/14656497-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "The Hobbit",
+"author": "J.R.R. Tolkien",
+"url": "https://openlibrary.org/works/OL27482W",
+"cover": "https://covers.openlibrary.org/b/id/14627509-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "Brideshead Revisited",
+"author": "Evelyn Waugh",
+"url": "https://openlibrary.org/works/OL5721394W",
+"cover": "https://covers.openlibrary.org/b/id/2560441-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "The Power and the Glory",
+"author": "Graham Greene",
+"url": "https://openlibrary.org/works/OL106084W",
+"cover": "https://covers.openlibrary.org/b/id/4345363-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "A Good Man Is Hard to Find",
+"author": "Flannery O'Connor",
+"url": "https://openlibrary.org/works/OL65288W",
+"cover": "https://covers.openlibrary.org/b/id/11103903-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "Kristin Lavransdatter",
+"author": "Sigrid Undset",
+"url": "https://openlibrary.org/works/OL69210W",
+"cover": "https://covers.openlibrary.org/b/id/212758-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "Silence",
+"author": "Shūsaku Endō",
+"url": "https://openlibrary.org/works/OL20307791W",
+"cover": "https://covers.openlibrary.org/b/id/8967949-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "A Canticle for Leibowitz",
+"author": "Walter M. Miller Jr.",
+"url": "https://openlibrary.org/works/OL2626638W",
+"cover": "https://covers.openlibrary.org/b/id/10221348-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "Father Elijah",
+"author": "Michael D. O'Brien",
+"url": "https://openlibrary.org/works/OL8642869W",
+"cover": "https://covers.openlibrary.org/b/id/698334-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "The Innocence of Father Brown",
+"author": "Gilbert Keith Chesterton",
+"url": "https://openlibrary.org/works/OL76341W",
+"cover": "https://covers.openlibrary.org/b/id/94081-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "The Man Who Was Thursday",
+"author": "Gilbert Keith Chesterton",
+"url": "https://openlibrary.org/works/OL76487W",
+"cover": "https://covers.openlibrary.org/b/id/8242857-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "Lord of the World",
+"author": "Robert Hugh Benson",
+"url": "https://openlibrary.org/works/OL50103W",
+"cover": "https://covers.openlibrary.org/b/id/2114295-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "The Moviegoer",
+"author": "Walker Percy",
+"url": "https://openlibrary.org/works/OL38282W",
+"cover": "https://covers.openlibrary.org/b/id/291181-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "Death Comes for the Archbishop",
+"author": "Willa Cather",
+"url": "https://openlibrary.org/works/OL12832W",
+"cover": "https://covers.openlibrary.org/b/id/6833506-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "In This House of Brede",
+"author": "Rumer Godden",
+"url": "https://openlibrary.org/works/OL1825437W",
+"cover": "https://covers.openlibrary.org/b/id/631965-M.jpg",
+"shelf": "Fiction"
+},
+{
+"title": "Orthodoxy",
+"author": "Gilbert Keith Chesterton",
+"url": "https://openlibrary.org/works/OL76350W",
+"cover": "https://covers.openlibrary.org/b/id/13251246-M.jpg",
+"shelf": "Big ideas"
+},
+{
+"title": "The Everlasting Man",
+"author": "Gilbert Keith Chesterton",
+"url": "https://openlibrary.org/works/OL76474W",
+"cover": "https://covers.openlibrary.org/b/id/1258023-M.jpg",
+"shelf": "Big ideas"
+},
+{
+"title": "Crossing the Threshold of Hope",
+"author": "John Paul II",
+"url": "https://openlibrary.org/works/OL22709247W",
+"cover": "https://covers.openlibrary.org/b/id/10492786-M.jpg",
+"shelf": "Big ideas"
+},
+{
+"title": "The Name of God Is Mercy",
+"author": "Francis Pope",
+"url": "https://openlibrary.org/works/OL20710372W",
+"cover": "https://covers.openlibrary.org/b/id/9389206-M.jpg",
+"shelf": "Big ideas"
+},
+{
+"title": "Confessions",
+"author": "Augustine of Hippo",
+"url": "https://openlibrary.org/works/OL137872W",
+"cover": "https://covers.openlibrary.org/b/id/9022521-M.jpg",
+"shelf": "Big ideas"
+},
+{
+"title": "The Imitation of Christ",
+"author": "Thomas à Kempis",
+"url": "https://openlibrary.org/works/OL22785252W",
+"cover": "https://covers.openlibrary.org/b/id/11651211-M.jpg",
+"shelf": "Big ideas"
+},
+{
+"title": "Introduction to the Devout Life",
+"author": "Francis De Sales",
+"url": "https://openlibrary.org/works/OL21817902W",
+"cover": "https://covers.openlibrary.org/b/id/13517263-M.jpg",
+"shelf": "Big ideas"
+},
+{
+"title": "The Divine Comedy",
+"author": "Dante Alighieri",
+"url": "https://openlibrary.org/works/OL24388182W",
+"cover": "https://covers.openlibrary.org/b/id/10923386-M.jpg",
+"shelf": "Big ideas"
+}
 ]

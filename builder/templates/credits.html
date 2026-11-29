@@ -1,27 +1,21 @@
 {% extends "base.html" %}
-{% block description %}Credits for every painting and photograph on Koinonia.{% endblock %}
+{% block description %}Credits for the photographs and covers on Koinonia.{% endblock %}
 {% block main %}
 <section class="page-head">
   <div class="wrap narrow">
     <h1>Picture credits</h1>
-    <p class="lede">The paintings on Koinonia are in the public domain. The photographs are used under the free licences named beside them. All are loaded from Wikimedia Commons.</p>
+    <p class="lede">The photographs of cathedrals on the country pages are used under the free licences named beside them, and are loaded from Wikimedia Commons.</p>
   </div>
 </section>
 <section class="band">
   <div class="wrap narrow prose">
-    <h2>Paintings and maps</h2>
-    <ul class="credits">
-      {% for k, a in art.items() %}
-      <li><a href="{{ a.page }}">{{ a.caption }}</a>{% if not a.pd %}. Photo by {{ a.by }}, <a href="{{ a.licence_url }}">{{ a.licence }}</a>{% else %}. Public domain{% endif %}.</li>
-      {% endfor %}
-    </ul>
     <h2>Cathedrals and churches</h2>
     <ul class="credits">
       {% for country, a in photos %}
       <li>{{ country }}. <a href="{{ a.page }}">{{ a.name }}</a>. Photo by {{ a.by or 'a Wikimedia Commons contributor' }}, {% if a.licence_url %}<a href="{{ a.licence_url }}">{{ a.licence }}</a>{% else %}{{ a.licence }}{% endif %}.</li>
       {% endfor %}
     </ul>
-    <p>Podcast covers come from each show's own feed. Book covers on the shelf are drawn by Koinonia and are not the publishers' covers.</p>
+    <p>Podcast covers come from each show's own feed or its listing in Apple Podcasts. Book covers come from <a href="https://openlibrary.org/">Open Library</a>, and each book links to its page there.</p>
   </div>
 </section>
 {% endblock %}

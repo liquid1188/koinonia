@@ -2,7 +2,7 @@
 {% from "macros.html" import pagehead, entry %}
 {% block description %}The Catholic Church in {{ n_countries }} countries: bishops' conferences, {{ dioceses }} dioceses, universities and Catholic life near you.{% endblock %}
 {% block main %}
-{% call pagehead(art.near) %}
+{% call pagehead(none, 'near') %}
     <h1>Near you</h1>
     <p class="lede">The Church is one, and it is also local. Choose a country to see its bishops' conference, its dioceses, its universities and the Catholic life listed there.</p>
     <div class="near-current" data-near-current hidden>

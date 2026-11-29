@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% from "macros.html" import story, shelf, localbar, pagehead, entry %}
+{% from "macros.html" import story, shelf, localbar, bookcard, pagehead, entry %}
 {% block description %}New writing from Catholic Substacks, journals and news outlets, with the publishers and booksellers behind Catholic books.{% endblock %}
 {% block main %}
-{% call pagehead(sec.art) %}
+{% call pagehead(none, 'read') %}
     <h1>Read</h1>
     <p class="lede">{{ sec.lede }}</p>
     <nav class="jump" aria-label="On this page">
-      <a href="#latest-substacks">New on Substack</a><a href="#latest-journals">New in the journals</a><a href="#latest-news">Latest news</a><a href="#shelf">The shelf</a>
+      <a href="#latest-substacks">New on Substack</a><a href="#latest-journals">New in the journals</a><a href="#latest-news">Latest news</a><a href="#shelf">Books</a>
       <a href="#listings">All {{ sec.count }} listings</a>
     </nav>
     {{ localbar(base) }}
@@ -47,13 +47,8 @@
 
 <section class="band" id="shelf">
   <div class="wrap">
-    <div class="band-head"><h2>The shelf</h2></div>
-    <p class="lede shelf-lede">Fourteen classics of the Catholic tradition, each free to read online.</p>
-    <ul class="shelf-row shelf-full">
-      {% for b in books %}
-      <li><a class="book book-{{ loop.index0 % 6 }}" href="{{ b.url }}"><span class="book-title">{{ b.title }}</span><span class="book-author">{{ b.author }}</span></a></li>
-      {% endfor %}
-    </ul>
+    <div class="band-head"><h2>Books</h2><a class="more" href="{{ base }}read/books/">All {{ books | length }} books</a></div>
+    <ul class="row row-books">{% for b in shelves['Start here'] + shelves['Fiction'][:5] + shelves['Lives'][:4] %}{{ bookcard(b) }}{% endfor %}</ul>
   </div>
 </section>
 

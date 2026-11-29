@@ -39,6 +39,18 @@ TAXONOMY = json.loads((B / "data/taxonomy.json").read_text())
 WORLD = json.loads((B / "data/world.json").read_text())
 IMAGES = json.loads((B / "data/images.json").read_text())
 BOOKS = json.loads((B / "data/books.json").read_text())
+PODS = json.loads((B / "data/podcasts.json").read_text())
+PLACES = json.loads((B / "data/places.json").read_text())
+KINDS = [("cathedrals", "Cathedrals", "church"), ("basilicas", "Basilicas", "church"), ("shrines", "National shrines", "pray"), ("churches", "Churches", "church"),
+         ("universities", "Universities and colleges", "learn"), ("seminaries", "Seminaries", "learn"), ("schools", "Schools", "learn")]
+# one hue per room: the colour says where you are
+HUES = {"read": 255, "watch": 25, "listen": 300, "pray": 160, "learn": 80, "life": 350, "gather": 200, "serve": 50, "shop": 130, "church": 275, "near": 225, "guide": 185}
+COLLECTIONS = [("New to the faith", "A guide to becoming Catholic, and where to ask your questions.", "learn/becoming-catholic/", "guide"),
+               ("Getting married", "Preparation, natural family planning and help for couples.", "life/#marriage", "life"),
+               ("Raising a family", "Parenting, schools, and faith for children.", "life/#parenting", "learn"),
+               ("Find your people", "Young adult groups, campus ministry and movements.", "gather/", "gather"),
+               ("Books worth your time", "Popular authors, fiction and the long shelf.", "read/books/", "read"),
+               ("Give well", "Charities, missions and places to volunteer.", "serve/", "serve")]
 PEOPLE = B / "assets/people"  # a square portrait named <slug>.jpg shows on that creator's card
 FEED_GROUPS = ("substacks", "news", "journals", "podcasts", "videos")
 # country names that read wrongly without "the"
@@ -159,6 +171,10 @@ def build_sections(entries, feeds):
         if not p.get("hold") and p["name"].lower() not in names and p["name"] in sites:
             auto.append({"section": "listen", "cat": "podcasts", "name": p["name"], "url": sites[p["name"]], "cc": [],
                          "desc": f"{p['kind']}, with {p['host']}."})
+    for p in PODS:
+        if p["name"].lower() not in names and p["name"] not in sites:
+            auto.append({"section": "listen", "cat": "podcasts", "name": p["name"], "url": p["url"], "cc": [], "desc": f"{p['theme']}. By {p['by']}.",
+                         "art": p["art"], "theme": p["theme"]})
     for c in CHANNELS:
         auto.append({"section": "watch", "cat": "channels", "name": c["name"], "url": f"https://www.youtube.com/channel/{c['id']}",
                      "cc": c.get("cc", []), "desc": c["desc"]})
@@ -169,7 +185,7 @@ def build_sections(entries, feeds):
     for e in allent:
         e["places"] = ", ".join(country_name(c) for c in e["cc"])
         e["m"] = monogram(e["name"])
-        e["img"] = covers.get(e["name"], "") if e["cat"] == "podcasts" else ""
+        e["img"] = (e.get("art") or covers.get(e["name"], "")) if e["cat"] == "podcasts" else ""
         e["person"] = e["cat"] in ("channels", "substacks")
         e["photo"] = portrait(e["name"]) if e["person"] else ""
     sections = []
@@ -179,7 +195,7 @@ def build_sections(entries, feeds):
             es = [e for e in allent if e["section"] == t["id"] and e["cat"] == cid]
             # catalog order is kept, with the feed-backed sources first
             cats.append({"id": cid, "label": label, "entries": es})
-        sections.append({**t, "cats": cats, "count": sum(len(c["entries"]) for c in cats), "art": IMAGES["art"].get(t["id"])})
+        sections.append({**t, "cats": cats, "count": sum(len(c["entries"]) for c in cats), "hue": HUES[t["id"]]})
     known = {(t["id"], c[0]) for t in TAXONOMY for c in t["cats"]}
     for e in allent:
         if (e["section"], e["cat"]) not in known:
@@ -197,7 +213,10 @@ def build_countries(allent):
             if es:
                 groups.append({"label": t["label"], "id": t["id"], "entries": es})
         out[cc] = {**c, "cc": cc, "slug": cc.lower(), "groups": groups, "listed": len(local), "the": the(c["name"]),
-                   "photo": IMAGES["countries"].get(cc)}
+                   "photo": IMAGES["countries"].get(cc),
+                   "places": [{"id": k, "label": lab, "items": PLACES.get(k, {}).get(cc, [])} for k, lab, _ in KINDS if PLACES.get(k, {}).get(cc)]}
+    for c in out.values():
+        c["total"] = len(c["dioceses"]) + c["listed"] + sum(len(g["items"]) for g in c["places"])
     return dict(sorted(out.items(), key=lambda kv: kv[1]["name"]))
 
 
@@ -442,6 +461,16 @@ def build():
         e["m"] = monogram(e["source"])
     total = len(allent)
     dioceses = sum(len(c["dioceses"]) for c in countries.values())
+    kinds = [{"id": k, "label": lab, "room": room, "n": sum(len(v) for v in PLACES.get(k, {}).values()), "countries": len(PLACES.get(k, {}))}
+             for k, lab, room in KINDS if PLACES.get(k)]
+    n_places = sum(k["n"] for k in kinds)
+    shelves = {}
+    for b in BOOKS:
+        shelves.setdefault(b["shelf"], []).append(b)
+    themes = {}
+    for e in by_id["listen"]["cats"][0]["entries"]:
+        themes.setdefault(e.get("theme") or "Featured shows", []).append(e)
+    themes = dict(sorted(themes.items(), key=lambda kv: kv[0] != "Featured shows"))
 
     ctx = dict(
         today=today, week=liturgy[1:7], saint=saint, sections=sections, by_id=by_id, countries=countries,
@@ -451,7 +480,8 @@ def build():
         front_episodes=list(latest_by_show.values())[:5], shows=shows, forum=forum,
         videos=spread(feeds["videos"], 24), most_watched=most_watched, channels=CHANNELS,
         status=status, now=now, total=total, dioceses=dioceses, n_countries=len(countries),
-        world_fetched=WORLD.get("fetched", ""), art=IMAGES["art"], hero=IMAGES["art"].get(season_key), books=BOOKS,
+        world_fetched=WORLD.get("fetched", ""), art=IMAGES["art"], books=BOOKS, shelves=shelves, themes=themes, kinds=kinds, n_places=n_places,
+        everything=total + dioceses + n_places, hues=HUES, collections=COLLECTIONS, new_eps=list(latest_by_show.values())[:14],
         photos=sorted(((c["name"], c["photo"]) for c in countries.values() if c["photo"]), key=lambda x: x[0]),
         updated=now.astimezone(TZ).strftime("%-I:%M %p ET, %B %-d"), year=now.year,
         site_url=SITE_URL, ago=lambda iso: ago(iso, now), views=views, num=lambda n: f"{n:,}",
@@ -478,12 +508,17 @@ def build():
     render("about/index.html", "about.html", "about", "About")
     render("near/index.html", "near.html", "near", "Near you")
     render("credits/index.html", "credits.html", "about", "Picture credits")
+    render("read/books/index.html", "books.html", "read", "Books")
+    render("browse/index.html", "browse.html", "browse", "Browse everything")
+    for c in countries.values():
+        for g in c["places"]:
+            render(f"near/{c['slug']}/{g['id']}/index.html", "places.html", "near", f"{g['label']} in {c['the']}", c=c, g=g)
     for cc, c in countries.items():
         render(f"near/{c['slug']}/index.html", "country.html", "near", f"The Church in {c['the']}", c=c)
 
     # the not-found page can be served from any depth, so its links are absolute
     (ROOT / "404.html").write_text(env.get_template("404.html").render(**ctx, page="404", title="Page not found", base=SITE_URL + "/"))
-    paths = [""] + [f"{s['id']}/" for s in sections] + ["learn/becoming-catholic/", "ask/", "directory/", "near/", "about/", "credits/"] \
+    paths = [""] + [f"{s['id']}/" for s in sections] + ["learn/becoming-catholic/", "read/books/", "browse/", "ask/", "directory/", "near/", "about/", "credits/"] \
         + [f"near/{c['slug']}/" for c in countries.values()]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + "".join(f"<url><loc>{SITE_URL}/{x}</loc></url>" for x in paths) + "</urlset>")
@@ -509,7 +544,13 @@ def build():
     (ROOT / "assets/search.json").write_text(json.dumps(
         [[f"The Church in {c['the']}", f"{len(c['dioceses'])} dioceses, the bishops' conference and Catholic life.", f"near/{c['slug']}/", "Near you", c["name"]]
          for c in countries.values()]
-        + [[e["name"], e["desc"], e["url"], by_id[e["section"]]["label"], e["places"]] for e in allent], ensure_ascii=False, separators=(",", ":")))
+        + [[e["name"], e["desc"], e["url"], by_id[e["section"]]["label"], e["places"]] for e in allent]
+        + [[b["title"], f"By {b['author']}.", b["url"], "Books", ""] for b in BOOKS], ensure_ascii=False, separators=(",", ":")))
+    # the long tail of places loads only when someone searches
+    (ROOT / "assets/search-places.json").write_text(json.dumps(
+        [[n, lab, u, c["name"]] for c in countries.values() for k, lab, _ in KINDS for n, u in PLACES.get(k, {}).get(c["cc"], [])]
+        + [[d["name"], "Dioceses", d["url"] or f"near/{c['slug']}/#dioceses", c["name"]] for c in countries.values() for d in c["dioceses"]],
+        ensure_ascii=False, separators=(",", ":")))
     (ROOT / "manifest.webmanifest").write_text(json.dumps({
         "name": "Koinonia", "short_name": "Koinonia", "description": "Everything Catholic, in one place.", "start_url": "./", "scope": "./",
         "display": "standalone", "background_color": "#FFFFFF", "theme_color": "#211C2B",
@@ -517,7 +558,8 @@ def build():
                   {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
     (ROOT / "status.json").write_text(json.dumps({"built": now.isoformat(), "entries": total, "sources": status}, indent=1))
     ok = sum(1 for s in status if s["count"])
-    print(f"Built {len(sections) + 7 + len(countries)} pages: {total} catalog entries, {len(countries)} countries, "
+    print(f"Everything: {total + dioceses + n_places:,} ({total} curated, {dioceses} dioceses, {n_places} places)")
+    print(f"Built {len(sections) + 10 + len(countries)} pages: {total} catalog entries, {len(countries)} countries, "
           f"{dioceses} dioceses, {ok}/{len(status)} feeds with items, in {time.time() - t0:.1f}s")
 
 

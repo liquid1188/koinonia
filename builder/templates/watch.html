@@ -2,7 +2,7 @@
 {% from "macros.html" import shelf, localbar, video, vidtile, pagehead, entry %}
 {% block description %}{{ sec.lede }}{% endblock %}
 {% block main %}
-{% call pagehead(sec.art) %}
+{% call pagehead(none, 'watch') %}
     <h1>Watch</h1>
     <p class="lede">New videos from {{ channels | length }} Catholic channels, with streaming services, television and live Mass below. Each video opens on the channel that made it.</p>
     <nav class="jump" aria-label="On this page"><a href="#new">New this week</a><a href="#listings">All {{ sec.count }} listings</a></nav>

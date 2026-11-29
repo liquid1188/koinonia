@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "macros.html" import pagehead, icon %}
+{% block description %}The whole of Koinonia as one tree: every room, every category and every country, with counts.{% endblock %}
+{% block main %}
+{% call pagehead(none, 'browse') %}
+    <h1>Browse everything</h1>
+    <p class="lede">{{ num(everything) }} listings in one tree. Rooms hold categories, and places are sorted by country.</p>
+{% endcall %}
+<section class="band">
+  <div class="wrap">
+    <ul class="tree">
+      {% for s in sections %}
+      <li class="tree-room" style="--h:{{ s.hue }}">
+        <a class="tree-head" href="{{ base }}{{ s.id }}/"><span class="app-ic">{{ icon(s.id) }}</span><span class="tree-name">{{ s.label }}</span><span class="n">{{ s.count }}</span></a>
+        <ul>
+          {% for cat in s.cats if cat.entries %}<li><a href="{{ base }}{{ s.id }}/#{{ cat.id }}"><span>{{ cat.label }}</span><span class="n">{{ cat.entries | length }}</span></a></li>{% endfor %}
+          {% if s.id == 'read' %}<li><a href="{{ base }}read/books/"><span>Books</span><span class="n">{{ books | length }}</span></a></li>{% endif %}
+          {% for k in kinds if k.room == s.id %}<li><a href="{{ base }}near/"><span>{{ k.label }}, by country</span><span class="n">{{ num(k.n) }}</span></a></li>{% endfor %}
+          {% if s.id == 'church' %}<li><a href="{{ base }}near/"><span>Dioceses, by country</span><span class="n">{{ num(dioceses) }}</span></a></li>{% endif %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+<section class="band band-tint">
+  <div class="wrap">
+    <div class="band-head"><h2>By country</h2><a class="more" href="{{ base }}near/">Find a country</a></div>
+    <ul class="countries">
+      {% for cc, c in countries.items() %}
+      <li><a href="{{ base }}near/{{ c.slug }}/"><span class="c-name">{{ c.name }}</span><span class="c-count">{{ num(c.total) }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "macros.html" import pagehead %}
+{% block description %}{{ g['items'] | length }} {{ g.label | lower }} in {{ c.the }}.{% endblock %}
+{% block main %}
+{% call pagehead(none, 'near') %}
+    <p class="crumbs"><a href="{{ base }}near/">Near you</a><a href="{{ base }}near/{{ c.slug }}/">{{ c.name }}</a></p>
+    <h1>{{ g.label }} in {{ c.the }}</h1>
+    <p class="lede">{{ g['items'] | length }} listed.</p>
+{% endcall %}
+<section class="band">
+  <div class="wrap">
+    <ul class="plain-cols">
+      {% for n, u in g['items'] %}<li><a href="{{ u }}">{{ n }}</a></li>{% endfor %}
+    </ul>
+    <p class="muted small">This list comes from <a href="https://www.wikidata.org/">Wikidata</a>, an open database, and is incomplete in places. <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Tell us what is missing</a>.</p>
+  </div>
+</section>
+{% endblock %}

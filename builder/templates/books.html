@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "macros.html" import pagehead, bookcard, icon %}
+{% block description %}{{ books | length }} Catholic books worth reading, from popular authors to the great novels, sorted into shelves.{% endblock %}
+{% block main %}
+{% call pagehead(none, 'read') %}
+    <p class="crumbs"><a href="{{ base }}read/">Read</a></p>
+    <h1>Books</h1>
+    <p class="lede">{{ books | length }} books Catholics are reading, giving and arguing about, sorted into shelves. Tap a cover to find a copy to buy or borrow.</p>
+    <nav class="jump" aria-label="Shelves">{% for name in shelves %}<a href="#{{ name | lower | replace(' ', '-') | replace(',', '') }}">{{ name }}</a>{% endfor %}</nav>
+{% endcall %}
+{% for name, items in shelves.items() %}
+<section class="band{% if loop.index is even %} band-tint{% endif %}" id="{{ name | lower | replace(' ', '-') | replace(',', '') }}">
+  <div class="wrap">
+    <div class="band-head"><h2>{{ name }}</h2></div>
+    <ul class="grid-books">{% for b in items %}{{ bookcard(b) }}{% endfor %}</ul>
+  </div>
+</section>
+{% endfor %}
+<section class="band">
+  <div class="wrap">
+    <p class="muted small">Covers come from <a href="https://openlibrary.org/">Open Library</a>, and each book links to its page there. For shops and publishers, see <a href="{{ base }}read/#booksellers">booksellers</a> and <a href="{{ base }}read/#publishers">publishers</a>.</p>
+  </div>
+</section>
+{% endblock %}

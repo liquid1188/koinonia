@@ -2,7 +2,7 @@
 {% from "macros.html" import shelf, localbar, askbox, pagehead, entry %}
 {% block description %}{{ sec.lede }}{% endblock %}
 {% block main %}
-{% call pagehead(sec.art) %}
+{% call pagehead(none, sec.id) %}
     <h1>{{ sec.label }}</h1>
     <p class="lede">{{ sec.lede }}</p>
     {% if sec.note %}<p class="caution">{{ sec.note }}</p>{% endif %}

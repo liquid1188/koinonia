@@ -76,7 +76,19 @@
     $$('[data-search-open]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); soOpen(); }); });
     $$('[data-so-close]').forEach(function (b) { b.addEventListener('click', soClose); });
     so.addEventListener('click', function (e) { if (e.target === so) soClose(); });
-    soq.addEventListener('input', soRender);
+    var morePlaces = false;
+    soq.addEventListener('input', function () {
+      soRender();
+      if (!morePlaces && index && soq.value.trim().length >= 3) {
+        morePlaces = true;
+        getJSON('assets/search-places.json').then(function (rows) {
+          (rows.length ? rows : []).forEach(function (r) {
+            index.push({ name: r[0], desc: r[1] + ' in ' + r[3], u: r[2], room: r[1], n: r[0].toLowerCase(), q: (r[0] + ' ' + r[1] + ' ' + r[3]).toLowerCase() });
+          });
+          soRender();
+        });
+      }
+    });
     soq.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { var first = $('a', sor); if (first) location.href = first.href; }
     });

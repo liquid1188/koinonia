@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% from "macros.html" import episode, shelf, localbar, pagehead, entry %}
+{% from "macros.html" import episode, shelf, localbar, podcard, pagehead, entry %}
 {% block description %}The newest episodes from Catholic podcasts, playable on the page, with Catholic radio, sacred music and musicians.{% endblock %}
 {% block main %}
-{% call pagehead(sec.art) %}
+{% call pagehead(none, 'listen') %}
     <h1>Listen</h1>
     <p class="lede">The newest episodes from {{ shows | length }} Catholic podcasts, then radio, sacred music and musicians. Press play and keep scrolling. The player stays at the bottom of the screen.</p>
     <nav class="jump" aria-label="On this page">
-      <a href="#episodes">New episodes</a>
+      <a href="#episodes">New episodes</a><a href="#shows">All {{ sec.cats[0].entries | length }} shows</a>
       <a href="#listings">All {{ sec.count }} listings</a>
     </nav>
     {{ localbar(base) }}
@@ -28,9 +28,18 @@
     {% endfor %}
   </div>
 </section>
-<section class="band band-tint">
+<section class="band band-tint" id="shows">
   <div class="wrap">
-    {{ shelf(sec, base) }}
+    <div class="band-head"><h2>Shows</h2></div>
+    {% for theme, items in themes.items() %}
+    <h3 class="sub">{{ theme }} <span class="n">{{ items | length }}</span></h3>
+    <ul class="pods">{% for e in items %}{{ podcard(e) }}{% endfor %}</ul>
+    {% endfor %}
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    {{ shelf(sec, base, true, ['podcasts']) }}
   </div>
 </section>
 {% endblock %}

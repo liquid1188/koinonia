@@ -2,15 +2,15 @@
 {% from "macros.html" import pagehead, entry %}
 {% block description %}The Catholic Church in {{ c.the }}: the bishops' conference, {{ c.dioceses | length }} dioceses, universities and Catholic life.{% endblock %}
 {% block main %}
-{% call pagehead(c.photo or art.church) %}
-    <p class="rubric"><a href="{{ base }}near/">Near you</a></p>
+{% call pagehead(c.photo, '') %}
+    <p class="crumbs"><a href="{{ base }}near/">Near you</a></p>
     <h1>The Church in {{ c.the }}</h1>
-    <p class="lede">{{ c.dioceses | length }} dioceses{% if c.universities %}, {{ c.universities | length }} Catholic universit{{ 'y' if c.universities | length == 1 else 'ies' }}{% endif %}{% if c.listed %} and {{ c.listed }} listing{{ '' if c.listed == 1 else 's' }} from across Koinonia{% endif %}.</p>
+    <p class="lede">{{ num(c.total) }} listings: {{ c.dioceses | length }} dioceses{% for g in c.places %}, {{ g['items'] | length }} {{ g.label | lower }}{% endfor %}{% if c.listed %} and {{ c.listed }} more from across Koinonia{% endif %}.</p>
     <nav class="jump" aria-label="On this page">
       {% if c.conferences %}<a href="#bishops">Bishops</a>{% endif %}
       {% for g in c.groups %}<a href="#in-{{ g.id }}">{{ g.label }}</a>{% endfor %}
+      {% for g in c.places %}<a href="#{{ g.id }}">{{ g.label }}</a>{% endfor %}
       {% if c.dioceses %}<a href="#dioceses">Dioceses</a>{% endif %}
-      {% if c.universities %}<a href="#universities">Universities</a>{% endif %}
     </nav>
     <p class="small"><button type="button" class="linkish" data-make-home="{{ c.cc }}">Make this my country</button></p>
 {% endcall %}
@@ -36,6 +36,15 @@
       </ul>
     </section>
     {% endfor %}
+    {% for g in c.places %}
+    <section class="dir-cat" id="{{ g.id }}">
+      <h2>{{ g.label }} <span class="n">{{ g['items'] | length }}</span></h2>
+      <ul class="plain-cols">
+        {% for n, u in g['items'][:12] %}<li><a href="{{ u }}">{{ n }}</a></li>{% endfor %}
+      </ul>
+      {% if g['items'] | length > 12 %}<p><a class="btn btn-quiet" href="{{ base }}near/{{ c.slug }}/{{ g.id }}/">All {{ g['items'] | length }} {{ g.label | lower }}</a></p>{% endif %}
+    </section>
+    {% endfor %}
     {% if c.dioceses %}
     <section class="dir-cat" id="dioceses">
       <h2>Dioceses and eparchies</h2>
@@ -46,16 +55,7 @@
       </ul>
     </section>
     {% endif %}
-    {% if c.universities %}
-    <section class="dir-cat" id="universities">
-      <h2>Catholic universities</h2>
-      <ul class="plain-cols">
-        {% for u in c.universities %}
-        <li>{% if u.url %}<a href="{{ u.url }}">{{ u.name }}</a>{% else %}{{ u.name }}{% endif %}</li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endif %}
+
     <p class="muted small">Dioceses, conferences and universities come from <a href="https://www.wikidata.org/">Wikidata</a>, an open database, last drawn on {{ world_fetched[:10] }}. The list may be incomplete. <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">Tell us what is missing in {{ c.the }}</a>.</p>
   </div>
 </section>

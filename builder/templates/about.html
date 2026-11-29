@@ -9,7 +9,7 @@
 <section class="band">
   <div class="wrap narrow prose">
     <h2>What it is for</h2>
-    <p>Catholic life online is scattered across thousands of sites, apps, channels, groups and shops. Koinonia gathers them in one place. It opens on the liturgical day, then leads to ten rooms: Read, Watch, Listen, Pray, Learn, Life, Gather, Serve, Shop and Church. It lists {{ total }} places today, along with {{ dioceses }} dioceses in {{ n_countries }} countries.</p>
+    <p>Catholic life online is scattered across thousands of sites, apps, channels, groups and shops. Koinonia gathers them in one place. It opens on the liturgical day, then leads to ten rooms: Read, Watch, Listen, Pray, Learn, Life, Gather, Serve, Shop and Church. It lists {{ num(everything) }} people, places and things today, across {{ n_countries }} countries.</p>
     <p>It is not a social network and it is not a video platform. It does not publish its own opinion. Every story, episode, video and listing links to the people who made it.</p>
 
     <h2 id="standard">What we list, and what we do not</h2>
@@ -22,7 +22,7 @@
 
     <h2 id="sources">How it works</h2>
     <p>Every three hours a program reads the public feeds of {{ sources_count }} publications, {{ shows | length }} podcasts and {{ channels | length }} video channels, checks the Roman calendar for the coming week, and rebuilds these pages. If a source cannot be reached, its last good copy stays up. Lists of dioceses, bishops' conferences and universities come from <a href="https://www.wikidata.org/">Wikidata</a>, an open database, and have gaps in some countries. The daily calendar comes from the <a href="http://calapi.inadiutorium.cz/">Church Calendar API</a> and the saint of the day from Franciscan Media.</p>
-    <p>Paintings and photographs are loaded from Wikimedia Commons, and each one is credited on the <a href="{{ base }}credits/">picture credits</a> page. A video loads YouTube's player only when you tap it.</p>
+    <p>Photographs of cathedrals are loaded from Wikimedia Commons, and each one is credited on the <a href="{{ base }}credits/">picture credits</a> page. A video loads YouTube's player only when you tap it.</p>
     <p>No analytics or tracking scripts run here. The only things kept on your device are your country, your list of intentions and your place in a podcast.</p>
     <table class="status">
       <caption class="sr-only">Feeds and their status</caption>
