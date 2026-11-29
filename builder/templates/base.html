@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page %}{{ title }} | {% endif %}Koinonia, the Catholic home base</title>
 <meta name="description" content="{% block description %}Everything Catholic in one place: today's liturgy, writing, podcasts, video, books, prayer, help for every stage of life, and the Church near you in {{ n_countries }} countries.{% endblock %}">
-<meta name="theme-color" content="#FFFFFF">
+{% set bars = {'read': '#1B4FD8', 'watch': '#D81F3F', 'listen': '#6A2BD9', 'pray': '#0A7D6C', 'learn': '#B85705', 'life': '#C81E6B', 'gather': '#0B7DB8', 'serve': '#CC400C', 'shop': '#23803A', 'church': '#4530CF', 'near': '#1463CC'} %}
+<meta name="theme-color" content="{{ theme.base if not page else bars.get(page, '#2A33C9') }}">
 <meta property="og:title" content="Koinonia, the Catholic home base">
 <meta property="og:description" content="{{ today.title }}. Everything Catholic in one place, sorted by what you need and where you are.">
 <meta property="og:type" content="website">
@@ -17,11 +18,11 @@
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ base }}assets/style.css?v=8">
-<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}</style></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ base }}assets/style.css?v=9">
+<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}.at-top .masthead{position:absolute;left:0;right:0}</style></noscript>
 </head>
-<body class="page-{{ page or 'home' }}" data-base="{{ base }}" style="--h:{{ hues.get(page, 245) }}">
+<body class="page-{{ page or 'home' }} at-top{% if not page and theme.light %} hero-is-light{% endif %}" data-base="{{ base }}" data-r="{{ page if page in hues else 'home' }}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead-in">
@@ -69,18 +70,19 @@
   <p class="wrap colophon small muted">In illo uno unum. © {{ year }} Likoudis Legacy Foundation.</p>
 </footer>
 
-<nav class="tabbar" aria-label="Quick links">
+<nav class="tabbar" aria-label="Quick links"><div class="tabbar-in">
   <a href="{{ base }}"{% if not page %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6 9h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Today</a>
   <button type="button" data-rooms><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Rooms</button>
   <a href="{{ base }}near/"{% if page == 'near' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.500" r="2.300" fill="currentColor"/></svg>Near you</a>
   <a href="{{ base }}saved/"{% if page == 'saved' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 4h11v16l-5.500-3.800L6.500 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Saved</a>
   <a href="{{ base }}directory/" data-search-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.500 15.500L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Search</a>
-</nav>
+</div></nav>
 
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-label="Rooms">
+    <span class="sheet-grip" aria-hidden="true"></span>
     <p class="sheet-title">Rooms</p>
-    <div class="apps apps-mini">{% for s in sections %}<a class="app" href="{{ base }}{{ s.id }}/" style="--h:{{ s.hue }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span></a>{% endfor %}<a class="app" href="{{ base }}near/" style="--h:{{ hues.near }}"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span></a><a class="app" href="{{ base }}browse/" style="--h:245"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span></a></div>
+    <div class="dock dock-sheet">{% for s in sections %}<a class="app" href="{{ base }}{{ s.id }}/" data-r="{{ s.id }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span></a>{% endfor %}<a class="app" href="{{ base }}near/" data-r="near"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span></a><a class="app" href="{{ base }}browse/" data-r="browse"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span></a></div>
   </div>
 </div>
 
@@ -92,7 +94,7 @@
       <button type="button" class="so-close" data-so-close>Close</button>
     </div>
     <p class="so-hint small muted" id="sohint">Try marriage, rosary, jobs, or the name of a country.</p>
-    <div class="apps apps-mini" id="sorooms">{% for s in sections %}<a class="app" href="{{ base }}{{ s.id }}/" style="--h:{{ s.hue }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span></a>{% endfor %}<a class="app" href="{{ base }}near/" style="--h:{{ hues.near }}"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span></a><a class="app" href="{{ base }}browse/" style="--h:245"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span></a></div>
+    <div class="dock dock-sheet" id="sorooms">{% for s in sections %}<a class="app" href="{{ base }}{{ s.id }}/" data-r="{{ s.id }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span></a>{% endfor %}<a class="app" href="{{ base }}near/" data-r="near"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span></a><a class="app" href="{{ base }}browse/" data-r="browse"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span></a></div>
     <ul class="so-results" id="sor"></ul>
   </div>
 </div>
@@ -105,6 +107,6 @@
     <button class="player-close" id="playerClose" aria-label="Close player">×</button>
   </div>
 </div>
-<script src="{{ base }}assets/app.js?v=8" defer></script>
+<script src="{{ base }}assets/app.js?v=9" defer></script>
 </body>
 </html>

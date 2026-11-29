@@ -6,8 +6,9 @@
     <p class="lede">The link may be old, or the address may have a typo. Search for what you wanted, or start from one of the rooms.</p>
     <form class="find" action="{{ base }}directory/" method="get" role="search">
       <label class="sr-only" for="findq">Search Koinonia</label>
+      <svg class="find-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="findq" name="q" type="search" placeholder="Search for anything Catholic" autocomplete="off">
-      <button type="submit">Search</button>
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
   </div>
 </section>

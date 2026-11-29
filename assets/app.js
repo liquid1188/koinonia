@@ -28,7 +28,36 @@
   if (hb) {
     var hr = new Date().getHours();
     var pick = (hr >= 20 || hr < 4) ? ['Night Prayer', 'compline'] : hr < 11 ? ['Morning Prayer', 'lauds'] : hr < 16 ? ['Midday Prayer', 'sext'] : ['Evening Prayer', 'vespers'];
-    hb.textContent = pick[0]; hb.href = 'https://universalis.com/' + pick[1] + '.htm';
+    ($('[data-hours-label]', hb) || hb).textContent = pick[0]; hb.href = 'https://universalis.com/' + pick[1] + '.htm';
+  }
+  var greet = $('[data-greet]');
+  if (greet) { var gh = new Date().getHours(); greet.textContent = (gh < 5 ? 'Good evening' : gh < 12 ? 'Good morning' : gh < 18 ? 'Good afternoon' : 'Good evening') + '. '; }
+
+  /* ---------- the top bar is clear over the hero and solid once you scroll ---------- */
+  if (document.body.classList.contains('at-top')) {
+    var hero = $('.hero,.page-head'), ticking = false;
+    var setTop = function () { ticking = false; document.body.classList.toggle('at-top', window.scrollY < (hero ? hero.offsetHeight - 70 : 40)); };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(setTop); } }, { passive: true });
+    setTop();
+  }
+
+  /* ---------- shelves: arrows where there is a mouse ---------- */
+  if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    $$('.row').forEach(function (row) {
+      if (row.scrollWidth <= row.clientWidth + 8) return;
+      var head = row.previousElementSibling; if (!head || !head.classList.contains('band-head')) return;
+      var nav = document.createElement('div'); nav.className = 'row-nav';
+      var mk = function (dir, label, d) {
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', label);
+        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        b.addEventListener('click', function () { row.scrollBy({ left: dir * row.clientWidth * .8, behavior: 'smooth' }); });
+        nav.appendChild(b); return b;
+      };
+      var prev = mk(-1, 'Scroll back', 'M15 5l-7 7 7 7'), next = mk(1, 'Scroll on', 'M9 5l7 7-7 7');
+      var sync = function () { prev.disabled = row.scrollLeft < 8; next.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8; };
+      row.addEventListener('scroll', sync, { passive: true }); sync();
+      var more = head.querySelector('.more'); head.insertBefore(nav, more || null);
+    });
   }
 
   /* ---------- pictures that fail to load step aside ---------- */
@@ -88,6 +117,13 @@
   if (so) {
     $$('[data-search-open]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); soOpen(); }); });
     $$('[data-so-close]').forEach(function (b) { b.addEventListener('click', soClose); });
+    $$('[data-search-focus]').forEach(function (inp) {
+      inp.addEventListener('focus', function () { inp.blur(); soOpen(); });
+      var hints = (inp.dataset.hints || '').split('|').filter(Boolean), hi = 0;
+      if (hints.length > 1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) {
+        setInterval(function () { if (so.hidden) { hi = (hi + 1) % hints.length; inp.placeholder = hints[hi]; } }, 3200);
+      }
+    });
     so.addEventListener('click', function (e) { if (e.target === so) soClose(); });
     var morePlaces = false;
     soq.addEventListener('input', function () {
@@ -141,16 +177,19 @@
       p.textContent = c.d + (c.d === 1 ? ' diocese' : ' dioceses') + (c.e ? ' and ' + c.e + (c.e === 1 ? ' listing' : ' listings') + ' from ' + c.t + '.' : '.');
       panel.appendChild(p);
       var links = document.createElement('p'); links.className = 'near-links';
-      [['See the Church in ' + c.t, href], ['Find a Mass', 'https://www.masstimes.org/'], ['Change country', base + 'near/']].forEach(function (l) {
-        var a = document.createElement('a'); a.href = l[1]; a.textContent = l[0]; links.appendChild(a);
+      [['See the Church in ' + c.t, href, 'btn btn-hero'], ['Find a Mass', 'https://www.masstimes.org/', 'btn btn-glass'], ['Change country', base + 'near/', '']].forEach(function (l) {
+        var a = document.createElement('a'); a.href = l[1]; a.textContent = l[0]; if (l[2]) a.className = l[2]; links.appendChild(a);
       });
       panel.appendChild(links);
       var wrap = $('[data-near-wrap]');
       if (wrap && c.p) {
-        var fig = document.createElement('figure'), im = document.createElement('img'), cap = document.createElement('figcaption'), cr = document.createElement('a');
-        fig.className = 'near-photo'; im.src = c.p; im.alt = c.pn; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer';
-        cap.textContent = c.pn + '. '; cr.href = base + 'credits/'; cr.textContent = 'Photo credit'; cap.appendChild(cr);
-        fig.appendChild(im); fig.appendChild(cap); wrap.insertBefore(fig, wrap.firstChild); wrap.classList.add('has-photo');
+        var im = document.createElement('img'), cr = document.createElement('a');
+        im.className = 'near-img'; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer';
+        im.addEventListener('load', function () { wrap.classList.add('has-photo'); });
+        im.addEventListener('error', function () { im.remove(); cr.remove(); });
+        im.src = c.p;
+        cr.className = 'near-credit'; cr.href = base + 'credits/'; cr.textContent = c.pn + ', photo credit';
+        wrap.insertBefore(im, wrap.firstChild); wrap.appendChild(cr);
       }
     }
     $$('[data-make-home]').forEach(function (b) {

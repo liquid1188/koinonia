@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Browse everything | Koinonia, the Catholic home base</title>
 <meta name="description" content="The whole of Koinonia as one tree: every room, every category and every country, with counts.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#2A33C9">
 <meta property="og:title" content="Koinonia, the Catholic home base">
 <meta property="og:description" content="First Sunday of Advent. Everything Catholic in one place, sorted by what you need and where you are.">
 <meta property="og:type" content="website">
@@ -16,11 +16,11 @@
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=8">
-<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}</style></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}.at-top .masthead{position:absolute;left:0;right:0}</style></noscript>
 </head>
-<body class="page-browse" data-base="../" style="--h:245">
+<body class="page-browse at-top" data-base="../" data-r="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead-in">
@@ -51,8 +51,11 @@
 </header>
 
 <main id="main">
-<section class="page-head">
-  <div class="wrap page-head-in">
+<section class="page-head" data-r="browse">
+<span class="head-deco" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 6h16M4 12h10M4 18h13"/>
+</svg>
+</span>  <div class="wrap page-head-in">
     <div class="page-head-text"><span class="head-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 6h16M4 12h10M4 18h13"/>
 </svg>
@@ -64,7 +67,7 @@
 <section class="band">
   <div class="wrap">
     <ul class="tree">
-      <li class="tree-room" style="--h:255">
+      <li class="tree-room" data-r="read">
         <a class="tree-head" href="../read/"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 5.5c2.500-1 5.500-1 8 .5 2.500-1.500 5.500-1.500 8-.5v13c-2.500-1-5.500-1-8 .5-2.500-1.500-5.500-1.500-8-.5zM12 6v13"/>
 </svg>
@@ -72,7 +75,7 @@
         <ul>
 <li><a href="../read/#news"><span>News</span><span class="n">42</span></a></li><li><a href="../read/#magazines"><span>Magazines and journals</span><span class="n">15</span></a></li><li><a href="../read/#substacks"><span>Substacks</span><span class="n">11</span></a></li><li><a href="../read/#publishers"><span>Publishers</span><span class="n">41</span></a></li><li><a href="../read/#booksellers"><span>Booksellers</span><span class="n">16</span></a></li><li><a href="../read/#bible"><span>The Bible</span><span class="n">5</span></a></li><li><a href="../read/books/"><span>Books</span><span class="n">168</span></a></li>        </ul>
       </li>
-      <li class="tree-room" style="--h:25">
+      <li class="tree-room" data-r="watch">
         <a class="tree-head" href="../watch/"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.200 9.300v5.400l4.600-2.700z"/>
 </svg>
@@ -80,7 +83,7 @@
         <ul>
 <li><a href="../watch/#channels"><span>Video channels</span><span class="n">23</span></a></li><li><a href="../watch/#streaming"><span>Streaming and film</span><span class="n">5</span></a></li><li><a href="../watch/#tv"><span>Television</span><span class="n">7</span></a></li><li><a href="../watch/#live"><span>Live Mass</span><span class="n">3</span></a></li>        </ul>
       </li>
-      <li class="tree-room" style="--h:300">
+      <li class="tree-room" data-r="listen">
         <a class="tree-head" href="../listen/"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 14.500v-2.500a8 8 0 0 1 16 0v2.500"/><rect x="3" y="14" width="4.500" height="6" rx="1.500"/><rect x="16.500" y="14" width="4.500" height="6" rx="1.500"/>
 </svg>
@@ -88,7 +91,7 @@
         <ul>
 <li><a href="../listen/#podcasts"><span>Podcasts</span><span class="n">70</span></a></li><li><a href="../listen/#radio"><span>Radio</span><span class="n">17</span></a></li><li><a href="../listen/#sacred-music"><span>Sacred music</span><span class="n">11</span></a></li><li><a href="../listen/#music"><span>Catholic musicians</span><span class="n">6</span></a></li>        </ul>
       </li>
-      <li class="tree-room" style="--h:160">
+      <li class="tree-room" data-r="pray">
         <a class="tree-head" href="../pray/"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3c2.600 3 4 5.200 4 7.600a4 4 0 0 1-8 0C8 8.200 9.400 6 12 3z"/><path d="M12 14.600V21M8.500 21h7"/>
 </svg>
@@ -96,7 +99,7 @@
         <ul>
 <li><a href="../pray/#apps"><span>Prayer apps</span><span class="n">8</span></a></li><li><a href="../pray/#hours"><span>Liturgy of the Hours</span><span class="n">5</span></a></li><li><a href="../pray/#devotions"><span>Rosary and devotions</span><span class="n">8</span></a></li><li><a href="../pray/#retreats"><span>Retreats and spiritual direction</span><span class="n">6</span></a></li><li><a href="../pray/#shrines"><span>Shrines and pilgrimage</span><span class="n">24</span></a></li><li><a href="../near/"><span>National shrines, by country</span><span class="n">92</span></a></li>        </ul>
       </li>
-      <li class="tree-room" style="--h:80">
+      <li class="tree-room" data-r="learn">
         <a class="tree-head" href="../learn/"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M3 9.500 12 5l9 4.500-9 4.500z"/><path d="M7 11.700V16c1.400 1.300 3.100 2 5 2s3.600-.700 5-2v-4.300M21 9.500V15"/>
 </svg>
@@ -104,7 +107,7 @@
         <ul>
 <li><a href="../learn/#becoming"><span>Becoming Catholic</span><span class="n">10</span></a></li><li><a href="../learn/#catechesis"><span>Catechesis and courses</span><span class="n">14</span></a></li><li><a href="../learn/#apologetics"><span>Apologetics</span><span class="n">6</span></a></li><li><a href="../learn/#documents"><span>Church documents and reference</span><span class="n">8</span></a></li><li><a href="../learn/#universities"><span>Universities</span><span class="n">14</span></a></li><li><a href="../learn/#newman"><span>Newman Guide colleges</span><span class="n">23</span></a></li><li><a href="../learn/#institutes"><span>Institutes and study centers</span><span class="n">6</span></a></li><li><a href="../learn/#schools"><span>Schools and homeschooling</span><span class="n">11</span></a></li><li><a href="../learn/#youth"><span>Children and youth</span><span class="n">17</span></a></li><li><a href="../learn/#arts"><span>Art, architecture and culture</span><span class="n">4</span></a></li><li><a href="../near/"><span>Universities and colleges, by country</span><span class="n">209</span></a></li><li><a href="../near/"><span>Seminaries, by country</span><span class="n">407</span></a></li><li><a href="../near/"><span>Schools, by country</span><span class="n">1,342</span></a></li>        </ul>
       </li>
-      <li class="tree-room" style="--h:350">
+      <li class="tree-room" data-r="life">
         <a class="tree-head" href="../life/"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 20s-7.500-4.400-7.500-9.800A4.200 4.200 0 0 1 12 7.700a4.200 4.200 0 0 1 7.500 2.500C19.500 15.600 12 20 12 20z"/>
 </svg>
@@ -112,7 +115,7 @@
         <ul>
 <li><a href="../life/#dating"><span>Dating</span><span class="n">5</span></a></li><li><a href="../life/#marriage"><span>Engagement and marriage</span><span class="n">9</span></a></li><li><a href="../life/#nfp"><span>Sexuality and natural family planning</span><span class="n">12</span></a></li><li><a href="../life/#pregnancy"><span>Pregnancy and loss</span><span class="n">11</span></a></li><li><a href="../life/#parenting"><span>Parenting and family life</span><span class="n">4</span></a></li><li><a href="../life/#vocations"><span>Vocations</span><span class="n">7</span></a></li><li><a href="../life/#men"><span>Men</span><span class="n">3</span></a></li><li><a href="../life/#women"><span>Women</span><span class="n">8</span></a></li><li><a href="../life/#health"><span>Health and counseling</span><span class="n">13</span></a></li><li><a href="../life/#work"><span>Work and money</span><span class="n">10</span></a></li><li><a href="../life/#jobs"><span>Jobs</span><span class="n">5</span></a></li><li><a href="../life/#home"><span>Home and table</span><span class="n">5</span></a></li><li><a href="../life/#grief"><span>Grief and funerals</span><span class="n">2</span></a></li>        </ul>
       </li>
-      <li class="tree-room" style="--h:200">
+      <li class="tree-room" data-r="gather">
         <a class="tree-head" href="../gather/"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="9" cy="8.500" r="3"/><path d="M3.500 19.500a5.500 5.500 0 0 1 11 0"/><path d="M15.500 5.800a3 3 0 0 1 0 5.400M17.500 14.300a5 5 0 0 1 3 4.700"/>
 </svg>
@@ -120,7 +123,7 @@
         <ul>
 <li><a href="../gather/#young-adults"><span>Young adults</span><span class="n">17</span></a></li><li><a href="../gather/#campus"><span>Campus ministry</span><span class="n">5</span></a></li><li><a href="../gather/#movements"><span>Movements and communities</span><span class="n">14</span></a></li><li><a href="../gather/#events"><span>Conferences and events</span><span class="n">3</span></a></li><li><a href="../gather/#fraternal"><span>Fraternal and lay organizations</span><span class="n">7</span></a></li>        </ul>
       </li>
-      <li class="tree-room" style="--h:50">
+      <li class="tree-room" data-r="serve">
         <a class="tree-head" href="../serve/"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/>
 </svg>
@@ -128,7 +131,7 @@
         <ul>
 <li><a href="../serve/#charity"><span>Charity and relief</span><span class="n">21</span></a></li><li><a href="../serve/#missions"><span>Missions and evangelization</span><span class="n">8</span></a></li><li><a href="../serve/#parish"><span>Parish renewal</span><span class="n">3</span></a></li><li><a href="../serve/#prolife"><span>Life and human dignity</span><span class="n">5</span></a></li><li><a href="../serve/#volunteer"><span>Volunteer</span><span class="n">2</span></a></li><li><a href="../serve/#public"><span>Public life and social teaching</span><span class="n">8</span></a></li>        </ul>
       </li>
-      <li class="tree-room" style="--h:130">
+      <li class="tree-room" data-r="shop">
         <a class="tree-head" href="../shop/"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M5.500 8.500h13l1 11.500h-15z"/><path d="M9 8.500a3 3 0 0 1 6 0"/>
 </svg>
@@ -136,7 +139,7 @@
         <ul>
 <li><a href="../shop/#gifts"><span>Gifts and sacramentals</span><span class="n">9</span></a></li><li><a href="../shop/#art"><span>Art and prints</span><span class="n">3</span></a></li><li><a href="../shop/#clothing"><span>Clothing</span><span class="n">4</span></a></li><li><a href="../shop/#food"><span>Monastery food and drink</span><span class="n">6</span></a></li><li><a href="../shop/#kids"><span>For children</span><span class="n">2</span></a></li><li><a href="../shop/#liturgical"><span>Liturgical goods</span><span class="n">2</span></a></li>        </ul>
       </li>
-      <li class="tree-room" style="--h:275">
+      <li class="tree-room" data-r="church">
         <a class="tree-head" href="../church/"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3v4M10.300 4.700h3.400M6 21V11.500L12 7l6 4.500V21M3.500 21h17"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>
 </svg>
@@ -366,51 +369,52 @@
   <p class="wrap colophon small muted">In illo uno unum. © 2026 Likoudis Legacy Foundation.</p>
 </footer>
 
-<nav class="tabbar" aria-label="Quick links">
+<nav class="tabbar" aria-label="Quick links"><div class="tabbar-in">
   <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6 9h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Today</a>
   <button type="button" data-rooms><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Rooms</button>
   <a href="../near/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.500" r="2.300" fill="currentColor"/></svg>Near you</a>
   <a href="../saved/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 4h11v16l-5.500-3.800L6.500 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Saved</a>
   <a href="../directory/" data-search-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.500 15.500L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Search</a>
-</nav>
+</div></nav>
 
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-label="Rooms">
+    <span class="sheet-grip" aria-hidden="true"></span>
     <p class="sheet-title">Rooms</p>
-    <div class="apps apps-mini"><a class="app" href="../read/" style="--h:255"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <div class="dock dock-sheet"><a class="app" href="../read/" data-r="read"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 5.5c2.500-1 5.500-1 8 .5 2.500-1.500 5.500-1.500 8-.5v13c-2.500-1-5.500-1-8 .5-2.500-1.500-5.500-1.500-8-.5zM12 6v13"/>
 </svg>
-</span><span class="app-name">Read</span></a><a class="app" href="../watch/" style="--h:25"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Read</span></a><a class="app" href="../watch/" data-r="watch"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.200 9.300v5.400l4.600-2.700z"/>
 </svg>
-</span><span class="app-name">Watch</span></a><a class="app" href="../listen/" style="--h:300"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Watch</span></a><a class="app" href="../listen/" data-r="listen"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 14.500v-2.500a8 8 0 0 1 16 0v2.500"/><rect x="3" y="14" width="4.500" height="6" rx="1.500"/><rect x="16.500" y="14" width="4.500" height="6" rx="1.500"/>
 </svg>
-</span><span class="app-name">Listen</span></a><a class="app" href="../pray/" style="--h:160"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Listen</span></a><a class="app" href="../pray/" data-r="pray"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3c2.600 3 4 5.200 4 7.600a4 4 0 0 1-8 0C8 8.200 9.400 6 12 3z"/><path d="M12 14.600V21M8.500 21h7"/>
 </svg>
-</span><span class="app-name">Pray</span></a><a class="app" href="../learn/" style="--h:80"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Pray</span></a><a class="app" href="../learn/" data-r="learn"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M3 9.500 12 5l9 4.500-9 4.500z"/><path d="M7 11.700V16c1.400 1.300 3.100 2 5 2s3.600-.700 5-2v-4.300M21 9.500V15"/>
 </svg>
-</span><span class="app-name">Learn</span></a><a class="app" href="../life/" style="--h:350"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Learn</span></a><a class="app" href="../life/" data-r="life"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 20s-7.500-4.400-7.500-9.800A4.200 4.200 0 0 1 12 7.700a4.200 4.200 0 0 1 7.500 2.500C19.500 15.600 12 20 12 20z"/>
 </svg>
-</span><span class="app-name">Life</span></a><a class="app" href="../gather/" style="--h:200"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Life</span></a><a class="app" href="../gather/" data-r="gather"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="9" cy="8.500" r="3"/><path d="M3.500 19.500a5.500 5.500 0 0 1 11 0"/><path d="M15.500 5.800a3 3 0 0 1 0 5.400M17.500 14.300a5 5 0 0 1 3 4.700"/>
 </svg>
-</span><span class="app-name">Gather</span></a><a class="app" href="../serve/" style="--h:50"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Gather</span></a><a class="app" href="../serve/" data-r="serve"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/>
 </svg>
-</span><span class="app-name">Serve</span></a><a class="app" href="../shop/" style="--h:130"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Serve</span></a><a class="app" href="../shop/" data-r="shop"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M5.500 8.500h13l1 11.500h-15z"/><path d="M9 8.500a3 3 0 0 1 6 0"/>
 </svg>
-</span><span class="app-name">Shop</span></a><a class="app" href="../church/" style="--h:275"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Shop</span></a><a class="app" href="../church/" data-r="church"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3v4M10.300 4.700h3.400M6 21V11.500L12 7l6 4.500V21M3.500 21h17"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>
 </svg>
-</span><span class="app-name">Church</span></a><a class="app" href="../near/" style="--h:225"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Church</span></a><a class="app" href="../near/" data-r="near"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/>
 </svg>
-</span><span class="app-name">Near you</span></a><a class="app" href="../browse/" style="--h:245"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Near you</span></a><a class="app" href="../browse/" data-r="browse"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 6h16M4 12h10M4 18h13"/>
 </svg>
 </span><span class="app-name">Browse</span></a></div>
@@ -425,40 +429,40 @@
       <button type="button" class="so-close" data-so-close>Close</button>
     </div>
     <p class="so-hint small muted" id="sohint">Try marriage, rosary, jobs, or the name of a country.</p>
-    <div class="apps apps-mini" id="sorooms"><a class="app" href="../read/" style="--h:255"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <div class="dock dock-sheet" id="sorooms"><a class="app" href="../read/" data-r="read"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 5.5c2.500-1 5.500-1 8 .5 2.500-1.500 5.500-1.500 8-.5v13c-2.500-1-5.500-1-8 .5-2.500-1.500-5.500-1.500-8-.5zM12 6v13"/>
 </svg>
-</span><span class="app-name">Read</span></a><a class="app" href="../watch/" style="--h:25"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Read</span></a><a class="app" href="../watch/" data-r="watch"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.200 9.300v5.400l4.600-2.700z"/>
 </svg>
-</span><span class="app-name">Watch</span></a><a class="app" href="../listen/" style="--h:300"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Watch</span></a><a class="app" href="../listen/" data-r="listen"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 14.500v-2.500a8 8 0 0 1 16 0v2.500"/><rect x="3" y="14" width="4.500" height="6" rx="1.500"/><rect x="16.500" y="14" width="4.500" height="6" rx="1.500"/>
 </svg>
-</span><span class="app-name">Listen</span></a><a class="app" href="../pray/" style="--h:160"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Listen</span></a><a class="app" href="../pray/" data-r="pray"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3c2.600 3 4 5.200 4 7.600a4 4 0 0 1-8 0C8 8.200 9.400 6 12 3z"/><path d="M12 14.600V21M8.500 21h7"/>
 </svg>
-</span><span class="app-name">Pray</span></a><a class="app" href="../learn/" style="--h:80"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Pray</span></a><a class="app" href="../learn/" data-r="learn"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M3 9.500 12 5l9 4.500-9 4.500z"/><path d="M7 11.700V16c1.400 1.300 3.100 2 5 2s3.600-.700 5-2v-4.300M21 9.500V15"/>
 </svg>
-</span><span class="app-name">Learn</span></a><a class="app" href="../life/" style="--h:350"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Learn</span></a><a class="app" href="../life/" data-r="life"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 20s-7.500-4.400-7.500-9.800A4.200 4.200 0 0 1 12 7.700a4.200 4.200 0 0 1 7.500 2.500C19.500 15.600 12 20 12 20z"/>
 </svg>
-</span><span class="app-name">Life</span></a><a class="app" href="../gather/" style="--h:200"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Life</span></a><a class="app" href="../gather/" data-r="gather"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="9" cy="8.500" r="3"/><path d="M3.500 19.500a5.500 5.500 0 0 1 11 0"/><path d="M15.500 5.800a3 3 0 0 1 0 5.400M17.500 14.300a5 5 0 0 1 3 4.700"/>
 </svg>
-</span><span class="app-name">Gather</span></a><a class="app" href="../serve/" style="--h:50"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Gather</span></a><a class="app" href="../serve/" data-r="serve"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/>
 </svg>
-</span><span class="app-name">Serve</span></a><a class="app" href="../shop/" style="--h:130"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Serve</span></a><a class="app" href="../shop/" data-r="shop"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M5.500 8.500h13l1 11.500h-15z"/><path d="M9 8.500a3 3 0 0 1 6 0"/>
 </svg>
-</span><span class="app-name">Shop</span></a><a class="app" href="../church/" style="--h:275"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Shop</span></a><a class="app" href="../church/" data-r="church"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3v4M10.300 4.700h3.400M6 21V11.500L12 7l6 4.500V21M3.500 21h17"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>
 </svg>
-</span><span class="app-name">Church</span></a><a class="app" href="../near/" style="--h:225"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Church</span></a><a class="app" href="../near/" data-r="near"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/>
 </svg>
-</span><span class="app-name">Near you</span></a><a class="app" href="../browse/" style="--h:245"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</span><span class="app-name">Near you</span></a><a class="app" href="../browse/" data-r="browse"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 6h16M4 12h10M4 18h13"/>
 </svg>
 </span><span class="app-name">Browse</span></a></div>
@@ -474,6 +478,6 @@
     <button class="player-close" id="playerClose" aria-label="Close player">×</button>
   </div>
 </div>
-<script src="../assets/app.js?v=8" defer></script>
+<script src="../assets/app.js?v=9" defer></script>
 </body>
 </html>

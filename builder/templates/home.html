@@ -1,47 +1,90 @@
 {% extends "base.html" %}
 {% from "macros.html" import icon, story, vidtile, bookcard, epcard, podcard %}
 {% block main %}
-<section class="hero">
+{# The top of the page wears the colour of the liturgical day. #}
+<section class="hero{% if theme.light %} hero-light{% endif %}" style="--hb:{{ theme.base }};--g1:{{ theme.g1 }};--g2:{{ theme.g2 }};--g3:{{ theme.g3 }}">
+  <div class="hero-sky" aria-hidden="true">
+    <i class="glow glow-1"></i><i class="glow glow-2"></i><i class="glow glow-3"></i>
+    <svg class="hero-mark" viewBox="0 0 48 48"><circle cx="24" cy="13.5" r="12"/><circle cx="34.5" cy="24" r="12"/><circle cx="24" cy="34.5" r="12"/><circle cx="13.5" cy="24" r="12"/></svg>
+  </div>
   <div class="wrap hero-in">
-    <article class="day" style="--day:{{ today.hex }}">
-      <span class="day-mark"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor" fill-opacity=".58"><circle cx="24" cy="13.500" r="12"/><circle cx="34.500" cy="24" r="12"/><circle cx="24" cy="34.500" r="12"/><circle cx="13.500" cy="24" r="12"/></g></svg></span>
-      <p class="day-date">{{ today.pretty }}</p>
-      <h1 class="day-title">{{ today.title }}</h1>
-      {% if today.also %}<p class="day-also">Also {{ today.also | join(', ') }}</p>{% endif %}
-      {% if saint %}<p class="day-also">Saint of the day: <a href="{{ saint.link }}">{{ saint.name }}</a></p>{% endif %}
-      <p class="day-meta"><span class="chip"><span class="dot"></span>{{ today.colour_name }}{% if today.season %}, {{ today.season }}{% endif %}</span>{% if week %}<span class="chip">Tomorrow: {{ week[0].title }}</span>{% endif %}</p>
-      <div class="day-actions">
-        <a class="btn" href="{{ today.readings }}">Mass readings</a>
-        <a class="btn btn-quiet" href="https://universalis.com/" data-hours>Liturgy of the Hours</a>
-        <a class="btn btn-quiet" href="{{ base }}pray/">Pray</a>
-      </div>
-    </article>
-    <a class="feature-card" href="{{ base }}learn/becoming-catholic/" style="--h:{{ hues.guide }}">
-      <span class="fc-ic">{{ icon('guide') }}</span>
-      <span class="fc-kicker">Guide</span>
-      <span class="fc-title">Becoming Catholic</span>
-      <span class="fc-text">The way in, one step at a time, from the first question to the Easter Vigil.</span>
-      <span class="fc-go">Read the guide</span>
-    </a>
+    <p class="hero-date"><span data-greet></span>{{ today.pretty }}</p>
+    <h1 class="hero-title{% if today.title | length > 30 %} is-long{% endif %}">{{ today.title }}</h1>
+    {% if today.also %}<p class="hero-also">Also {{ today.also | join(', ') }}</p>{% endif %}
+    {% if saint %}<p class="hero-also">Saint of the day: <a href="{{ saint.link }}">{{ saint.name }}</a></p>{% endif %}
+    <p class="hero-season">
+      <span class="swatch" style="--sw:{{ today.hex }}"></span><span>{{ today.colour_name }}</span>
+      {% if progress %}
+      {% if progress.of <= 7 %}<span class="weeks" role="img" aria-label="{{ progress.label }}">{% for n in range(progress.of) %}<i{% if n < progress.n %} class="on"{% endif %}></i>{% endfor %}</span>
+      {% else %}<span class="weeks weeks-bar" role="img" aria-label="{{ progress.label }}"><i class="on" style="width:{{ (100 * progress.n / progress.of) | round | int }}%"></i></span>{% endif %}
+      <span>{{ progress.label }}</span>
+      {% elif today.season %}<span>{{ today.season }}</span>{% endif %}
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-hero" href="{{ today.readings }}">Mass readings</a>
+      <a class="btn btn-glass" href="https://universalis.com/" data-hours><span class="live" aria-hidden="true"></span><span data-hours-label>Liturgy of the Hours</span></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <h2 class="sr-only">For today</h2>
+    <ul class="row today-row">
+      {% if top_ep %}
+      <li><article class="tcard tcard-art">
+        <img class="tcard-bg" src="{{ top_ep.art }}" alt="" referrerpolicy="no-referrer">
+        <div class="tcard-head"><img class="tcard-cover" src="{{ top_ep.art }}" alt="" width="56" height="56" referrerpolicy="no-referrer"><p class="tcard-kicker">New episode<span>{{ top_ep.source }}</span></p></div>
+        <h3 class="tcard-title"><a href="{{ top_ep.link }}">{{ top_ep.title }}</a></h3>
+        <button class="tcard-go play" type="button" data-audio="{{ top_ep.audio }}" data-title="{{ top_ep.title }}" data-show="{{ top_ep.source }}" data-art="{{ top_ep.art }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play<span class="sr-only"> {{ top_ep.title }}</span></button>
+      </article></li>
+      {% endif %}
+      <li><a class="tcard tcard-room" data-r="pray" href="{{ base }}pray/#today">
+        <span class="beads" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="tcard-kicker">The Rosary today</span>
+        <span class="tcard-title">The {{ rosary.name }} Mysteries</span>
+        <span class="tcard-sub">Prayed on {{ rosary.when }}</span>
+      </a></li>
+      {% if week %}
+      {% set nt = themes_all.get(week[0].colour, theme) %}
+      <li><a class="tcard tcard-day{% if nt.light %} tcard-light{% endif %}" href="{{ base }}pray/#week" style="--hb:{{ nt.base }};--g1:{{ nt.g1 }};--g2:{{ nt.g2 }};--g3:{{ nt.g3 }}">
+        <span class="tcard-kicker">Tomorrow</span>
+        <span class="tcard-title">{{ week[0].title }}</span>
+        <span class="tcard-sub">{{ week[0].weekday }}, {{ week[0].colour_name | lower }} vestments</span>
+      </a></li>
+      {% endif %}
+      <li><a class="tcard tcard-room" data-r="guide" href="{{ base }}learn/becoming-catholic/">
+        <span class="tcard-ic" aria-hidden="true">{{ icon('guide') }}</span>
+        <span class="tcard-kicker">Guide</span>
+        <span class="tcard-title">Becoming Catholic</span>
+        <span class="tcard-sub">From the first question to the Easter Vigil</span>
+      </a></li>
+      {% if watch_front %}
+      {% set v = watch_front[0] %}
+      <li><a class="tcard tcard-art" href="{{ base }}watch/#new">
+        {% if v.cover %}<img class="tcard-bg" src="{{ v.cover }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+        <span class="tcard-head">{% if v.cover %}<img class="tcard-cover" src="{{ v.cover }}" alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer">{% endif %}<span class="tcard-kicker">Most watched this week<span>{{ v.source }}</span></span></span>
+        <span class="tcard-title">{{ v.title }}</span>
+        <span class="tcard-sub">{{ views(v.views) }}</span>
+      </a></li>
+      {% endif %}
+    </ul>
   </div>
 </section>
 
 <section class="band band-find">
   <div class="wrap">
-    <h2 class="find-title">Everything Catholic, in one place</h2>
-    <p class="find-sub">{{ num(everything) }} places, people and things across {{ n_countries }} countries, sorted so you can find yours.</p>
+    <h2 class="sr-only">Find anything Catholic</h2>
     <form class="find" action="{{ base }}directory/" method="get" role="search">
       <label class="sr-only" for="findq">Search Koinonia</label>
-      <input id="findq" name="q" type="search" placeholder="Search for anything Catholic" autocomplete="off">
-      <button type="submit">Search</button>
+      <svg class="find-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="findq" name="q" type="search" placeholder="Search {{ num(everything) }} Catholic things" autocomplete="off" data-search-focus data-hints="Search {{ num(everything) }} Catholic things|Try young adults|Try rosary|Try Catholic colleges|Try the name of a country|Try marriage prep">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
-    <p class="chips">{% for q in ['Marriage', 'Podcasts', 'Jobs', 'Rosary', 'Young adults', 'Bible'] %}<a class="chip chip-link" href="{{ base }}directory/?q={{ q | lower | urlencode }}">{{ q }}</a>{% endfor %}</p>
-    <ul class="apps">
+    <p class="chips chips-scroll">{% for q in ['Marriage', 'Podcasts', 'Jobs', 'Rosary', 'Young adults', 'Bible', 'Colleges', 'Retreats'] %}<a class="chip chip-link" href="{{ base }}directory/?q={{ q | lower | urlencode }}">{{ q }}</a>{% endfor %}</p>
+    <ul class="dock">
       {% for s in sections %}
-      <li><a class="app" href="{{ base }}{{ s.id }}/" style="--h:{{ s.hue }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span><span class="app-sub">{{ s.blurb }}</span></a></li>
+      <li><a class="app" href="{{ base }}{{ s.id }}/" data-r="{{ s.id }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span></a></li>
       {% endfor %}
-      <li><a class="app" href="{{ base }}near/" style="--h:{{ hues.near }}"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span><span class="app-sub">Dioceses, cathedrals and schools by country</span></a></li>
-      <li><a class="app" href="{{ base }}browse/" style="--h:245"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span><span class="app-sub">The whole tree, room by room</span></a></li>
+      <li><a class="app" href="{{ base }}near/" data-r="near"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span></a></li>
+      <li><a class="app" href="{{ base }}browse/" data-r="browse"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span></a></li>
     </ul>
   </div>
 </section>
@@ -60,6 +103,33 @@
   </div>
 </section>
 
+{% if watch_front %}
+<section class="band band-night">
+  <div class="wrap">
+    <div class="band-head"><h2>Most watched this week</h2><a class="more" href="{{ base }}watch/">All video</a></div>
+    <ul class="row row-vids">{% for v in watch_front[:6] %}{{ vidtile(v, ago, views) }}{% endfor %}</ul>
+  </div>
+</section>
+{% endif %}
+
+{% if front_writing %}
+<section class="band">
+  <div class="wrap">
+    <div class="band-head"><h2>Worth reading today</h2><a class="more" href="{{ base }}read/">All writing</a></div>
+    <div class="reads">
+      {% set lead = front_writing[0] %}
+      <a class="lead-story" href="{{ lead.link }}" style="--h:{{ lead.hue }}">
+        <span class="lead-src"><span class="src-m" aria-hidden="true">{{ lead.m }}</span><span class="lead-name">{{ lead.source }}</span><span class="when">{{ ago(lead.date) }}</span></span>
+        <span class="lead-title">{{ lead.title }}</span>
+        {% if lead.summary %}<span class="lead-sum">{{ lead.summary }}</span>{% endif %}
+        <span class="lead-go">Read it</span>
+      </a>
+      <div class="reads-list">{% for i in front_writing[1:6] %}{{ story(i, ago, false, false) }}{% endfor %}</div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section class="band band-tint">
   <div class="wrap">
     <div class="band-head"><h2>Books people are reading</h2><a class="more" href="{{ base }}read/books/">All {{ books | length }} books</a></div>
@@ -69,37 +139,23 @@
 
 <section class="band">
   <div class="wrap">
-    <div class="band-head"><h2>Worth reading today</h2><a class="more" href="{{ base }}read/">All writing</a></div>
-    <div class="cards3">{% for i in front_writing[:6] %}{{ story(i, ago) }}{% endfor %}</div>
-  </div>
-</section>
-
-{% if most_watched %}
-<section class="band band-tint">
-  <div class="wrap">
-    <div class="band-head"><h2>Most watched this week</h2><a class="more" href="{{ base }}watch/">All video</a></div>
-    <ul class="vids">{% for v in most_watched[:3] %}{{ vidtile(v, ago, views) }}{% endfor %}</ul>
-  </div>
-</section>
-{% endif %}
-
-<section class="band">
-  <div class="wrap">
     <div class="band-head"><h2>Start somewhere</h2><a class="more" href="{{ base }}browse/">Browse everything</a></div>
-    <ul class="collections">
+    <ul class="row row-colls">
       {% for title, text, href, room in collections %}
-      <li><a class="coll" href="{{ base }}{{ href }}" style="--h:{{ hues[room] }}"><span class="coll-ic">{{ icon(room) }}</span><span class="coll-title">{{ title }}</span><span class="coll-text">{{ text }}</span></a></li>
+      <li><a class="coll" href="{{ base }}{{ href }}" data-r="{{ room }}"><span class="coll-ic" aria-hidden="true">{{ icon(room) }}</span><span class="coll-title">{{ title }}</span><span class="coll-text">{{ text }}</span></a></li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
 <section class="band band-near">
-  <div class="wrap near-panel" data-near-wrap>
-    <div data-near>
-      <h2>The Church near you</h2>
-      <p>Dioceses, cathedrals, universities and schools in {{ n_countries }} countries.</p>
-      <p class="near-links"><a href="{{ base }}near/">Choose your country</a><a href="https://www.masstimes.org/">Find a Mass</a></p>
+  <div class="wrap">
+    <div class="near-card" data-near-wrap>
+      <div class="near-body" data-near>
+        <h2>The Church near you</h2>
+        <p>Dioceses, cathedrals, universities and schools in {{ n_countries }} countries.</p>
+        <p class="near-links"><a class="btn btn-hero" href="{{ base }}near/">Choose your country</a><a class="btn btn-glass" href="https://www.masstimes.org/">Find a Mass</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -108,11 +164,7 @@
   <div class="wrap split">
     <div>
       <div class="band-head"><h2>From the news</h2><a class="more" href="{{ base }}read/#latest-news">More news</a></div>
-      <ul class="headlines">
-        {% for i in front_news[:5] %}
-        <li><p class="rubric">{{ i.source }}<span class="when">{{ ago(i.date) }}</span></p><a href="{{ i.link }}">{{ i.title }}</a></li>
-        {% endfor %}
-      </ul>
+      <div class="reads-list">{% for i in front_news[:5] %}{{ story(i, ago, false, false) }}{% endfor %}</div>
     </div>
     <div>
       <div class="band-head"><h2>Shows to follow</h2><a class="more" href="{{ base }}listen/#shows">All shows</a></div>

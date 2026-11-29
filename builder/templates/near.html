@@ -18,7 +18,7 @@
   <div class="wrap">
     <ul class="countries">
       {% for cc, c in countries.items() %}
-      <li data-country="{{ c.name | lower }}"><a href="{{ base }}near/{{ c.slug }}/"><span class="c-name">{{ c.name }}</span><span class="c-count">{{ c.dioceses | length }} dioceses{% if c.listed %}, {{ c.listed }} listed{% endif %}</span></a></li>
+      <li data-country="{{ c.name | lower }}"><a href="{{ base }}near/{{ c.slug }}/"><span class="c-name">{{ c.name }}</span><span class="c-count">{{ c.dioceses | length }} diocese{{ '' if c.dioceses | length == 1 else 's' }}{% if c.listed %}, {{ c.listed }} listed{% endif %}</span></a></li>
       {% endfor %}
     </ul>
     <p class="muted small">Diocese, conference and university lists come from <a href="https://www.wikidata.org/">Wikidata</a>, an open database, and were last drawn on {{ world_fetched[:10] }}. Some countries are incomplete. To find a Mass anywhere, use <a href="https://www.masstimes.org/">MassTimes.org</a>.</p>

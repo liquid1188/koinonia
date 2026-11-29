@@ -27,10 +27,11 @@
 
 {# Page header: the room's colour and icon, and a photograph only where a page is about a place. #}
 {% macro pagehead(a=none, ic='') %}
-<section class="page-head{% if a %} has-art{% endif %}">
+<section class="page-head{% if a %} has-art{% endif %}"{% if ic %} data-r="{{ ic }}"{% endif %}>
+  {% if ic and not a %}<span class="head-deco" aria-hidden="true">{{ icon(ic) }}</span>{% endif %}
   <div class="wrap page-head-in">
     <div class="page-head-text">{% if ic %}<span class="head-ic">{{ icon(ic) }}</span>{% endif %}{{ caller() }}</div>
-    {% if a %}{{ figure(a, 'page-art', true) }}{% endif %}
+    {% if a %}{{ figure(a, 'page-art', true, '100vw') }}{% endif %}
   </div>
 </section>
 {% endmacro %}
@@ -67,24 +68,27 @@
 
 {# A video that plays in place when tapped. The tile is drawn by the site; the player is the channel's own. #}
 {% macro vidtile(v, ago, views) %}
-<li class="vid">
+<li class="vid" style="--h:{{ v.hue or 25 }}">
   <button class="vid-poster" type="button" data-yt="{{ v.vid }}" aria-label="Play {{ v.title }}">
-    {% if v.cover %}<img class="vid-bg" src="{{ v.cover }}" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="vid-cover" src="{{ v.cover }}" alt="" loading="lazy" referrerpolicy="no-referrer">
-    {% else %}<span class="vid-m" aria-hidden="true">{{ v.m }}</span>{% endif %}
-    <span class="vid-src">{{ v.source }}</span>
+    {% if v.cover %}<img class="vid-bg" src="{{ v.cover }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+    <span class="vid-top">{% if v.cover %}<img class="vid-cover" src="{{ v.cover }}" alt="" loading="lazy" referrerpolicy="no-referrer" width="44" height="44">{% else %}<span class="vid-m" aria-hidden="true">{{ v.m }}</span>{% endif %}<span class="vid-src">{{ v.source }}</span></span>
+    <span class="vid-name">{{ v.title }}</span>
+    <span class="vid-meta">{{ ago(v.date) }}{% if v.views %}, {{ views(v.views) }}{% endif %}</span>
     <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
   </button>
-  <p class="rubric">{{ v.source }}<span class="when">{{ ago(v.date) }}{% if v.views %}, {{ views(v.views) }}{% endif %}</span></p>
-  <a class="vid-title" href="{{ v.link }}">{{ v.title }}</a>
+  <a class="vid-link" href="{{ v.link }}">Open on YouTube</a>
 </li>
 {% endmacro %}
 
-{% macro story(i, ago, big=false) %}
-<article class="story{% if big %} story-big{% endif %}">
-  <p class="rubric">{{ i.source }}{% if i.date %}<span class="when">{{ ago(i.date) }}</span>{% endif %}</p>
-  <h3 class="story-title"><a href="{{ i.link }}">{{ i.title }}</a></h3>
-  {% if i.summary %}<p class="story-sum">{{ i.summary }}</p>{% endif %}
-  {% if i.author and big %}<p class="byline">{{ i.author }}</p>{% endif %}
+{% macro story(i, ago, big=false, sum=true) %}
+<article class="story{% if big %} story-big{% endif %}" style="--h:{{ i.hue or 245 }}">
+  <span class="src-m" aria-hidden="true">{{ i.m or '+' }}</span>
+  <div class="story-text">
+    <p class="rubric">{{ i.source }}{% if i.date %}<span class="when">{{ ago(i.date) }}</span>{% endif %}</p>
+    <h3 class="story-title"><a href="{{ i.link }}">{{ i.title }}</a></h3>
+    {% if i.summary and sum %}<p class="story-sum">{{ i.summary }}</p>{% endif %}
+    {% if i.author and big %}<p class="byline">{{ i.author }}</p>{% endif %}
+  </div>
 </article>
 {% endmacro %}
 

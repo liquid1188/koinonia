@@ -10,6 +10,7 @@ from builder/cache.
 import concurrent.futures as cf
 import datetime as dt
 import html
+import hashlib
 import json
 import os
 import re
@@ -53,6 +54,24 @@ COLLECTIONS = [("New to the faith", "A guide to becoming Catholic, and where to 
                ("Find your people", "Young adult groups, campus ministry and movements.", "gather/", "gather"),
                ("Books worth your time", "Popular authors, fiction and the long shelf.", "read/books/", "read"),
                ("Give well", "Charities, missions and places to volunteer.", "serve/", "serve")]
+# the hero's light for each liturgical colour: a deep base (also the phone's browser bar), two glows and a warm spark. White days are bright.
+THEMES = {
+    "violet": {"base": "#1D0F40", "g1": "#7B3FE4", "g2": "#D0389C", "g3": "#F5B25C"},
+    "green": {"base": "#08291F", "g1": "#17A673", "g2": "#6FBF2A", "g3": "#F2D45C"},
+    "red": {"base": "#3A0A10", "g1": "#E0312B", "g2": "#C41E6A", "g3": "#FFA63D"},
+    "rose": {"base": "#4A1136", "g1": "#F0609E", "g2": "#B03FD0", "g3": "#FFC48A"},
+    "black": {"base": "#0E0E14", "g1": "#4B3F72", "g2": "#2C3A5C", "g3": "#B7A27A"},
+    "white": {"base": "#FBF0D2", "g1": "#F6C552", "g2": "#FFA873", "g3": "#FFFFFF", "light": True},
+}
+SEASON_WEEKS = {"Advent": 4, "Christmas": 3, "Lent": 6, "Easter": 7, "Ordinary Time": 34}
+MYSTERIES = {
+    "Joyful": ["The Annunciation", "The Visitation", "The Nativity", "The Presentation in the Temple", "The Finding in the Temple"],
+    "Sorrowful": ["The Agony in the Garden", "The Scourging at the Pillar", "The Crowning with Thorns", "The Carrying of the Cross", "The Crucifixion"],
+    "Glorious": ["The Resurrection", "The Ascension", "The Descent of the Holy Spirit", "The Assumption", "The Coronation of Mary"],
+    "Luminous": ["The Baptism of the Lord", "The Wedding at Cana", "The Proclamation of the Kingdom", "The Transfiguration", "The Institution of the Eucharist"],
+}
+# a writer or outlet with no cover gets a steady colour of its own, drawn from the room colours
+SOURCE_HUES = (255, 275, 300, 330, 350, 15, 35, 160, 185, 200, 225)
 PEOPLE = B / "assets/people"  # a square portrait named <slug>.jpg shows on that creator's card
 FEED_GROUPS = ("substacks", "news", "journals", "podcasts", "videos")
 # country names that read wrongly without "the"
@@ -103,6 +122,23 @@ def monogram(name):
     n = re.sub(r"^(The|A|An|St\.?|Saint|Fr\.?|Bishop|Dr\.?)\s+", "", name.strip(), flags=re.I)
     m = re.search(r"[^\W_]", n or name)
     return m.group(0).upper() if m else "+"
+
+
+def hue_of(name):
+    return SOURCE_HUES[int(hashlib.md5(name.encode()).hexdigest()[:6], 16) % len(SOURCE_HUES)]
+
+
+def rosary_for(today):
+    wd, season = today.get("weekday", ""), today.get("season", "")
+    if wd == "Sunday" and season in ("Advent", "Christmas"):
+        name, when_ = "Joyful", f"Sundays in {season}"
+    elif wd == "Sunday" and season == "Lent":
+        name, when_ = "Sorrowful", "Sundays in Lent"
+    else:
+        name = {"Monday": "Joyful", "Saturday": "Joyful", "Tuesday": "Sorrowful", "Friday": "Sorrowful", "Wednesday": "Glorious",
+                "Sunday": "Glorious", "Thursday": "Luminous"}.get(wd, "Joyful")
+        when_ = f"{wd}s" if wd else "this day"
+    return {"name": name, "when": when_, "mysteries": MYSTERIES[name]}
 
 
 def portrait(name):
@@ -463,6 +499,15 @@ def build():
         "title": "Koinonia", "pretty": dt.datetime.now(TZ).strftime("%A, %B %-d, %Y"), "weekday": dt.datetime.now(TZ).strftime("%A"),
         "hex": COLOURS["green"][1], "tint": COLOURS["green"][2], "colour_name": "Green", "colour": "green",
         "season": "", "also": [], "readings": "https://bible.usccb.org/"}
+    if os.environ.get("KOINONIA_COLOUR") in THEMES:  # for checking each season's look by hand
+        today = {**today, "colour": os.environ["KOINONIA_COLOUR"], "colour_name": COLOURS[os.environ["KOINONIA_COLOUR"]][0]}
+    theme = THEMES.get(today.get("colour"), THEMES["green"])
+    weeks = SEASON_WEEKS.get(today.get("season"), 0)
+    wk = today.get("week") or 0
+    progress = {"n": wk, "of": weeks, "label": f"Week {wk} of {today['season']}"} if weeks and 1 <= wk <= weeks else None
+    for g in ("substacks", "journals", "news"):
+        for i in feeds[g]:
+            i["m"], i["hue"] = monogram(i["source"]), hue_of(i["source"])
     writing = sorted(feeds["substacks"] + feeds["journals"], key=lambda i: i.get("date") or "", reverse=True)
     season_key = {"Advent": "advent", "Christmas": "christmas", "Lent": "lent", "Easter": "easter"}.get(today.get("season"), "ordinary")
     chan_img = {e["name"]: e["img"] for e in allent if e["cat"] == "channels"}
@@ -470,6 +515,7 @@ def build():
         v.setdefault("vid", ytid(v["link"]))
         v["m"] = monogram(v["source"])
         v["cover"] = chan_img.get(v["source"], "")
+        v["hue"] = hue_of(v["source"])
     for e in episodes:
         e["m"] = monogram(e["source"])
     total = len(allent)
@@ -486,12 +532,13 @@ def build():
     themes = dict(sorted(themes.items(), key=lambda kv: kv[0] != "Featured shows"))
 
     ctx = dict(
-        today=today, week=liturgy[1:7], saint=saint, sections=sections, by_id=by_id, countries=countries,
+        today=today, week=liturgy[1:7], saint=saint, theme=theme, themes_all=THEMES, progress=progress, rosary=rosary_for(today),
+        top_ep=next((e for e in latest_by_show.values() if e.get("art")), None), sections=sections, by_id=by_id, countries=countries,
         substacks=[s for s in SRC["substacks"] if not s.get("hold")], news=feeds["news"],
         substack_items=feeds["substacks"], journal_items=feeds["journals"],
         front_writing=spread(feeds["substacks"], 6), front_news=spread(feeds["news"], 8),
         front_episodes=list(latest_by_show.values())[:5], shows=shows, forum=forum,
-        videos=spread(feeds["videos"], 24), most_watched=most_watched, channels=CHANNELS,
+        videos=spread(feeds["videos"], 24), most_watched=most_watched, watch_front=spread(most_watched, 6), channels=CHANNELS,
         status=status, now=now, total=total, dioceses=dioceses, n_countries=len(countries),
         world_fetched=WORLD.get("fetched", ""), art=IMAGES["art"], books=BOOKS, shelves=shelves, themes=themes, kinds=kinds, n_places=n_places,
         everything=total + dioceses + n_places, hues=HUES, collections=COLLECTIONS, new_eps=list(latest_by_show.values())[:14],

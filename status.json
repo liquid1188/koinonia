@@ -1,18 +1,18 @@
 {
- "built": "2026-11-29T10:14:51.044318+00:00",
+ "built": "2026-11-29T12:36:02.997265+00:00",
  "entries": 725,
  "sources": [
   {
    "name": "The Pillar",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Where Peter Is",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Tradition & Renewal",
@@ -90,103 +90,103 @@
    "name": "Vatican News",
    "group": "news",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "EWTN News",
    "group": "news",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "OSV News",
    "group": "news",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Crux",
    "group": "news",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Catholic World Report",
    "group": "news",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Angelus",
    "group": "news",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Aleteia",
    "group": "news",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "First Things",
    "group": "journals",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "America",
    "group": "journals",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Catholic Thing",
    "group": "journals",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Word on Fire",
    "group": "journals",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Commonweal",
    "group": "journals",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Bible in a Year",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Catechism in a Year",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Bishop Barron's Sunday Sermons",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Word on Fire Show",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Pints With Aquinas",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Pillar Podcast",
@@ -198,145 +198,145 @@
    "name": "Gospel Simplicity",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Thomistic Institute",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Godsplaining",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Clerically Speaking",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Catholic Stuff You Should Know",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Catholic Answers Focus",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Catholic Talk Show",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Every Knee Shall Bow",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Abiding Together",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Restore the Glory",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Bishop Robert Barron",
    "group": "videos",
    "count": 13,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Ascension Presents",
    "group": "videos",
    "count": 9,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Pints With Aquinas",
    "group": "videos",
    "count": 7,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Breaking In The Habit",
    "group": "videos",
    "count": 5,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Vatican News",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Thomistic Institute",
    "group": "videos",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Gospel Simplicity",
    "group": "videos",
    "count": 13,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Reason & Theology",
    "group": "videos",
    "count": 11,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Counsel of Trent",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Shameless Popery",
    "group": "videos",
    "count": 3,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Divine Mercy",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Hallow",
    "group": "videos",
    "count": 4,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Catholic Productions",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Augustine Institute",
    "group": "videos",
    "count": 14,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "FOCUS",
@@ -348,49 +348,49 @@
    "name": "Real Life Catholic",
    "group": "videos",
    "count": 6,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Catholic Talk Show",
    "group": "videos",
    "count": 7,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Jimmy Akin",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Godsplaining",
    "group": "videos",
    "count": 5,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Salt + Light Media",
    "group": "videos",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Shalom World",
    "group": "videos",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "St. Paul Center",
    "group": "videos",
    "count": 2,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "EWTN",
    "group": "videos",
    "count": 4,
-   "fresh": true
+   "fresh": false
   }
  ]
 }

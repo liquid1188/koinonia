@@ -8,13 +8,13 @@
     <nav class="jump" aria-label="On this page"><a href="#new">New this week</a><a href="#listings">All {{ sec.count }} listings</a></nav>
     {{ localbar(base) }}
 {% endcall %}
-<section class="band band-tint" id="new">
+<section class="band band-night" id="new">
   <div class="wrap">
     <div class="band-head"><h2>Most watched this week</h2></div>
     {% if most_watched %}
-    <ul class="vids">{% for v in most_watched[:6] %}{{ vidtile(v, ago, views) }}{% endfor %}</ul>
+    <ul class="vids">{% for v in watch_front[:6] %}{{ vidtile(v, ago, views) }}{% endfor %}</ul>
     {% else %}<p>No new videos from these channels in the last seven days.</p>{% endif %}
-    <p class="small muted">Tap a tile to play it here. The video comes from the channel's own YouTube player, which loads only when you tap.</p>
+    <p class="small vid-note">Tap a tile to play it here. The video comes from the channel's own YouTube player, which loads only when you tap.</p>
   </div>
 </section>
 <section class="band">

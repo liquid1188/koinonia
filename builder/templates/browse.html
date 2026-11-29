@@ -10,7 +10,7 @@
   <div class="wrap">
     <ul class="tree">
       {% for s in sections %}
-      <li class="tree-room" style="--h:{{ s.hue }}">
+      <li class="tree-room" data-r="{{ s.id }}">
         <a class="tree-head" href="{{ base }}{{ s.id }}/"><span class="app-ic">{{ icon(s.id) }}</span><span class="tree-name">{{ s.label }}</span><span class="n">{{ s.count }}</span></a>
         <ul>
           {% for cat in s.cats if cat.entries %}<li><a href="{{ base }}{{ s.id }}/#{{ cat.id }}"><span>{{ cat.label }}</span><span class="n">{{ cat.entries | length }}</span></a></li>{% endfor %}
