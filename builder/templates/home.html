@@ -23,49 +23,8 @@
     <div class="hero-actions">
       <a class="btn btn-hero" href="{{ today.readings }}">Mass readings</a>
       <a class="btn btn-glass" href="https://universalis.com/" data-hours><span class="live" aria-hidden="true"></span><span data-hours-label>Liturgy of the Hours</span></a>
+      <a class="btn btn-glass" href="{{ base }}pray/#today">Today's Rosary</a>
     </div>
-  </div>
-  <div class="wrap">
-    <h2 class="sr-only">For today</h2>
-    <ul class="row today-row">
-      {% if top_ep %}
-      <li><article class="tcard tcard-art">
-        <img class="tcard-bg" src="{{ top_ep.art }}" alt="" referrerpolicy="no-referrer">
-        <div class="tcard-head"><img class="tcard-cover" src="{{ top_ep.art }}" alt="" width="56" height="56" referrerpolicy="no-referrer"><p class="tcard-kicker">New episode<span>{{ top_ep.source }}</span></p></div>
-        <h3 class="tcard-title"><a href="{{ top_ep.link }}">{{ top_ep.title }}</a></h3>
-        <button class="tcard-go play" type="button" data-audio="{{ top_ep.audio }}" data-title="{{ top_ep.title }}" data-show="{{ top_ep.source }}" data-art="{{ top_ep.art }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play<span class="sr-only"> {{ top_ep.title }}</span></button>
-      </article></li>
-      {% endif %}
-      <li><a class="tcard tcard-room" data-r="pray" href="{{ base }}pray/#today">
-        <span class="beads" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="tcard-kicker">The Rosary today</span>
-        <span class="tcard-title">The {{ rosary.name }} Mysteries</span>
-        <span class="tcard-sub">Prayed on {{ rosary.when }}</span>
-      </a></li>
-      {% if week %}
-      {% set nt = themes_all.get(week[0].colour, theme) %}
-      <li><a class="tcard tcard-day{% if nt.light %} tcard-light{% endif %}" href="{{ base }}pray/#week" style="--hb:{{ nt.base }};--g1:{{ nt.g1 }};--g2:{{ nt.g2 }};--g3:{{ nt.g3 }}">
-        <span class="tcard-kicker">Tomorrow</span>
-        <span class="tcard-title">{{ week[0].title }}</span>
-        <span class="tcard-sub">{{ week[0].weekday }}, {{ week[0].colour_name | lower }} vestments</span>
-      </a></li>
-      {% endif %}
-      <li><a class="tcard tcard-room" data-r="guide" href="{{ base }}learn/becoming-catholic/">
-        <span class="tcard-ic" aria-hidden="true">{{ icon('guide') }}</span>
-        <span class="tcard-kicker">Guide</span>
-        <span class="tcard-title">Becoming Catholic</span>
-        <span class="tcard-sub">From the first question to the Easter Vigil</span>
-      </a></li>
-      {% if watch_front %}
-      {% set v = watch_front[0] %}
-      <li><a class="tcard tcard-art" href="{{ base }}watch/#new">
-        {% if v.cover %}<img class="tcard-bg" src="{{ v.cover }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
-        <span class="tcard-head">{% if v.cover %}<img class="tcard-cover" src="{{ v.cover }}" alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer">{% endif %}<span class="tcard-kicker">Most watched this week<span>{{ v.source }}</span></span></span>
-        <span class="tcard-title">{{ v.title }}</span>
-        <span class="tcard-sub">{{ views(v.views) }}</span>
-      </a></li>
-      {% endif %}
-    </ul>
   </div>
 </section>
 
@@ -78,8 +37,7 @@
       <input id="findq" name="q" type="search" placeholder="Search {{ num(everything) }} Catholic things" autocomplete="off" data-search-focus data-hints="Search {{ num(everything) }} Catholic things|Try young adults|Try rosary|Try Catholic colleges|Try the name of a country|Try marriage prep">
       <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
-    <p class="chips chips-scroll">{% for q in ['Marriage', 'Podcasts', 'Jobs', 'Rosary', 'Young adults', 'Bible', 'Colleges', 'Retreats'] %}<a class="chip chip-link" href="{{ base }}directory/?q={{ q | lower | urlencode }}">{{ q }}</a>{% endfor %}</p>
-    <ul class="dock">
+    <ul class="dock dock-home" aria-label="Rooms">
       {% for s in sections %}
       <li><a class="app" href="{{ base }}{{ s.id }}/" data-r="{{ s.id }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span></a></li>
       {% endfor %}
@@ -89,62 +47,80 @@
   </div>
 </section>
 
+{# One switcher holds what is new. Without scripts every panel shows, one after the other. #}
+<section class="band band-now">
+  <div class="wrap">
+    <h2 class="sr-only">New today</h2>
+    <div class="seg" role="tablist" aria-label="New today" data-tabs hidden>
+      <span class="seg-thumb" aria-hidden="true"></span>
+      <button class="seg-tab" role="tab" type="button" id="tab-listen" aria-controls="panel-listen" aria-selected="true">Listen</button>
+      <button class="seg-tab" role="tab" type="button" id="tab-watch" aria-controls="panel-watch" aria-selected="false" tabindex="-1">Watch</button>
+      <button class="seg-tab" role="tab" type="button" id="tab-read" aria-controls="panel-read" aria-selected="false" tabindex="-1">Read</button>
+      <button class="seg-tab" role="tab" type="button" id="tab-books" aria-controls="panel-books" aria-selected="false" tabindex="-1">Books</button>
+    </div>
+    <div class="panels">
+      <div class="panel" id="panel-listen" role="tabpanel" aria-labelledby="tab-listen" data-r="listen">
+        <div class="band-head"><h3>New episodes</h3><a class="more" href="{{ base }}listen/">All {{ by_id.listen.cats[0].entries | length }} shows</a></div>
+        <div class="listen-top">
+          {% if top_ep %}
+          <article class="tcard tcard-art feat">
+            <img class="tcard-bg" src="{{ top_ep.art }}" alt="" referrerpolicy="no-referrer">
+            <div class="tcard-head"><img class="tcard-cover" src="{{ top_ep.art }}" alt="" width="72" height="72" referrerpolicy="no-referrer"><p class="tcard-kicker">Newest<span>{{ top_ep.source }}</span></p></div>
+            <h4 class="tcard-title"><a href="{{ top_ep.link }}">{{ top_ep.title }}</a></h4>
+            <button class="tcard-go play" type="button" data-audio="{{ top_ep.audio }}" data-title="{{ top_ep.title }}" data-show="{{ top_ep.source }}" data-art="{{ top_ep.art }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play<span class="sr-only"> {{ top_ep.title }}</span></button>
+          </article>
+          {% endif %}
+          <ul class="row row-covers">{% for e in new_eps if not top_ep or e.audio != top_ep.audio %}{{ epcard(e, ago) }}{% endfor %}</ul>
+        </div>
+        <div class="panel-more">
+          <div class="band-head"><h3>Shows to follow</h3><a class="more" href="{{ base }}listen/#shows">All shows</a></div>
+          <ul class="row row-pods">{% for e in (themes['Talk and culture'] + themes['Answers and apologetics'] + themes['Bible and catechism'])[:14] %}{{ podcard(e) }}{% endfor %}</ul>
+        </div>
+      </div>
+
+      {% if watch_front %}
+      <div class="panel" id="panel-watch" role="tabpanel" aria-labelledby="tab-watch" data-r="watch">
+        <div class="band-head"><h3>Most watched this week</h3><a class="more" href="{{ base }}watch/">All video</a></div>
+        <ul class="row row-vids">{% for v in watch_front[:6] %}{{ vidtile(v, ago, views) }}{% endfor %}</ul>
+      </div>
+      {% endif %}
+
+      {% if front_writing %}
+      <div class="panel" id="panel-read" role="tabpanel" aria-labelledby="tab-read" data-r="read">
+        <div class="band-head"><h3>Worth reading today</h3><a class="more" href="{{ base }}read/">All writing</a></div>
+        <div class="reads">
+          {% set lead = front_writing[0] %}
+          <a class="lead-story" href="{{ lead.link }}" style="--h:{{ lead.hue }}">
+            <span class="lead-src"><span class="src-m" aria-hidden="true">{{ lead.m }}</span><span class="lead-name">{{ lead.source }}</span><span class="when">{{ ago(lead.date) }}</span></span>
+            <span class="lead-title">{{ lead.title }}</span>
+            {% if lead.summary %}<span class="lead-sum">{{ lead.summary }}</span>{% endif %}
+            <span class="lead-go">Read it</span>
+          </a>
+          <div class="reads-list">{% for i in front_writing[1:6] %}{{ story(i, ago, false, false) }}{% endfor %}</div>
+        </div>
+        <div class="panel-more">
+          <div class="band-head"><h3>From the news</h3><a class="more" href="{{ base }}read/#latest-news">More news</a></div>
+          <div class="reads-list reads-cols">{% for i in front_news[:6] %}{{ story(i, ago, false, false) }}{% endfor %}</div>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="panel" id="panel-books" role="tabpanel" aria-labelledby="tab-books" data-r="read">
+        <div class="band-head"><h3>Books people are reading</h3><a class="more" href="{{ base }}read/books/">All {{ books | length }} books</a></div>
+        <ul class="row row-books">{% for b in shelves['Start here'] %}{{ bookcard(b) }}{% endfor %}</ul>
+        <div class="panel-more">
+          <div class="band-head"><h3>Fiction</h3><a class="more" href="{{ base }}read/books/#fiction">More fiction</a></div>
+          <ul class="row row-books">{% for b in shelves['Fiction'] %}{{ bookcard(b) }}{% endfor %}</ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band band-saved" data-saved-home hidden>
   <div class="wrap">
     <div class="band-head"><h2>Saved by you</h2><a class="more" href="{{ base }}saved/">All saved</a></div>
     <ul class="dir-list" data-saved-list data-limit="6"></ul>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="band-head"><h2>New episodes</h2><a class="more" href="{{ base }}listen/">All {{ by_id.listen.cats[0].entries | length }} shows</a></div>
-    <ul class="row row-covers">{% for e in new_eps %}{{ epcard(e, ago) }}{% endfor %}</ul>
-  </div>
-</section>
-
-{% if watch_front %}
-<section class="band band-night">
-  <div class="wrap">
-    <div class="band-head"><h2>Most watched this week</h2><a class="more" href="{{ base }}watch/">All video</a></div>
-    <ul class="row row-vids">{% for v in watch_front[:6] %}{{ vidtile(v, ago, views) }}{% endfor %}</ul>
-  </div>
-</section>
-{% endif %}
-
-{% if front_writing %}
-<section class="band">
-  <div class="wrap">
-    <div class="band-head"><h2>Worth reading today</h2><a class="more" href="{{ base }}read/">All writing</a></div>
-    <div class="reads">
-      {% set lead = front_writing[0] %}
-      <a class="lead-story" href="{{ lead.link }}" style="--h:{{ lead.hue }}">
-        <span class="lead-src"><span class="src-m" aria-hidden="true">{{ lead.m }}</span><span class="lead-name">{{ lead.source }}</span><span class="when">{{ ago(lead.date) }}</span></span>
-        <span class="lead-title">{{ lead.title }}</span>
-        {% if lead.summary %}<span class="lead-sum">{{ lead.summary }}</span>{% endif %}
-        <span class="lead-go">Read it</span>
-      </a>
-      <div class="reads-list">{% for i in front_writing[1:6] %}{{ story(i, ago, false, false) }}{% endfor %}</div>
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<section class="band band-tint">
-  <div class="wrap">
-    <div class="band-head"><h2>Books people are reading</h2><a class="more" href="{{ base }}read/books/">All {{ books | length }} books</a></div>
-    <ul class="row row-books">{% for b in shelves['Start here'] + shelves['Fiction'][:6] %}{{ bookcard(b) }}{% endfor %}</ul>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="band-head"><h2>Start somewhere</h2><a class="more" href="{{ base }}browse/">Browse everything</a></div>
-    <ul class="row row-colls">
-      {% for title, text, href, room in collections %}
-      <li><a class="coll" href="{{ base }}{{ href }}" data-r="{{ room }}"><span class="coll-ic" aria-hidden="true">{{ icon(room) }}</span><span class="coll-title">{{ title }}</span><span class="coll-text">{{ text }}</span></a></li>
-      {% endfor %}
-    </ul>
   </div>
 </section>
 
@@ -160,16 +136,14 @@
   </div>
 </section>
 
-<section class="band band-tint">
-  <div class="wrap split">
-    <div>
-      <div class="band-head"><h2>From the news</h2><a class="more" href="{{ base }}read/#latest-news">More news</a></div>
-      <div class="reads-list">{% for i in front_news[:5] %}{{ story(i, ago, false, false) }}{% endfor %}</div>
-    </div>
-    <div>
-      <div class="band-head"><h2>Shows to follow</h2><a class="more" href="{{ base }}listen/#shows">All shows</a></div>
-      <ul class="pods pods-small">{% for e in (themes['Talk and culture'] + themes['Answers and apologetics'])[:8] %}{{ podcard(e) }}{% endfor %}</ul>
-    </div>
+<section class="band band-start">
+  <div class="wrap">
+    <div class="band-head"><h2>Start somewhere</h2><a class="more" href="{{ base }}browse/">Browse everything</a></div>
+    <ul class="row row-colls">
+      {% for title, text, href, room in collections %}
+      <li><a class="coll" href="{{ base }}{{ href }}" data-r="{{ room }}"><span class="coll-ic" aria-hidden="true">{{ icon(room) }}</span><span class="coll-title">{{ title }}</span><span class="coll-text">{{ text }}</span></a></li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 {% endblock %}

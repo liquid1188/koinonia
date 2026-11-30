@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ base }}assets/style.css?v=9">
-<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}.at-top .masthead{position:absolute;left:0;right:0}</style></noscript>
+<link rel="stylesheet" href="{{ base }}assets/style.css?v=10">
+<noscript><style>.at-top .masthead{position:absolute;left:0;right:0}</style></noscript>
 </head>
-<body class="page-{{ page or 'home' }} at-top{% if not page and theme.light %} hero-is-light{% endif %}" data-base="{{ base }}" data-r="{{ page if page in hues else 'home' }}">
+<body class="page-{{ page or 'home' }} at-top{% if not page and theme.light %} hero-is-light{% endif %}" data-base="{{ base }}" data-r="{{ page if page in hues else 'home' }}"{% if not page %} style="--top:{{ theme.base }}"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead-in">
@@ -30,13 +30,17 @@
       <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor" fill-opacity=".58"><circle cx="24" cy="13.500" r="12"/><circle cx="34.500" cy="24" r="12"/><circle cx="24" cy="34.500" r="12"/><circle cx="13.500" cy="24" r="12"/></g></svg>
       <span class="brand-word">Koinonia</span>
     </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
+    {% set primary = ['read', 'watch', 'listen', 'pray'] %}
     <nav class="nav" id="nav" aria-label="Main">
       <a href="{{ base }}"{% if not page %} aria-current="page"{% endif %}>Today</a>
-      {% for s in sections %}
+      {% for s in sections if s.id in primary %}
       <a href="{{ base }}{{ s.id }}/"{% if page == s.id %} aria-current="page"{% endif %}>{{ s.label }}</a>
       {% endfor %}
       <a href="{{ base }}near/"{% if page == 'near' %} aria-current="page"{% endif %}>Near you</a>
+      {% for s in sections if s.id == page and s.id not in primary %}
+      <a href="{{ base }}{{ s.id }}/" aria-current="page">{{ s.label }}</a>
+      {% endfor %}
+      <button class="nav-rooms" type="button" data-rooms aria-haspopup="dialog">All rooms<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </nav>
     <div class="top-tools">
       <button class="top-search" type="button" data-search-open aria-label="Search Koinonia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.500 15.500 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
@@ -71,7 +75,7 @@
 </footer>
 
 <nav class="tabbar" aria-label="Quick links"><div class="tabbar-in">
-  <a href="{{ base }}"{% if not page %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6 9h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Today</a>
+  <a href="{{ base }}"{% if not page %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.200 12 4l8 7.200V20h-5.200v-5.600H9.200V20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Today</a>
   <button type="button" data-rooms><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Rooms</button>
   <a href="{{ base }}near/"{% if page == 'near' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.500" r="2.300" fill="currentColor"/></svg>Near you</a>
   <a href="{{ base }}saved/"{% if page == 'saved' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 4h11v16l-5.500-3.800L6.500 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Saved</a>
@@ -81,7 +85,7 @@
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-label="Rooms">
     <span class="sheet-grip" aria-hidden="true"></span>
-    <p class="sheet-title">Rooms</p>
+    <p class="sheet-title">All rooms</p>
     <div class="dock dock-sheet">{% for s in sections %}<a class="app" href="{{ base }}{{ s.id }}/" data-r="{{ s.id }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span></a>{% endfor %}<a class="app" href="{{ base }}near/" data-r="near"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span></a><a class="app" href="{{ base }}browse/" data-r="browse"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span></a></div>
   </div>
 </div>
@@ -93,7 +97,8 @@
       <input id="soq" type="search" placeholder="Search for anything Catholic" autocomplete="off">
       <button type="button" class="so-close" data-so-close>Close</button>
     </div>
-    <p class="so-hint small muted" id="sohint">Try marriage, rosary, jobs, or the name of a country.</p>
+    <p class="so-hint small muted" id="sohint">Popular searches</p>
+    <p class="chips so-chips" id="sochips">{% for q in ['Marriage', 'Podcasts', 'Jobs', 'Rosary', 'Young adults', 'Bible', 'Colleges', 'Retreats'] %}<button class="chip" type="button" data-q="{{ q | lower }}">{{ q }}</button>{% endfor %}</p>
     <div class="dock dock-sheet" id="sorooms">{% for s in sections %}<a class="app" href="{{ base }}{{ s.id }}/" data-r="{{ s.id }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span></a>{% endfor %}<a class="app" href="{{ base }}near/" data-r="near"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span></a><a class="app" href="{{ base }}browse/" data-r="browse"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span></a></div>
     <ul class="so-results" id="sor"></ul>
   </div>
@@ -107,6 +112,7 @@
     <button class="player-close" id="playerClose" aria-label="Close player">×</button>
   </div>
 </div>
-<script src="{{ base }}assets/app.js?v=9" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.xml"}}]},"eagerness":"moderate"}]}</script>
+<script src="{{ base }}assets/app.js?v=10" defer></script>
 </body>
 </html>

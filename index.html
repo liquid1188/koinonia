@@ -17,10 +17,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9">
-<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}.at-top .masthead{position:absolute;left:0;right:0}</style></noscript>
+<link rel="stylesheet" href="assets/style.css?v=10">
+<noscript><style>.at-top .masthead{position:absolute;left:0;right:0}</style></noscript>
 </head>
-<body class="page-home at-top" data-base="" data-r="home">
+<body class="page-home at-top" data-base="" data-r="home" style="--top:#3A0A10">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead-in">
@@ -28,20 +28,14 @@
       <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor" fill-opacity=".58"><circle cx="24" cy="13.500" r="12"/><circle cx="34.500" cy="24" r="12"/><circle cx="24" cy="34.500" r="12"/><circle cx="13.500" cy="24" r="12"/></g></svg>
       <span class="brand-word">Koinonia</span>
     </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="" aria-current="page">Today</a>
       <a href="read/">Read</a>
       <a href="watch/">Watch</a>
       <a href="listen/">Listen</a>
       <a href="pray/">Pray</a>
-      <a href="learn/">Learn</a>
-      <a href="life/">Life</a>
-      <a href="gather/">Gather</a>
-      <a href="serve/">Serve</a>
-      <a href="shop/">Shop</a>
-      <a href="church/">Church</a>
       <a href="near/">Near you</a>
+      <button class="nav-rooms" type="button" data-rooms aria-haspopup="dialog">All rooms<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </nav>
     <div class="top-tools">
       <button class="top-search" type="button" data-search-open aria-label="Search Koinonia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.500 15.500 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
@@ -67,43 +61,8 @@
     <div class="hero-actions">
       <a class="btn btn-hero" href="https://bible.usccb.org/bible/readings/113026.cfm">Mass readings</a>
       <a class="btn btn-glass" href="https://universalis.com/" data-hours><span class="live" aria-hidden="true"></span><span data-hours-label>Liturgy of the Hours</span></a>
+      <a class="btn btn-glass" href="pray/#today">Today's Rosary</a>
     </div>
-  </div>
-  <div class="wrap">
-    <h2 class="sr-only">For today</h2>
-    <ul class="row today-row">
-      <li><article class="tcard tcard-art">
-        <img class="tcard-bg" src="https://megaphone-images.spotifycdn.com/podcasts/690fb412-d080-11f0-95d5-2bd7a59460fd/image/4d72a28e532671bf0798760a193c31d6.png?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress" alt="" referrerpolicy="no-referrer">
-        <div class="tcard-head"><img class="tcard-cover" src="https://megaphone-images.spotifycdn.com/podcasts/690fb412-d080-11f0-95d5-2bd7a59460fd/image/4d72a28e532671bf0798760a193c31d6.png?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress" alt="" width="56" height="56" referrerpolicy="no-referrer"><p class="tcard-kicker">New episode<span>Pints With Aquinas</span></p></div>
-        <h3 class="tcard-title"><a href="None">Shocking Evidence for Life After Death? (John Burke) | Ep. 607</a></h3>
-        <button class="tcard-go play" type="button" data-audio="https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/pfx.vpixl.com/kb0yJ/claritaspod.com/measure/mgln.ai/e/121/traffic.megaphone.fm/BVDWV1074669376.mp3" data-title="Shocking Evidence for Life After Death? (John Burke) | Ep. 607" data-show="Pints With Aquinas" data-art="https://megaphone-images.spotifycdn.com/podcasts/690fb412-d080-11f0-95d5-2bd7a59460fd/image/4d72a28e532671bf0798760a193c31d6.png?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play<span class="sr-only"> Shocking Evidence for Life After Death? (John Burke) | Ep. 607</span></button>
-      </article></li>
-      <li><a class="tcard tcard-room" data-r="pray" href="pray/#today">
-        <span class="beads" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="tcard-kicker">The Rosary today</span>
-        <span class="tcard-title">The Joyful Mysteries</span>
-        <span class="tcard-sub">Prayed on Mondays</span>
-      </a></li>
-      <li><a class="tcard tcard-day" href="pray/#week" style="--hb:#1D0F40;--g1:#7B3FE4;--g2:#D0389C;--g3:#F5B25C">
-        <span class="tcard-kicker">Tomorrow</span>
-        <span class="tcard-title">Tuesday of the First Week of Advent</span>
-        <span class="tcard-sub">Tuesday, violet vestments</span>
-      </a></li>
-      <li><a class="tcard tcard-room" data-r="guide" href="learn/becoming-catholic/">
-        <span class="tcard-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M12 3v18M12 5.500h6l2 2.200-2 2.300h-6M12 12H6l-2 2.200L6 16.500h6"/>
-</svg>
-</span>
-        <span class="tcard-kicker">Guide</span>
-        <span class="tcard-title">Becoming Catholic</span>
-        <span class="tcard-sub">From the first question to the Easter Vigil</span>
-      </a></li>
-      <li><a class="tcard tcard-art" href="watch/#new">
-<img class="tcard-bg" src="https://static.libsyn.com/p/assets/4/5/5/7/45572c803260f9f25f2e77a3093c12a1/2203_WOF_show_podcast_copy.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">        <span class="tcard-head"><img class="tcard-cover" src="https://static.libsyn.com/p/assets/4/5/5/7/45572c803260f9f25f2e77a3093c12a1/2203_WOF_show_podcast_copy.jpg" alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer"><span class="tcard-kicker">Most watched this week<span>Bishop Robert Barron</span></span></span>
-        <span class="tcard-title">O Come, O Come, Emmanuel! — Bishop Barron&#39;s Sunday Sermon</span>
-        <span class="tcard-sub">273K views</span>
-      </a></li>
-    </ul>
   </div>
 </section>
 
@@ -116,8 +75,7 @@
       <input id="findq" name="q" type="search" placeholder="Search 8,263 Catholic things" autocomplete="off" data-search-focus data-hints="Search 8,263 Catholic things|Try young adults|Try rosary|Try Catholic colleges|Try the name of a country|Try marriage prep">
       <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
-    <p class="chips chips-scroll"><a class="chip chip-link" href="directory/?q=marriage">Marriage</a><a class="chip chip-link" href="directory/?q=podcasts">Podcasts</a><a class="chip chip-link" href="directory/?q=jobs">Jobs</a><a class="chip chip-link" href="directory/?q=rosary">Rosary</a><a class="chip chip-link" href="directory/?q=young%20adults">Young adults</a><a class="chip chip-link" href="directory/?q=bible">Bible</a><a class="chip chip-link" href="directory/?q=colleges">Colleges</a><a class="chip chip-link" href="directory/?q=retreats">Retreats</a></p>
-    <ul class="dock">
+    <ul class="dock dock-home" aria-label="Rooms">
       <li><a class="app" href="read/" data-r="read"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 5.5c2.500-1 5.500-1 8 .5 2.500-1.500 5.500-1.500 8-.5v13c-2.500-1-5.500-1-8 .5-2.500-1.500-5.500-1.500-8-.5zM12 6v13"/>
 </svg>
@@ -170,24 +128,27 @@
   </div>
 </section>
 
-<section class="band band-saved" data-saved-home hidden>
+<section class="band band-now">
   <div class="wrap">
-    <div class="band-head"><h2>Saved by you</h2><a class="more" href="saved/">All saved</a></div>
-    <ul class="dir-list" data-saved-list data-limit="6"></ul>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="band-head"><h2>New episodes</h2><a class="more" href="listen/">All 70 shows</a></div>
-    <ul class="row row-covers"><li class="epc">
-  <button class="epc-cover play" type="button" data-audio="https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/pfx.vpixl.com/kb0yJ/claritaspod.com/measure/mgln.ai/e/121/traffic.megaphone.fm/BVDWV1074669376.mp3" data-title="Shocking Evidence for Life After Death? (John Burke) | Ep. 607" data-show="Pints With Aquinas" data-art="https://megaphone-images.spotifycdn.com/podcasts/690fb412-d080-11f0-95d5-2bd7a59460fd/image/4d72a28e532671bf0798760a193c31d6.png?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress" aria-label="Play Shocking Evidence for Life After Death? (John Burke) | Ep. 607">
-<img src="https://megaphone-images.spotifycdn.com/podcasts/690fb412-d080-11f0-95d5-2bd7a59460fd/image/4d72a28e532671bf0798760a193c31d6.png?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300">    <span class="epc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg></span>
-  </button>
-  <span class="epc-show">Pints With Aquinas</span>
-  <a class="epc-title" href="None">Shocking Evidence for Life After Death? (John Burke) | Ep. 607</a>
-</li>
-<li class="epc">
+    <h2 class="sr-only">New today</h2>
+    <div class="seg" role="tablist" aria-label="New today" data-tabs hidden>
+      <span class="seg-thumb" aria-hidden="true"></span>
+      <button class="seg-tab" role="tab" type="button" id="tab-listen" aria-controls="panel-listen" aria-selected="true">Listen</button>
+      <button class="seg-tab" role="tab" type="button" id="tab-watch" aria-controls="panel-watch" aria-selected="false" tabindex="-1">Watch</button>
+      <button class="seg-tab" role="tab" type="button" id="tab-read" aria-controls="panel-read" aria-selected="false" tabindex="-1">Read</button>
+      <button class="seg-tab" role="tab" type="button" id="tab-books" aria-controls="panel-books" aria-selected="false" tabindex="-1">Books</button>
+    </div>
+    <div class="panels">
+      <div class="panel" id="panel-listen" role="tabpanel" aria-labelledby="tab-listen" data-r="listen">
+        <div class="band-head"><h3>New episodes</h3><a class="more" href="listen/">All 70 shows</a></div>
+        <div class="listen-top">
+          <article class="tcard tcard-art feat">
+            <img class="tcard-bg" src="https://megaphone-images.spotifycdn.com/podcasts/690fb412-d080-11f0-95d5-2bd7a59460fd/image/4d72a28e532671bf0798760a193c31d6.png?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress" alt="" referrerpolicy="no-referrer">
+            <div class="tcard-head"><img class="tcard-cover" src="https://megaphone-images.spotifycdn.com/podcasts/690fb412-d080-11f0-95d5-2bd7a59460fd/image/4d72a28e532671bf0798760a193c31d6.png?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress" alt="" width="72" height="72" referrerpolicy="no-referrer"><p class="tcard-kicker">Newest<span>Pints With Aquinas</span></p></div>
+            <h4 class="tcard-title"><a href="None">Shocking Evidence for Life After Death? (John Burke) | Ep. 607</a></h4>
+            <button class="tcard-go play" type="button" data-audio="https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/pfx.vpixl.com/kb0yJ/claritaspod.com/measure/mgln.ai/e/121/traffic.megaphone.fm/BVDWV1074669376.mp3" data-title="Shocking Evidence for Life After Death? (John Burke) | Ep. 607" data-show="Pints With Aquinas" data-art="https://megaphone-images.spotifycdn.com/podcasts/690fb412-d080-11f0-95d5-2bd7a59460fd/image/4d72a28e532671bf0798760a193c31d6.png?ixlib=rails-4.3.1&amp;max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play<span class="sr-only"> Shocking Evidence for Life After Death? (John Burke) | Ep. 607</span></button>
+          </article>
+          <ul class="row row-covers"><li class="epc">
   <button class="epc-cover play" type="button" data-audio="https://audio.cohostcdn.com/show/fedb9eb7-b992-446b-be01-01cd62afd823/episode/77f25425-ed27-48a8-ab9f-be2ad9f89d16/episode_e7096759abf506155caedf75e3c9c2a1.mp3" data-title="Reformation Debate on Justification - Dr. Erik Dempsey" data-show="The Thomistic Institute" data-art="https://files.cohostpodcasting.com/cohost/1ec23f95-40fe-429d-a0f3-244bca6fbb8f/shows/fedb9eb7-b992-446b-be01-01cd62afd823/episodes/77f25425-ed27-48a8-ab9f-be2ad9f89d16/320ed9ba99.jpg" aria-label="Play Reformation Debate on Justification - Dr. Erik Dempsey">
 <img src="https://files.cohostpodcasting.com/cohost/1ec23f95-40fe-429d-a0f3-244bca6fbb8f/shows/fedb9eb7-b992-446b-be01-01cd62afd823/episodes/77f25425-ed27-48a8-ab9f-be2ad9f89d16/320ed9ba99.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300">    <span class="epc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg></span>
   </button>
@@ -279,13 +240,30 @@
   <a class="epc-title" href="https://wordonfire.libsyn.com/wof-549-proudly-american-proudly-catholic">WOF 549: Proudly American, Proudly Catholic</a>
 </li>
 </ul>
-  </div>
-</section>
+        </div>
+        <div class="panel-more">
+          <div class="band-head"><h3>Shows to follow</h3><a class="more" href="listen/#shows">All shows</a></div>
+          <ul class="row row-pods"><li><a class="pod" href="https://podcasts.apple.com/us/podcast/the-fr-mike-schmitz-catholic-podcast/id1200915759"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/84/45/3d/84453d79-4244-3bba-8ae5-d2bddfbac119/mza_8515607687576084455.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">The Fr. Mike Schmitz Catholic Podcast</span></a></li>
+<li><a class="pod" href="https://podcasts.apple.com/us/podcast/the-word-on-fire-show-catholic-faith-and-culture/id1065019039"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/8a/68/72/8a687278-ecba-0471-0f5d-8e831d0aac8a/mza_11737134873248527109.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">The Word on Fire Show - Catholic Faith and Culture</span></a></li>
+<li><a class="pod" href="https://podcasts.apple.com/us/podcast/chris-stefanick-catholic-show/id1611370672"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/91/14/1d/91141dff-2680-c635-45cf-d4138e5db86c/mza_437830546065831902.png/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">Chris Stefanick Catholic Show</span></a></li>
+<li><a class="pod" href="https://podcasts.apple.com/us/podcast/the-catholic-guy-shows-podcast/id1507204952"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/3e/61/56/3e615650-2f28-8618-c3ba-af87afb970a0/mza_7069483256323067355.png/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">The Catholic Guy Show&#39;s Podcast</span></a></li>
+<li><a class="pod" href="https://podcasts.apple.com/us/podcast/forte-catholic/id1162464998"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5f/48/d9/5f48d942-77c9-3ceb-1d0e-ca57cb058188/mza_3737573525586403893.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">Forte Catholic</span></a></li>
+<li><a class="pod" href="https://podcasts.apple.com/us/podcast/catching-foxes/id1024003985"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/20/11/44/201144b5-ae16-f2b2-716b-55b8e6f8b7ae/mza_3595961327613343650.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">Catching Foxes</span></a></li>
+<li><a class="pod" href="https://podcasts.apple.com/us/podcast/first-things-podcast/id985719424"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/db/4e/67/db4e6773-1d37-16be-5016-025a63c06494/mza_6479993922813369686.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">First Things Podcast</span></a></li>
+<li><a class="pod" href="https://podcasts.apple.com/us/podcast/joe-in-black-ministries-podcast/id1573518875"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/1e/c1/40/1ec14006-8705-b076-2fe7-cb563566d407/mza_11932791124100569497.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">Joe In Black Ministries Podcast</span></a></li>
+<li><a class="pod" href="https://podcasts.apple.com/us/podcast/the-jimmy-akin-podcast/id1770328481"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/d2/13/a6/d213a6c3-bf43-1fe6-ff2f-33dd84c3eb09/mza_12336094551808264388.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">The Jimmy Akin Podcast</span></a></li>
+<li><a class="pod" href="https://podcasts.apple.com/us/podcast/shameless-popery/id1655970197"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/2d/b9/7f/2db97f20-3ebe-26ba-49d4-293d1c9d836b/mza_9411047259414106088.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">Shameless Popery</span></a></li>
+<li><a class="pod" href="https://podcasts.apple.com/us/podcast/dr-karlo/id1870719086"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/74/19/e7/7419e774-9bc7-1c80-e97a-3fd5222f1442/mza_9641677359693888971.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">Dr. Karlo</span></a></li>
+<li><a class="pod" href="https://podcasts.apple.com/us/podcast/the-cordial-catholic/id1458520015"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bc/5a/28/bc5a287f-d064-a4bf-81d7-9a83a7b320a3/mza_2414064405099851630.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">The Cordial Catholic</span></a></li>
+<li><a class="pod" href="https://podcasts.apple.com/us/podcast/the-catechism-in-a-year-with-fr-mike-schmitz/id1648949780"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/c9/9f/6f/c99f6f42-987e-2c81-bd25-c6c87d2a0db7/mza_9362465263115833762.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">The Catechism in a Year (with Fr. Mike Schmitz)</span></a></li>
+<li><a class="pod" href="https://podcasts.apple.com/us/podcast/catholic-bible-study/id1572653162"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/79/65/d8/7965d8ee-c78e-b79b-13c0-4ec5db1b32b1/mza_7883837064069329312.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">Catholic Bible Study</span></a></li>
+</ul>
+        </div>
+      </div>
 
-<section class="band band-night">
-  <div class="wrap">
-    <div class="band-head"><h2>Most watched this week</h2><a class="more" href="watch/">All video</a></div>
-    <ul class="row row-vids"><li class="vid" style="--h:35">
+      <div class="panel" id="panel-watch" role="tabpanel" aria-labelledby="tab-watch" data-r="watch">
+        <div class="band-head"><h3>Most watched this week</h3><a class="more" href="watch/">All video</a></div>
+        <ul class="row row-vids"><li class="vid" style="--h:35">
   <button class="vid-poster" type="button" data-yt="kaXiV4oPqa4" aria-label="Play O Come, O Come, Emmanuel! — Bishop Barron&#39;s Sunday Sermon">
 <img class="vid-bg" src="https://static.libsyn.com/p/assets/4/5/5/7/45572c803260f9f25f2e77a3093c12a1/2203_WOF_show_podcast_copy.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">    <span class="vid-top"><img class="vid-cover" src="https://static.libsyn.com/p/assets/4/5/5/7/45572c803260f9f25f2e77a3093c12a1/2203_WOF_show_podcast_copy.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" width="44" height="44"><span class="vid-src">Bishop Robert Barron</span></span>
     <span class="vid-name">O Come, O Come, Emmanuel! — Bishop Barron&#39;s Sunday Sermon</span>
@@ -298,7 +276,7 @@
   <button class="vid-poster" type="button" data-yt="1WVh7P3m2Q4" aria-label="Play Nobody Asked, But Fr. Mike Has Thoughts">
 <img class="vid-bg" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/84/45/3d/84453d79-4244-3bba-8ae5-d2bddfbac119/mza_8515607687576084455.jpg/300x300bb.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">    <span class="vid-top"><img class="vid-cover" src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/84/45/3d/84453d79-4244-3bba-8ae5-d2bddfbac119/mza_8515607687576084455.jpg/300x300bb.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" width="44" height="44"><span class="vid-src">Ascension Presents</span></span>
     <span class="vid-name">Nobody Asked, But Fr. Mike Has Thoughts</span>
-    <span class="vid-meta">4 days ago, 162K views</span>
+    <span class="vid-meta">5 days ago, 162K views</span>
     <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
   </button>
   <a class="vid-link" href="https://www.youtube.com/watch?v=1WVh7P3m2Q4">Open on YouTube</a>
@@ -340,22 +318,20 @@
   <a class="vid-link" href="https://www.youtube.com/watch?v=Qy31YQanDAw">Open on YouTube</a>
 </li>
 </ul>
-  </div>
-</section>
+      </div>
 
-<section class="band">
-  <div class="wrap">
-    <div class="band-head"><h2>Worth reading today</h2><a class="more" href="read/">All writing</a></div>
-    <div class="reads">
-      <a class="lead-story" href="https://www.pillarcatholic.com/p/leo-convenes-third-extraordinary" style="--h:160">
-        <span class="lead-src"><span class="src-m" aria-hidden="true">P</span><span class="lead-name">The Pillar</span><span class="when">3 hours ago</span></span>
-        <span class="lead-title">Leo convenes third extraordinary consistory for February</span>
-<span class="lead-sum">The consistory will likely mark the first time the College of Cardinals has gathered with fewer than the legally maximum number of electors.</span>        <span class="lead-go">Read it</span>
-      </a>
-      <div class="reads-list"><article class="story" style="--h:200">
+      <div class="panel" id="panel-read" role="tabpanel" aria-labelledby="tab-read" data-r="read">
+        <div class="band-head"><h3>Worth reading today</h3><a class="more" href="read/">All writing</a></div>
+        <div class="reads">
+          <a class="lead-story" href="https://www.pillarcatholic.com/p/leo-convenes-third-extraordinary" style="--h:160">
+            <span class="lead-src"><span class="src-m" aria-hidden="true">P</span><span class="lead-name">The Pillar</span><span class="when">4 hours ago</span></span>
+            <span class="lead-title">Leo convenes third extraordinary consistory for February</span>
+<span class="lead-sum">The consistory will likely mark the first time the College of Cardinals has gathered with fewer than the legally maximum number of electors.</span>            <span class="lead-go">Read it</span>
+          </a>
+          <div class="reads-list"><article class="story" style="--h:200">
   <span class="src-m" aria-hidden="true">W</span>
   <div class="story-text">
-    <p class="rubric">Where Peter Is<span class="when">4 hours ago</span></p>
+    <p class="rubric">Where Peter Is<span class="when">5 hours ago</span></p>
     <h3 class="story-title"><a href="https://wherepeteris.com/ten-takeaways-from-pope-franciss-private-diary/">Ten Takeaways from Pope Francis’s Private Diary</a></h3>
   </div>
 </article>
@@ -388,14 +364,58 @@
   </div>
 </article>
 </div>
-    </div>
+        </div>
+        <div class="panel-more">
+          <div class="band-head"><h3>From the news</h3><a class="more" href="read/#latest-news">More news</a></div>
+          <div class="reads-list reads-cols"><article class="story" style="--h:185">
+  <span class="src-m" aria-hidden="true">O</span>
+  <div class="story-text">
+    <p class="rubric">OSV News<span class="when">1 hour ago</span></p>
+    <h3 class="story-title"><a href="https://www.osvnews.com/2-us-bishops-travel-to-cuba-amid-islands-spiraling-humanitarian-crisis/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=2-us-bishops-travel-to-cuba-amid-islands-spiraling-humanitarian-crisis">2 US bishops travel to Cuba amid island’s spiraling humanitarian crisis</a></h3>
   </div>
-</section>
+</article>
+<article class="story" style="--h:225">
+  <span class="src-m" aria-hidden="true">E</span>
+  <div class="story-text">
+    <p class="rubric">EWTN News<span class="when">3 hours ago</span></p>
+    <h3 class="story-title"><a href="https://www.ewtnnews.com/world/africa/polish-priest-known-for-humanitarian-work-in-africa-and-middle-east-found-dead-in-cameroon">Polish priest known for humanitarian work in Africa and Middle East found dead in Cameroon</a></h3>
+  </div>
+</article>
+<article class="story" style="--h:35">
+  <span class="src-m" aria-hidden="true">C</span>
+  <div class="story-text">
+    <p class="rubric">Catholic World Report<span class="when">3 hours ago</span></p>
+    <h3 class="story-title"><a href="https://www.catholicworldreport.com/2026/11/30/polish-priest-known-for-humanitarian-work-in-africa-and-middle-east-found-dead-in-cameroon/">Polish priest known for humanitarian work in Africa and Middle East found dead in Cameroon</a></h3>
+  </div>
+</article>
+<article class="story" style="--h:15">
+  <span class="src-m" aria-hidden="true">V</span>
+  <div class="story-text">
+    <p class="rubric">Vatican News<span class="when">6 hours ago</span></p>
+    <h3 class="story-title"><a href="https://www.vaticannews.va/en/africa/news/2026-11/priests-of-the-sacred-heart-commemorate-congregation-milestones.html">Priests of the Sacred Heart commemorate congregation milestones</a></h3>
+  </div>
+</article>
+<article class="story" style="--h:350">
+  <span class="src-m" aria-hidden="true">A</span>
+  <div class="story-text">
+    <p class="rubric">Angelus<span class="when">7 hours ago</span></p>
+    <h3 class="story-title"><a href="https://angelusnews.com/news/leo-1st-sunday-advent-parish-visit">On the first Sunday of Advent, Pope Leo urges families to pray and stay vigilant</a></h3>
+  </div>
+</article>
+<article class="story" style="--h:330">
+  <span class="src-m" aria-hidden="true">A</span>
+  <div class="story-text">
+    <p class="rubric">Aleteia<span class="when">10 hours ago</span></p>
+    <h3 class="story-title"><a href="https://aleteia.org/2026/11/30/leo-xiv-looks-to-augustine-for-interreligious-dialogue/">Leo XIV looks to Augustine for interreligious dialogue</a></h3>
+  </div>
+</article>
+</div>
+        </div>
+      </div>
 
-<section class="band band-tint">
-  <div class="wrap">
-    <div class="band-head"><h2>Books people are reading</h2><a class="more" href="read/books/">All 168 books</a></div>
-    <ul class="row row-books"><li><a class="bk" href="https://openlibrary.org/works/OL16239209W"><img src="https://covers.openlibrary.org/b/id/11601373-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Catholicism</span><span class="bk-author">Bishop Robert Barron</span></a></li>
+      <div class="panel" id="panel-books" role="tabpanel" aria-labelledby="tab-books" data-r="read">
+        <div class="band-head"><h3>Books people are reading</h3><a class="more" href="read/books/">All 168 books</a></div>
+        <ul class="row row-books"><li><a class="bk" href="https://openlibrary.org/works/OL16239209W"><img src="https://covers.openlibrary.org/b/id/11601373-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Catholicism</span><span class="bk-author">Bishop Robert Barron</span></a></li>
 <li><a class="bk" href="https://openlibrary.org/works/OL82159W"><img src="https://covers.openlibrary.org/b/id/698202-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Rome Sweet Home</span><span class="bk-author">Scott Hahn</span></a></li>
 <li><a class="bk" href="https://openlibrary.org/works/OL24319807W"><img src="https://covers.openlibrary.org/b/id/10838214-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Why We&#39;re Catholic</span><span class="bk-author">Trent Horn</span></a></li>
 <li><a class="bk" href="https://openlibrary.org/works/OL41906649W"><img src="https://covers.openlibrary.org/b/id/14909654-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Rediscover Catholicism</span><span class="bk-author">Matthew Kelly</span></a></li>
@@ -404,17 +424,51 @@
 <li><a class="bk" href="https://openlibrary.org/works/OL15829732W"><img src="https://covers.openlibrary.org/b/id/6793930-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Catholic Christianity</span><span class="bk-author">Peter Kreeft</span></a></li>
 <li><a class="bk" href="https://openlibrary.org/works/OL5757847W"><img src="https://covers.openlibrary.org/b/id/952967-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Surprised by Truth 2</span><span class="bk-author">Patrick Madrid</span></a></li>
 <li><a class="bk" href="https://openlibrary.org/works/OL21802469W"><img src="https://covers.openlibrary.org/b/id/12480233-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Something Other Than God</span><span class="bk-author">Jennifer Fulwiler</span></a></li>
-<li><a class="bk" href="https://openlibrary.org/works/OL27513W"><img src="https://covers.openlibrary.org/b/id/14656497-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">The Fellowship of the Ring</span><span class="bk-author">J.R.R. Tolkien</span></a></li>
+</ul>
+        <div class="panel-more">
+          <div class="band-head"><h3>Fiction</h3><a class="more" href="read/books/#fiction">More fiction</a></div>
+          <ul class="row row-books"><li><a class="bk" href="https://openlibrary.org/works/OL27513W"><img src="https://covers.openlibrary.org/b/id/14656497-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">The Fellowship of the Ring</span><span class="bk-author">J.R.R. Tolkien</span></a></li>
 <li><a class="bk" href="https://openlibrary.org/works/OL27482W"><img src="https://covers.openlibrary.org/b/id/14627509-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">The Hobbit</span><span class="bk-author">J.R.R. Tolkien</span></a></li>
 <li><a class="bk" href="https://openlibrary.org/works/OL5721394W"><img src="https://covers.openlibrary.org/b/id/2560441-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Brideshead Revisited</span><span class="bk-author">Evelyn Waugh</span></a></li>
 <li><a class="bk" href="https://openlibrary.org/works/OL106084W"><img src="https://covers.openlibrary.org/b/id/4345363-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">The Power and the Glory</span><span class="bk-author">Graham Greene</span></a></li>
 <li><a class="bk" href="https://openlibrary.org/works/OL65288W"><img src="https://covers.openlibrary.org/b/id/11103903-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">A Good Man Is Hard to Find</span><span class="bk-author">Flannery O&#39;Connor</span></a></li>
 <li><a class="bk" href="https://openlibrary.org/works/OL69210W"><img src="https://covers.openlibrary.org/b/id/212758-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Kristin Lavransdatter</span><span class="bk-author">Sigrid Undset</span></a></li>
+<li><a class="bk" href="https://openlibrary.org/works/OL20307791W"><img src="https://covers.openlibrary.org/b/id/8967949-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Silence</span><span class="bk-author">Shūsaku Endō</span></a></li>
+<li><a class="bk" href="https://openlibrary.org/works/OL2626638W"><img src="https://covers.openlibrary.org/b/id/10221348-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">A Canticle for Leibowitz</span><span class="bk-author">Walter M. Miller Jr.</span></a></li>
+<li><a class="bk" href="https://openlibrary.org/works/OL8642869W"><img src="https://covers.openlibrary.org/b/id/698334-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Father Elijah</span><span class="bk-author">Michael D. O&#39;Brien</span></a></li>
+<li><a class="bk" href="https://openlibrary.org/works/OL76341W"><img src="https://covers.openlibrary.org/b/id/94081-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">The Innocence of Father Brown</span><span class="bk-author">Gilbert Keith Chesterton</span></a></li>
+<li><a class="bk" href="https://openlibrary.org/works/OL76487W"><img src="https://covers.openlibrary.org/b/id/8242857-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">The Man Who Was Thursday</span><span class="bk-author">Gilbert Keith Chesterton</span></a></li>
+<li><a class="bk" href="https://openlibrary.org/works/OL50103W"><img src="https://covers.openlibrary.org/b/id/2114295-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Lord of the World</span><span class="bk-author">Robert Hugh Benson</span></a></li>
+<li><a class="bk" href="https://openlibrary.org/works/OL38282W"><img src="https://covers.openlibrary.org/b/id/291181-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">The Moviegoer</span><span class="bk-author">Walker Percy</span></a></li>
+<li><a class="bk" href="https://openlibrary.org/works/OL12832W"><img src="https://covers.openlibrary.org/b/id/6833506-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">Death Comes for the Archbishop</span><span class="bk-author">Willa Cather</span></a></li>
+<li><a class="bk" href="https://openlibrary.org/works/OL1825437W"><img src="https://covers.openlibrary.org/b/id/631965-M.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">In This House of Brede</span><span class="bk-author">Rumer Godden</span></a></li>
 </ul>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band band-saved" data-saved-home hidden>
+  <div class="wrap">
+    <div class="band-head"><h2>Saved by you</h2><a class="more" href="saved/">All saved</a></div>
+    <ul class="dir-list" data-saved-list data-limit="6"></ul>
+  </div>
+</section>
+
+<section class="band band-near">
+  <div class="wrap">
+    <div class="near-card" data-near-wrap>
+      <div class="near-body" data-near>
+        <h2>The Church near you</h2>
+        <p>Dioceses, cathedrals, universities and schools in 189 countries.</p>
+        <p class="near-links"><a class="btn btn-hero" href="near/">Choose your country</a><a class="btn btn-glass" href="https://www.masstimes.org/">Find a Mass</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-start">
   <div class="wrap">
     <div class="band-head"><h2>Start somewhere</h2><a class="more" href="browse/">Browse everything</a></div>
     <ul class="row row-colls">
@@ -445,74 +499,6 @@
     </ul>
   </div>
 </section>
-
-<section class="band band-near">
-  <div class="wrap">
-    <div class="near-card" data-near-wrap>
-      <div class="near-body" data-near>
-        <h2>The Church near you</h2>
-        <p>Dioceses, cathedrals, universities and schools in 189 countries.</p>
-        <p class="near-links"><a class="btn btn-hero" href="near/">Choose your country</a><a class="btn btn-glass" href="https://www.masstimes.org/">Find a Mass</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band band-tint">
-  <div class="wrap split">
-    <div>
-      <div class="band-head"><h2>From the news</h2><a class="more" href="read/#latest-news">More news</a></div>
-      <div class="reads-list"><article class="story" style="--h:185">
-  <span class="src-m" aria-hidden="true">O</span>
-  <div class="story-text">
-    <p class="rubric">OSV News<span class="when">29 min ago</span></p>
-    <h3 class="story-title"><a href="https://www.osvnews.com/2-us-bishops-travel-to-cuba-amid-islands-spiraling-humanitarian-crisis/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=2-us-bishops-travel-to-cuba-amid-islands-spiraling-humanitarian-crisis">2 US bishops travel to Cuba amid island’s spiraling humanitarian crisis</a></h3>
-  </div>
-</article>
-<article class="story" style="--h:225">
-  <span class="src-m" aria-hidden="true">E</span>
-  <div class="story-text">
-    <p class="rubric">EWTN News<span class="when">2 hours ago</span></p>
-    <h3 class="story-title"><a href="https://www.ewtnnews.com/world/africa/polish-priest-known-for-humanitarian-work-in-africa-and-middle-east-found-dead-in-cameroon">Polish priest known for humanitarian work in Africa and Middle East found dead in Cameroon</a></h3>
-  </div>
-</article>
-<article class="story" style="--h:35">
-  <span class="src-m" aria-hidden="true">C</span>
-  <div class="story-text">
-    <p class="rubric">Catholic World Report<span class="when">2 hours ago</span></p>
-    <h3 class="story-title"><a href="https://www.catholicworldreport.com/2026/11/30/polish-priest-known-for-humanitarian-work-in-africa-and-middle-east-found-dead-in-cameroon/">Polish priest known for humanitarian work in Africa and Middle East found dead in Cameroon</a></h3>
-  </div>
-</article>
-<article class="story" style="--h:15">
-  <span class="src-m" aria-hidden="true">V</span>
-  <div class="story-text">
-    <p class="rubric">Vatican News<span class="when">5 hours ago</span></p>
-    <h3 class="story-title"><a href="https://www.vaticannews.va/en/africa/news/2026-11/priests-of-the-sacred-heart-commemorate-congregation-milestones.html">Priests of the Sacred Heart commemorate congregation milestones</a></h3>
-  </div>
-</article>
-<article class="story" style="--h:350">
-  <span class="src-m" aria-hidden="true">A</span>
-  <div class="story-text">
-    <p class="rubric">Angelus<span class="when">6 hours ago</span></p>
-    <h3 class="story-title"><a href="https://angelusnews.com/news/leo-1st-sunday-advent-parish-visit">On the first Sunday of Advent, Pope Leo urges families to pray and stay vigilant</a></h3>
-  </div>
-</article>
-</div>
-    </div>
-    <div>
-      <div class="band-head"><h2>Shows to follow</h2><a class="more" href="listen/#shows">All shows</a></div>
-      <ul class="pods pods-small"><li><a class="pod" href="https://podcasts.apple.com/us/podcast/the-fr-mike-schmitz-catholic-podcast/id1200915759"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/84/45/3d/84453d79-4244-3bba-8ae5-d2bddfbac119/mza_8515607687576084455.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">The Fr. Mike Schmitz Catholic Podcast</span></a></li>
-<li><a class="pod" href="https://podcasts.apple.com/us/podcast/the-word-on-fire-show-catholic-faith-and-culture/id1065019039"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/8a/68/72/8a687278-ecba-0471-0f5d-8e831d0aac8a/mza_11737134873248527109.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">The Word on Fire Show - Catholic Faith and Culture</span></a></li>
-<li><a class="pod" href="https://podcasts.apple.com/us/podcast/chris-stefanick-catholic-show/id1611370672"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/91/14/1d/91141dff-2680-c635-45cf-d4138e5db86c/mza_437830546065831902.png/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">Chris Stefanick Catholic Show</span></a></li>
-<li><a class="pod" href="https://podcasts.apple.com/us/podcast/the-catholic-guy-shows-podcast/id1507204952"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/3e/61/56/3e615650-2f28-8618-c3ba-af87afb970a0/mza_7069483256323067355.png/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">The Catholic Guy Show&#39;s Podcast</span></a></li>
-<li><a class="pod" href="https://podcasts.apple.com/us/podcast/forte-catholic/id1162464998"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5f/48/d9/5f48d942-77c9-3ceb-1d0e-ca57cb058188/mza_3737573525586403893.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">Forte Catholic</span></a></li>
-<li><a class="pod" href="https://podcasts.apple.com/us/podcast/catching-foxes/id1024003985"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/20/11/44/201144b5-ae16-f2b2-716b-55b8e6f8b7ae/mza_3595961327613343650.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">Catching Foxes</span></a></li>
-<li><a class="pod" href="https://podcasts.apple.com/us/podcast/first-things-podcast/id985719424"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/db/4e/67/db4e6773-1d37-16be-5016-025a63c06494/mza_6479993922813369686.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">First Things Podcast</span></a></li>
-<li><a class="pod" href="https://podcasts.apple.com/us/podcast/joe-in-black-ministries-podcast/id1573518875"><img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/1e/c1/40/1ec14006-8705-b076-2fe7-cb563566d407/mza_11932791124100569497.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="pod-name">Joe In Black Ministries Podcast</span></a></li>
-</ul>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer class="footer">
@@ -520,7 +506,7 @@
     <div>
       <p class="footer-brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor" fill-opacity=".58"><circle cx="24" cy="13.500" r="12"/><circle cx="34.500" cy="24" r="12"/><circle cx="24" cy="34.500" r="12"/><circle cx="13.500" cy="24" r="12"/></g></svg>Koinonia</p>
       <p class="footer-greek" lang="grc">κοινωνία, fellowship, communion</p>
-      <p class="muted small">The Catholic home base, kept by the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>. Updated 5:29 PM ET, November 30.</p>
+      <p class="muted small">The Catholic home base, kept by the <a href="https://likoudislegacy.com">Likoudis Legacy Foundation</a>. Updated 6:30 PM ET, November 30.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="browse/">Browse everything</a>
@@ -537,7 +523,7 @@
 </footer>
 
 <nav class="tabbar" aria-label="Quick links"><div class="tabbar-in">
-  <a href="" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6 9h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Today</a>
+  <a href="" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.200 12 4l8 7.200V20h-5.200v-5.600H9.200V20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Today</a>
   <button type="button" data-rooms><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Rooms</button>
   <a href="near/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.500" r="2.300" fill="currentColor"/></svg>Near you</a>
   <a href="saved/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 4h11v16l-5.500-3.800L6.500 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Saved</a>
@@ -547,7 +533,7 @@
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-label="Rooms">
     <span class="sheet-grip" aria-hidden="true"></span>
-    <p class="sheet-title">Rooms</p>
+    <p class="sheet-title">All rooms</p>
     <div class="dock dock-sheet"><a class="app" href="read/" data-r="read"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 5.5c2.500-1 5.500-1 8 .5 2.500-1.500 5.500-1.500 8-.5v13c-2.500-1-5.500-1-8 .5-2.500-1.500-5.500-1.500-8-.5zM12 6v13"/>
 </svg>
@@ -595,7 +581,8 @@
       <input id="soq" type="search" placeholder="Search for anything Catholic" autocomplete="off">
       <button type="button" class="so-close" data-so-close>Close</button>
     </div>
-    <p class="so-hint small muted" id="sohint">Try marriage, rosary, jobs, or the name of a country.</p>
+    <p class="so-hint small muted" id="sohint">Popular searches</p>
+    <p class="chips so-chips" id="sochips"><button class="chip" type="button" data-q="marriage">Marriage</button><button class="chip" type="button" data-q="podcasts">Podcasts</button><button class="chip" type="button" data-q="jobs">Jobs</button><button class="chip" type="button" data-q="rosary">Rosary</button><button class="chip" type="button" data-q="young adults">Young adults</button><button class="chip" type="button" data-q="bible">Bible</button><button class="chip" type="button" data-q="colleges">Colleges</button><button class="chip" type="button" data-q="retreats">Retreats</button></p>
     <div class="dock dock-sheet" id="sorooms"><a class="app" href="read/" data-r="read"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 5.5c2.500-1 5.500-1 8 .5 2.500-1.500 5.500-1.500 8-.5v13c-2.500-1-5.500-1-8 .5-2.500-1.500-5.500-1.500-8-.5zM12 6v13"/>
 </svg>
@@ -645,6 +632,7 @@
     <button class="player-close" id="playerClose" aria-label="Close player">×</button>
   </div>
 </div>
-<script src="assets/app.js?v=9" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.xml"}}]},"eagerness":"moderate"}]}</script>
+<script src="assets/app.js?v=10" defer></script>
 </body>
 </html>

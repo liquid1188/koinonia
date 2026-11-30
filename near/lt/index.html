@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=9">
-<noscript><style>.nav{display:flex!important}.menu-btn{display:none!important}.at-top .masthead{position:absolute;left:0;right:0}</style></noscript>
+<link rel="stylesheet" href="../../assets/style.css?v=10">
+<noscript><style>.at-top .masthead{position:absolute;left:0;right:0}</style></noscript>
 </head>
 <body class="page-near at-top" data-base="../../" data-r="near">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,20 +28,14 @@
       <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor" fill-opacity=".58"><circle cx="24" cy="13.500" r="12"/><circle cx="34.500" cy="24" r="12"/><circle cx="24" cy="34.500" r="12"/><circle cx="13.500" cy="24" r="12"/></g></svg>
       <span class="brand-word">Koinonia</span>
     </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="../../">Today</a>
       <a href="../../read/">Read</a>
       <a href="../../watch/">Watch</a>
       <a href="../../listen/">Listen</a>
       <a href="../../pray/">Pray</a>
-      <a href="../../learn/">Learn</a>
-      <a href="../../life/">Life</a>
-      <a href="../../gather/">Gather</a>
-      <a href="../../serve/">Serve</a>
-      <a href="../../shop/">Shop</a>
-      <a href="../../church/">Church</a>
       <a href="../../near/" aria-current="page">Near you</a>
+      <button class="nav-rooms" type="button" data-rooms aria-haspopup="dialog">All rooms<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </nav>
     <div class="top-tools">
       <button class="top-search" type="button" data-search-open aria-label="Search Koinonia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.500 15.500 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
@@ -132,7 +126,7 @@
 </footer>
 
 <nav class="tabbar" aria-label="Quick links"><div class="tabbar-in">
-  <a href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6 9h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Today</a>
+  <a href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.200 12 4l8 7.200V20h-5.200v-5.600H9.200V20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Today</a>
   <button type="button" data-rooms><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Rooms</button>
   <a href="../../near/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.500" r="2.300" fill="currentColor"/></svg>Near you</a>
   <a href="../../saved/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 4h11v16l-5.500-3.800L6.500 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Saved</a>
@@ -142,7 +136,7 @@
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-box" role="dialog" aria-modal="true" aria-label="Rooms">
     <span class="sheet-grip" aria-hidden="true"></span>
-    <p class="sheet-title">Rooms</p>
+    <p class="sheet-title">All rooms</p>
     <div class="dock dock-sheet"><a class="app" href="../../read/" data-r="read"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 5.5c2.500-1 5.500-1 8 .5 2.500-1.500 5.500-1.500 8-.5v13c-2.500-1-5.500-1-8 .5-2.500-1.500-5.500-1.500-8-.5zM12 6v13"/>
 </svg>
@@ -190,7 +184,8 @@
       <input id="soq" type="search" placeholder="Search for anything Catholic" autocomplete="off">
       <button type="button" class="so-close" data-so-close>Close</button>
     </div>
-    <p class="so-hint small muted" id="sohint">Try marriage, rosary, jobs, or the name of a country.</p>
+    <p class="so-hint small muted" id="sohint">Popular searches</p>
+    <p class="chips so-chips" id="sochips"><button class="chip" type="button" data-q="marriage">Marriage</button><button class="chip" type="button" data-q="podcasts">Podcasts</button><button class="chip" type="button" data-q="jobs">Jobs</button><button class="chip" type="button" data-q="rosary">Rosary</button><button class="chip" type="button" data-q="young adults">Young adults</button><button class="chip" type="button" data-q="bible">Bible</button><button class="chip" type="button" data-q="colleges">Colleges</button><button class="chip" type="button" data-q="retreats">Retreats</button></p>
     <div class="dock dock-sheet" id="sorooms"><a class="app" href="../../read/" data-r="read"><span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 5.5c2.500-1 5.500-1 8 .5 2.500-1.500 5.500-1.500 8-.5v13c-2.500-1-5.500-1-8 .5-2.500-1.500-5.500-1.500-8-.5zM12 6v13"/>
 </svg>
@@ -240,6 +235,7 @@
     <button class="player-close" id="playerClose" aria-label="Close player">×</button>
   </div>
 </div>
-<script src="../../assets/app.js?v=9" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.xml"}}]},"eagerness":"moderate"}]}</script>
+<script src="../../assets/app.js?v=10" defer></script>
 </body>
 </html>

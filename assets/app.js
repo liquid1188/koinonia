@@ -18,10 +18,15 @@
   }
   if (mb && nav) mb.addEventListener('click', function () { toggleMenu(); });
   var sheet = $('#sheet');
-  $$('[data-rooms]').forEach(function (b) {
-    b.addEventListener('click', function () { if (sheet) sheet.hidden = !sheet.hidden; else if (toggleMenu()) window.scrollTo({ top: 0 }); });
-  });
-  if (sheet) sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.hidden = true; });
+  var sheetFrom = null;
+  function sheetSet(open, from) {
+    if (!sheet) return; sheet.hidden = !open;
+    if (open) { sheetFrom = from || null; var f = $('a', sheet); if (f) f.focus({ preventScroll: true }); }
+    else if (sheetFrom && sheetFrom.focus) sheetFrom.focus({ preventScroll: true });
+    $$('[data-rooms]').forEach(function (b) { b.setAttribute('aria-expanded', open); });
+  }
+  $$('[data-rooms]').forEach(function (b) { b.addEventListener('click', function () { sheetSet(sheet.hidden, b); }); });
+  if (sheet) sheet.addEventListener('click', function (e) { if (e.target === sheet) sheetSet(false); });
 
   /* ---------- the prayer button follows the clock ---------- */
   var hb = $('[data-hours]');
@@ -36,16 +41,26 @@
   /* ---------- the top bar is clear over the hero and solid once you scroll ---------- */
   if (document.body.classList.contains('at-top')) {
     var hero = $('.hero,.page-head'), ticking = false;
-    var setTop = function () { ticking = false; document.body.classList.toggle('at-top', window.scrollY < (hero ? hero.offsetHeight - 70 : 40)); };
+    /* three states: clear at the very top, tinted glass while the header passes beneath, white after it */
+    var setTop = function () {
+      ticking = false; var y = window.scrollY, edge = hero ? hero.offsetHeight - 70 : 40;
+      document.body.classList.toggle('at-top', y < 10);
+      document.body.classList.toggle('over-head', y >= 10 && y < edge);
+    };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(setTop); } }, { passive: true });
     setTop();
   }
 
   /* ---------- shelves: arrows where there is a mouse ---------- */
-  if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    $$('.row').forEach(function (row) {
-      if (row.scrollWidth <= row.clientWidth + 8) return;
-      var head = row.previousElementSibling; if (!head || !head.classList.contains('band-head')) return;
+  var fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function rowNav(scope) {
+    if (!fine) return;
+    $$('.row', scope).forEach(function (row) {
+      if (row._nav || row.scrollWidth <= row.clientWidth + 8) return;
+      var head = row.previousElementSibling;
+      if (!head || !head.classList.contains('band-head')) head = row.parentNode.previousElementSibling;
+      if (!head || !head.classList.contains('band-head')) return;
+      row._nav = true;
       var nav = document.createElement('div'); nav.className = 'row-nav';
       var mk = function (dir, label, d) {
         var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', label);
@@ -60,22 +75,39 @@
     });
   }
 
-  /* ---------- pictures that fail to load step aside ---------- */
-  document.addEventListener('error', function (e) {
-    var t = e.target; if (!t || t.tagName !== 'IMG') return;
-    var f = t.closest('figure'); if (f) f.classList.add('noimg'); else t.style.visibility = 'hidden';
-  }, true);
-
-  /* ---------- videos play in place; the player loads only on a tap ---------- */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('.vid-poster[data-yt]'); if (!b || !b.dataset.yt) return;
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.yt) + '?autoplay=1&rel=0';
-    f.title = b.getAttribute('aria-label') || 'Video';
-    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-    f.allowFullscreen = true; f.loading = 'lazy';
-    b.replaceWith(f);
-  });
+  /* ---------- the home switcher: one panel at a time, remembered on this device ---------- */
+  (function () {
+  var seg = $('[data-tabs]');
+  if (!seg) return;
+  {
+    var tabs = $$('[role=tab]', seg).filter(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    $$('[role=tab]', seg).forEach(function (t) { if (tabs.indexOf(t) < 0) t.remove(); });
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var wrapP = panels[0].parentNode, at = 0;
+    seg.style.setProperty('--n', tabs.length);
+    var show = function (i, focus) {
+      wrapP.style.setProperty('--dir', i >= at ? 1 : -1); at = i;
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+      seg.style.setProperty('--i', i);
+      if (focus) tabs[i].focus();
+      store.set('k-tab', tabs[i].id);
+      rowNav(panels[i]);
+    };
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { show(k); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show((k + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length, true); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0, true); }
+        else if (e.key === 'End') { e.preventDefault(); show(tabs.length - 1, true); }
+      });
+    });
+    seg.hidden = false; wrapP.classList.add('is-tabbed');
+    var saved = store.get('k-tab', ''), start = Math.max(0, tabs.map(function (t) { return t.id; }).indexOf(saved));
+    wrapP.classList.add('no-anim'); show(start);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { wrapP.classList.remove('no-anim'); }); });
+  }
+  })();
+  rowNav(document);
 
   /* ---------- search over any page ---------- */
   var HUE = { Read: 255, Books: 255, Watch: 25, Listen: 300, Pray: 160, Learn: 80, Life: 350, Gather: 200, Serve: 50, Shop: 130, Church: 275, 'Near you': 225,
@@ -84,8 +116,9 @@
   function soRender() {
     var words = soq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     sor.textContent = '';
-    var rooms = $('#sorooms'); if (rooms) rooms.hidden = words.length > 0;
-    if (!words.length || !index) { sohint.hidden = false; sohint.textContent = 'Try marriage, rosary, jobs, or the name of a country.'; return; }
+    var rooms = $('#sorooms'), chips = $('#sochips');
+    if (rooms) rooms.hidden = words.length > 0; if (chips) chips.hidden = words.length > 0;
+    if (!words.length || !index) { sohint.hidden = false; sohint.textContent = 'Popular searches'; return; }
     var hits = index.filter(function (r) { return words.every(function (w) { return r.q.indexOf(w) > -1; }); });
     hits.sort(function (a, b) { return (b.n.indexOf(words[0]) > -1) - (a.n.indexOf(words[0]) > -1); });
     sohint.hidden = hits.length > 0; if (!hits.length) sohint.textContent = 'Nothing matches. Try a broader word.';
@@ -117,6 +150,7 @@
   if (so) {
     $$('[data-search-open]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); soOpen(); }); });
     $$('[data-so-close]').forEach(function (b) { b.addEventListener('click', soClose); });
+    $$('[data-q]', so).forEach(function (b) { b.addEventListener('click', function () { soq.value = b.dataset.q; soq.dispatchEvent(new Event('input')); soq.focus(); }); });
     $$('[data-search-focus]').forEach(function (inp) {
       inp.addEventListener('focus', function () { inp.blur(); soOpen(); });
       var hints = (inp.dataset.hints || '').split('|').filter(Boolean), hi = 0;
@@ -148,7 +182,7 @@
       } else if (e.key === 'Enter') { var go = items[cur > -1 ? cur : 0]; if (go) location.href = go.href; }
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && sheet && !sheet.hidden) sheet.hidden = true;
+      if (e.key === 'Escape' && sheet && !sheet.hidden) sheetSet(false);
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (so.hidden) soOpen(); else soClose(); return; }
       if (e.key === 'Escape' && !so.hidden) soClose();
       else if (e.key === '/' && so.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); soOpen(); }
