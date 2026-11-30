@@ -70,6 +70,8 @@ MYSTERIES = {
     "Glorious": ["The Resurrection", "The Ascension", "The Descent of the Holy Spirit", "The Assumption", "The Coronation of Mary"],
     "Luminous": ["The Baptism of the Lord", "The Wedding at Cana", "The Proclamation of the Kingdom", "The Transfiguration", "The Institution of the Eucharist"],
 }
+# the home page features the newest day of a daily show, so the top card is steady and never a one-off guest episode
+DAILY_SHOWS = ("The Bible in a Year", "The Catechism in a Year")
 # a writer or outlet with no cover gets a steady colour of its own, drawn from the room colours
 SOURCE_HUES = (255, 275, 300, 330, 350, 15, 35, 160, 185, 200, 225)
 PEOPLE = B / "assets/people"  # a square portrait named <slug>.jpg shows on that creator's card
@@ -533,7 +535,7 @@ def build():
 
     ctx = dict(
         today=today, week=liturgy[1:7], saint=saint, theme=theme, themes_all=THEMES, progress=progress, rosary=rosary_for(today),
-        top_ep=next((e for e in latest_by_show.values() if e.get("art")), None), sections=sections, by_id=by_id, countries=countries,
+        top_ep=next((latest_by_show[n] for n in DAILY_SHOWS if latest_by_show.get(n, {}).get("art")), None) or next((e for e in latest_by_show.values() if e.get("art")), None), sections=sections, by_id=by_id, countries=countries,
         substacks=[s for s in SRC["substacks"] if not s.get("hold")], news=feeds["news"],
         substack_items=feeds["substacks"], journal_items=feeds["journals"],
         front_writing=spread(feeds["substacks"], 6), front_news=spread(feeds["news"], 8),
