@@ -4,13 +4,47 @@
 {% block main %}
 {% call pagehead(none, 'pray') %}
     <h1>Pray</h1>
-    <p class="lede">{{ today.title }}. Begin with the readings of the day, pray an hour of the Divine Office, or take up one of the prayers the Church has kept for centuries.</p>
+    <p class="lede">The day, the hours and the prayers of the Church. Begin with the readings, pray an hour of the Divine Office, or take up a prayer the Church has kept for centuries.</p>
     <nav class="jump" aria-label="On this page">
-      <a href="#today">Today's prayer</a><a href="#week">The coming week</a><a href="#prayers">Prayers</a><a href="#intentions-head">Your intentions</a>
+      <a href="#today">Today's prayer</a><a href="{{ base }}apps/">Prayer apps</a><a href="#week">The coming week</a><a href="#prayers">Prayers</a><a href="#intentions-head">Your intentions</a>
       <a href="#listings">All {{ sec.count }} listings</a>
     </nav>
     {{ localbar(base) }}
 {% endcall %}
+
+{# The day in its own colour, with the hour on the reader's clock. This stood at the top of the home page until the home page turned to what is popular. #}
+<section class="band band-day">
+  <div class="wrap">
+    <div class="daycard{% if theme.light %} hero-light{% endif %}" style="--hb:{{ theme.base }};--g1:{{ theme.g1 }};--g2:{{ theme.g2 }};--g3:{{ theme.g3 }}">
+      <p class="hero-date"><span data-greet></span>{{ today.pretty }}</p>
+      <h2 class="daycard-title">{{ today.title }}</h2>
+      {% if day_line %}<p class="hero-line">{{ day_line }}</p>{% endif %}
+      {% if today.also and not day_line.startswith('Also today') %}<p class="hero-also">Also {{ today.also | join(', ') }}</p>{% endif %}
+      {% if saint %}<p class="hero-also">Saint of the day: <a href="{{ saint.link }}">{{ saint.name }}</a></p>{% endif %}
+      <p class="hero-season">
+        <span class="swatch" style="--sw:{{ today.hex }}"></span><span>{{ today.colour_name }}</span>
+        {% if touch and touch.kind == 'advent' %}
+        <span class="wreath" role="img" aria-label="Week {{ touch.lit }} of Advent: {{ touch.lit }} of the 4 candles on the wreath are lit">{% for n in range(4) %}<i class="candle{% if n == 2 %} rose{% endif %}{% if n < touch.lit %} lit{% endif %}"></i>{% endfor %}</span>
+        <span class="hero-count" data-until="{{ touch.until }}" data-one="{{ touch.one }}" data-many="{{ touch.many }}">{{ touch.n }} {{ touch.one if touch.n == 1 else touch.many }}</span>
+        {% else %}
+        {% if progress %}
+        {% if progress.of <= 7 %}<span class="weeks" role="img" aria-label="{{ progress.label }}">{% for n in range(progress.of) %}<i{% if n < progress.n %} class="on"{% endif %}></i>{% endfor %}</span>
+        {% else %}<span class="weeks weeks-bar" role="img" aria-label="{{ progress.label }}"><i class="on" style="width:{{ (100 * progress.n / progress.of) | round | int }}%"></i></span>{% endif %}
+        <span>{{ progress.label }}</span>
+        {% elif today.season %}<span>{{ today.season }}</span>{% endif %}
+        {% if touch and touch.kind == 'count' %}<span class="hero-count" data-until="{{ touch.until }}" data-one="{{ touch.one }}" data-many="{{ touch.many }}">{{ touch.n }} {{ touch.one if touch.n == 1 else touch.many }}</span>{% if touch.note %}<span class="hero-count">{{ touch.note }}</span>{% endif %}
+        {% elif touch and touch.kind == 'day' %}<span class="hero-count">{{ touch.text }}</span>{% endif %}
+        {% endif %}
+      </p>
+      <p class="hero-now" data-now-say hidden></p>
+      <div class="hero-actions" data-now data-readings="{{ today.readings }}" data-season="{{ today.season }}" data-rosary="{{ rosary.name }}">
+        <a class="btn btn-hero" href="{{ today.readings }}">Mass readings</a>
+        <a class="btn btn-glass" href="https://universalis.com/"><span class="live" aria-hidden="true"></span>Liturgy of the Hours</a>
+        <a class="btn btn-glass" href="#today">Today's Rosary</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="today">
   <div class="wrap pray-grid">

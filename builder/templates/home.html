@@ -1,41 +1,39 @@
 {% extends "base.html" %}
 {% from "macros.html" import icon, story, vidtile, bookcard, epcard, podcard %}
 {% block main %}
-{# The top of the page wears the colour of the liturgical day. #}
-<section class="hero{% if theme.light %} hero-light{% endif %}" style="--hb:{{ theme.base }};--g1:{{ theme.g1 }};--g2:{{ theme.g2 }};--g3:{{ theme.g3 }}">
+{# The top of the page is what Catholics are watching now. The liturgical day keeps its colour and one small line, and the rest of it lives on the Pray page. #}
+<section class="hero hero-pop{% if theme.light %} hero-light{% endif %}" style="--hb:{{ theme.base }};--g1:{{ theme.g1 }};--g2:{{ theme.g2 }};--g3:{{ theme.g3 }}">
   <div class="hero-sky" aria-hidden="true">
     <i class="glow glow-1"></i><i class="glow glow-2"></i><i class="glow glow-3"></i>
     <svg class="hero-mark" viewBox="0 0 48 48"><circle cx="24" cy="13.5" r="12"/><circle cx="34.5" cy="24" r="12"/><circle cx="24" cy="34.5" r="12"/><circle cx="13.5" cy="24" r="12"/></svg>
   </div>
   <div class="wrap hero-in">
-    <p class="hero-date"><span data-greet></span>{{ today.pretty }}</p>
-    <h1 class="hero-title{% if today.title | length > 30 %} is-long{% endif %}">{{ today.title }}</h1>
-    {% if day_line %}<p class="hero-line">{{ day_line }}</p>{% endif %}
-    {% if today.also and not day_line.startswith('Also today') %}<p class="hero-also">Also {{ today.also | join(', ') }}</p>{% endif %}
-    {% if saint %}<p class="hero-also">Saint of the day: <a href="{{ saint.link }}">{{ saint.name }}</a></p>{% endif %}
-    <p class="hero-season">
-      <span class="swatch" style="--sw:{{ today.hex }}"></span><span>{{ today.colour_name }}</span>
-      {% if touch and touch.kind == 'advent' %}
-      {# In Advent the wreath takes the place of the week bars: one candle for each week, the third one rose. #}
-      <span class="wreath" role="img" aria-label="Week {{ touch.lit }} of Advent: {{ touch.lit }} of the 4 candles on the wreath are lit">{% for n in range(4) %}<i class="candle{% if n == 2 %} rose{% endif %}{% if n < touch.lit %} lit{% endif %}"></i>{% endfor %}</span>
-      <span class="hero-count" data-until="{{ touch.until }}" data-one="{{ touch.one }}" data-many="{{ touch.many }}">{{ touch.n }} {{ touch.one if touch.n == 1 else touch.many }}</span>
-      {% else %}
-      {% if progress %}
-      {% if progress.of <= 7 %}<span class="weeks" role="img" aria-label="{{ progress.label }}">{% for n in range(progress.of) %}<i{% if n < progress.n %} class="on"{% endif %}></i>{% endfor %}</span>
-      {% else %}<span class="weeks weeks-bar" role="img" aria-label="{{ progress.label }}"><i class="on" style="width:{{ (100 * progress.n / progress.of) | round | int }}%"></i></span>{% endif %}
-      <span>{{ progress.label }}</span>
-      {% elif today.season %}<span>{{ today.season }}</span>{% endif %}
-      {% if touch and touch.kind == 'count' %}<span class="hero-count" data-until="{{ touch.until }}" data-one="{{ touch.one }}" data-many="{{ touch.many }}">{{ touch.n }} {{ touch.one if touch.n == 1 else touch.many }}</span>{% if touch.note %}<span class="hero-count">{{ touch.note }}</span>{% endif %}
-      {% elif touch and touch.kind == 'day' %}<span class="hero-count">{{ touch.text }}</span>{% endif %}
-      {% endif %}
-    </p>
-    {# The line and the order of the buttons follow the hour on the reader's own clock. Without scripts the three buttons stand as they are. #}
-    <p class="hero-now" data-now-say hidden></p>
-    <div class="hero-actions" data-now data-readings="{{ today.readings }}" data-season="{{ today.season }}" data-rosary="{{ rosary.name }}">
-      <a class="btn btn-hero" href="{{ today.readings }}">Mass readings</a>
-      <a class="btn btn-glass" href="https://universalis.com/"><span class="live" aria-hidden="true"></span>Liturgy of the Hours</a>
-      <a class="btn btn-glass" href="{{ base }}pray/#today">Today's Rosary</a>
+    <h1 class="sr-only">Koinonia. What Catholics are watching, hearing, reading and using today</h1>
+    <a class="daychip" href="{{ base }}pray/">
+      <span class="swatch" style="--sw:{{ today.hex }}"></span>
+      <span class="daychip-day">{{ today.title }}</span>
+      {% if touch and touch.until %}<span class="daychip-count" data-until="{{ touch.until }}" data-one="{{ touch.one }}" data-many="{{ touch.many }}">{{ touch.n }} {{ touch.one if touch.n == 1 else touch.many }}</span>{% endif %}
+      <span class="daychip-go">Pray<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    {% if trending %}
+    {% set top = trending[0] %}
+    <p class="hero-date">Trending with Catholics now</p>
+    <h2 class="hero-title pop-title{% if top.title | length > 44 %} is-longer{% endif %}">{{ top.title }}</h2>
+    <p class="pop-meta">{% if top.cover %}<img src="{{ top.cover }}" alt="" width="40" height="40" referrerpolicy="no-referrer">{% endif %}<span>{{ top.source }}, {{ views(top.views) }}, {{ ago(top.date) }}</span></p>
+    <div class="hero-actions">
+      <button class="btn btn-hero" type="button" data-yt="{{ top.vid }}" aria-label="Play {{ top.title }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.500z" fill="currentColor"/></svg>Watch</button>
+      <a class="btn btn-glass" href="{{ base }}watch/">All video</a>
     </div>
+    <ol class="chart" start="2">
+      {% for v in trending[1:5] %}
+      <li data-t="{{ v.date or '' }}"><button type="button" data-yt="{{ v.vid }}" aria-label="Play {{ v.title }}"><span class="chart-n" aria-hidden="true">{{ loop.index + 1 }}</span><span class="chart-t">{{ v.title }}</span><span class="chart-m">{{ v.source }}, {{ views(v.views) }}</span></button></li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="hero-date">{{ today.pretty }}</p>
+    <h2 class="hero-title{% if today.title | length > 30 %} is-long{% endif %}">{{ today.title }}</h2>
+    <div class="hero-actions"><a class="btn btn-hero" href="{{ base }}watch/">Watch</a><a class="btn btn-glass" href="{{ base }}listen/">Listen</a><a class="btn btn-glass" href="{{ base }}read/">Read</a></div>
+    {% endif %}
   </div>
 </section>
 
@@ -52,6 +50,8 @@
       {% for s in sections %}
       <li><a class="app" href="{{ base }}{{ s.id }}/" data-r="{{ s.id }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span></a></li>
       {% endfor %}
+      <li><a class="app" href="{{ base }}apps/" data-r="apps"><span class="app-ic">{{ icon('apps') }}</span><span class="app-name">Apps</span></a></li>
+      <li><a class="app" href="{{ base }}ask/" data-r="guide"><span class="app-ic">{{ icon('ask') }}</span><span class="app-name">Ask</span></a></li>
       <li><a class="app" href="{{ base }}near/" data-r="near"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span></a></li>
       <li><a class="app" href="{{ base }}browse/" data-r="browse"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span></a></li>
     </ul>
@@ -74,6 +74,44 @@
     </div>
   </div>
 </section>
+
+{# Ranked by use, not by hand. Shows by their place on Apple Podcasts' Christianity chart, apps by how many people have rated them. Both are read again every hour. #}
+{% if top_shows %}
+<section class="band band-top" data-r="listen">
+  <div class="wrap">
+    <div class="band-head"><h2>Top Catholic podcasts</h2><a class="more" href="{{ base }}listen/">All {{ by_id.listen.cats[0].entries | length }} shows</a></div>
+    <p class="band-note">In order of their place on Apple Podcasts today.</p>
+    <ol class="row row-covers row-ranked">
+      {% for e in top_shows %}
+      {% set ep = latest.get(e.name) %}
+      <li class="topc">
+        <span class="topc-art">
+          {% if ep and ep.audio %}<button class="epc-cover play" type="button" data-audio="{{ ep.audio }}" data-title="{{ ep.title }}" data-show="{{ ep.source }}" data-art="{{ ep.art or e.img }}" aria-label="Play the newest episode of {{ e.name }}"><img src="{{ e.img }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"><span class="epc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg></span></button>
+          {% else %}<a class="topc-img" href="{{ e.url }}" tabindex="-1" aria-hidden="true"><img src="{{ e.img }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300"></a>{% endif %}
+          <b class="topc-n" aria-hidden="true">{{ loop.index }}</b>
+        </span>
+        <a class="topc-name" href="{{ e.url }}">{{ e.name }}</a>
+        <span class="topc-chart">No. {{ e.rank }} in Christianity</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+{% if apps %}
+<section class="band band-apps" data-r="apps">
+  <div class="wrap">
+    <div class="band-head"><h2>Apps Catholics use</h2><a class="more" href="{{ base }}apps/">All {{ apps | length }} apps</a></div>
+    <p class="band-note">In order of how many people have rated each on the App Store.</p>
+    <ol class="row row-apps">
+      {% for a in apps[:14] %}
+      <li><a class="appc" href="{{ a.site }}"><img class="appc-ic" src="{{ a.icon }}" alt="" width="96" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="appc-name">{{ a.name }}</span><span class="appc-kind">{{ a.kind }}</span><span class="appc-n">{{ a.count }} ratings</span></a></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
 
 {# One switcher holds what is new. Each panel is one block, with links on for the rest. Without scripts every panel shows. #}
 <section class="band band-now">
@@ -136,6 +174,15 @@
         <ul class="row row-books">{% for b in lib_now[:14] %}{{ bookcard(b, base) }}{% endfor %}</ul>
         <p class="panel-links"><a href="{{ base }}read/books/?shelf=now#all">Current writers</a><a href="{{ base }}read/books/?shelf=FI#all">Fiction</a><a href="{{ base }}read/books/?shelf=KD#all">Children and teens</a></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-ask" data-r="learn">
+  <div class="wrap">
+    <div class="askstrip">
+      <h2>Got a question about the faith?</h2>
+      <p class="askstrip-links"><a class="btn" href="{{ base }}ask/">Ask it here</a><a class="chip" href="https://www.catholic.com/">Catholic Answers</a><a class="chip" href="https://www.catholic.com/audio/cal">Catholic Answers Live</a><a class="chip" href="{{ base }}learn/becoming-catholic/">Becoming Catholic</a><a class="chip" href="{{ base }}learn/">More to learn</a></p>
     </div>
   </div>
 </section>

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros.html" import pagehead %}
+{% block description %}The apps Catholics use most, in order of use: Hallow, Ascension, Amen, FORMED, EWTN, Relevant Radio and more, each with its App Store and Google Play links.{% endblock %}
+{% block main %}
+{% call pagehead(none, 'apps') %}
+    <h1>Apps</h1>
+    <p class="lede">The apps Catholics use, in order of use. The number beside each is how many people have rated it on the App Store. It is read again every hour, so the order moves as the apps do.</p>
+{% endcall %}
+<section class="band">
+  <div class="wrap">
+    <ol class="applist">
+      {% for a in apps %}
+      <li class="appl">
+        <span class="appl-n" aria-hidden="true">{{ loop.index }}</span>
+        <a class="appl-ic" href="{{ a.site }}" tabindex="-1" aria-hidden="true"><img src="{{ a.icon }}" alt="" width="96" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+        <div class="appl-text">
+          <h2 class="appl-name"><a href="{{ a.site }}">{{ a.name }}</a></h2>
+          <p class="appl-meta">{{ a.kind }}, {{ a.count }} ratings{% if a.stars %}, {{ a.stars }} stars{% endif %}</p>
+          <p class="appl-what">{{ a.text }}</p>
+          <p class="appl-links"><a class="chip" href="{{ a.store }}">App Store</a><a class="chip" href="{{ a.play }}">Google Play</a>{% if a.site != a.store %}<a class="chip" href="{{ a.site }}">Website</a>{% endif %}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="muted small applist-note">Counts come from Apple's public App Store listing for the United States. An app that is missing can be <a href="https://github.com/liquid1188/koinonia/discussions/categories/ideas">suggested here</a>.</p>
+  </div>
+</section>
+{% endblock %}

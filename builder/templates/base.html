@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page %}{{ title }} | {% endif %}Koinonia, the Catholic home base</title>
-<meta name="description" content="{% block description %}Everything Catholic in one place: today's liturgy, writing, podcasts, video, books, prayer, help for every stage of life, and the Church near you in {{ n_countries }} countries.{% endblock %}">
+<meta name="description" content="{% block description %}Everything Catholic in one place: what Catholics are watching, hearing, reading and using today, with books, prayer, help for every stage of life, and the Church near you in {{ n_countries }} countries.{% endblock %}">
 {% set bars = {'read': '#1B4FD8', 'watch': '#D81F3F', 'listen': '#6A2BD9', 'pray': '#0A7D6C', 'learn': '#B85705', 'life': '#C81E6B', 'gather': '#0B7DB8', 'serve': '#CC400C', 'shop': '#23803A', 'church': '#4530CF', 'near': '#1463CC'} %}
 <meta name="theme-color" content="{{ theme.base if not page else bars.get(page, '#2A33C9') }}">
 <meta property="og:title" content="Koinonia, the Catholic home base">
-<meta property="og:description" content="{{ today.title }}. Everything Catholic in one place, sorted by what you need and where you are.">
+<meta property="og:description" content="What Catholics are watching, hearing, reading and using today. Everything Catholic in one place.">
 <meta property="og:type" content="website">
 <link rel="icon" href="{{ base }}assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ base }}assets/icon-180.png">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ base }}assets/style.css?v=14">
+<link rel="stylesheet" href="{{ base }}assets/style.css?v=15">
 <script>try{var d=document.documentElement,f=+localStorage.getItem("k-first"),r=localStorage.getItem("k-recent");if(f&&Date.now()-f>864e5)d.classList.add("is-back");if(r&&r.length>2)d.classList.add("has-recent")}catch(e){}</script>
 <noscript><style>.at-top .masthead{position:absolute;left:0;right:0}</style></noscript>
 </head>
@@ -87,7 +87,7 @@
   <div class="sheet-box" role="dialog" aria-modal="true" aria-label="Rooms">
     <span class="sheet-grip" aria-hidden="true"></span>
     <p class="sheet-title">All rooms</p>
-    <div class="dock dock-sheet">{% for s in sections %}<a class="app" href="{{ base }}{{ s.id }}/" data-r="{{ s.id }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span></a>{% endfor %}<a class="app" href="{{ base }}near/" data-r="near"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span></a><a class="app" href="{{ base }}browse/" data-r="browse"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span></a></div>
+    <div class="dock dock-sheet">{% for s in sections %}<a class="app" href="{{ base }}{{ s.id }}/" data-r="{{ s.id }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span></a>{% endfor %}<a class="app" href="{{ base }}apps/" data-r="apps"><span class="app-ic">{{ icon('apps') }}</span><span class="app-name">Apps</span></a><a class="app" href="{{ base }}ask/" data-r="guide"><span class="app-ic">{{ icon('ask') }}</span><span class="app-name">Ask</span></a><a class="app" href="{{ base }}near/" data-r="near"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span></a><a class="app" href="{{ base }}browse/" data-r="browse"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span></a></div>
   </div>
 </div>
 
@@ -100,7 +100,7 @@
     </div>
     <p class="so-hint small muted" id="sohint">Popular searches</p>
     <p class="chips so-chips" id="sochips">{% for q in ['Marriage', 'Podcasts', 'Jobs', 'Rosary', 'Young adults', 'Bible', 'Colleges', 'Retreats'] %}<button class="chip" type="button" data-q="{{ q | lower }}">{{ q }}</button>{% endfor %}</p>
-    <div class="dock dock-sheet" id="sorooms">{% for s in sections %}<a class="app" href="{{ base }}{{ s.id }}/" data-r="{{ s.id }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span></a>{% endfor %}<a class="app" href="{{ base }}near/" data-r="near"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span></a><a class="app" href="{{ base }}browse/" data-r="browse"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span></a></div>
+    <div class="dock dock-sheet" id="sorooms">{% for s in sections %}<a class="app" href="{{ base }}{{ s.id }}/" data-r="{{ s.id }}"><span class="app-ic">{{ icon(s.id) }}</span><span class="app-name">{{ s.label }}</span></a>{% endfor %}<a class="app" href="{{ base }}apps/" data-r="apps"><span class="app-ic">{{ icon('apps') }}</span><span class="app-name">Apps</span></a><a class="app" href="{{ base }}ask/" data-r="guide"><span class="app-ic">{{ icon('ask') }}</span><span class="app-name">Ask</span></a><a class="app" href="{{ base }}near/" data-r="near"><span class="app-ic">{{ icon('near') }}</span><span class="app-name">Near you</span></a><a class="app" href="{{ base }}browse/" data-r="browse"><span class="app-ic">{{ icon('browse') }}</span><span class="app-name">Browse</span></a></div>
     <ul class="so-results" id="sor"></ul>
   </div>
 </div>
@@ -114,7 +114,7 @@
   </div>
 </div>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.xml"}}]},"eagerness":"moderate"}]}</script>
-<script src="{{ base }}assets/app.js?v=12" defer></script>
+<script src="{{ base }}assets/app.js?v=13" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

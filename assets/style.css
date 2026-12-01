@@ -25,6 +25,7 @@
 [data-r=church]{--h:285;--c1:#7C6BFF;--c2:#4530CF;--c3:#C4BBFF}
 [data-r=near]{--h:240;--c1:#38A5FF;--c2:#1463CC;--c3:#A5E4FF}
 [data-r=guide]{--h:185;--c1:#16B8A6;--c2:#0A7469;--c3:#96F2DF}
+[data-r=apps]{--h:232;--c1:#5C7CFA;--c2:#243BB5;--c3:#B5C6FF}
 [data-r],[style*="--h:"]{--lit:oklch(.52 .19 var(--h));--lit-tint:oklch(.965 .028 var(--h));--lit-ink:oklch(.32 .12 var(--h))}
 
 *,*::before,*::after{box-sizing:border-box}
@@ -187,6 +188,7 @@ a.tcard:hover{transform:translateY(-4px)}
 .find button:active{transform:scale(.92)}
 .find button svg{width:1.2rem;height:1.2rem}
 .dock{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.4rem;max-width:64rem;margin:0 auto}
+.dock-home{grid-template-columns:repeat(14,minmax(0,1fr));max-width:72rem}
 .app{display:grid;justify-items:center;gap:.5rem;padding:.55rem .15rem;border-radius:var(--r-m);text-decoration:none;color:var(--ink)}
 .app-ic{display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:27%;color:#fff;background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 10px 18px -10px var(--c2);transition:transform .22s var(--ease)}
 .app-ic .ic{width:1.75rem;height:1.75rem;stroke-width:2}
@@ -782,6 +784,7 @@ body.has-player .footer{padding-bottom:7rem}
   .lead-story{min-height:19rem}
   .reads-list>.story:nth-child(n+5){display:none}
   .dock{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .dock-home{grid-template-columns:repeat(7,minmax(0,1fr))}
   .today-row{grid-auto-columns:min(72vw,17rem);overflow-x:auto;margin-inline:-1.25rem;padding-inline:1.25rem;scroll-padding-inline:1.25rem}
   .row-colls{grid-auto-columns:min(60vw,14.5rem);overflow-x:auto}
   #sorooms{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -853,4 +856,95 @@ body.has-player .footer{padding-bottom:7rem}
   .player-art{width:40px;height:40px}
   .player audio{grid-column:1/-1;grid-row:2}
   body.has-player .footer{padding-bottom:calc(13rem + env(safe-area-inset-bottom))}
+}
+
+/* ---------- popular first: the home page leads with what Catholics are watching, hearing and using ---------- */
+.daychip{display:inline-flex;align-items:center;gap:.55rem;max-width:100%;margin:0 0 clamp(1.1rem,2.6vw,2rem);padding:.36rem .4rem .36rem .75rem;border-radius:999px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--glass-line);color:var(--hi);font:650 .86rem/1.2 var(--sans);text-decoration:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.daychip .swatch{flex:none;width:.7rem;height:.7rem;box-shadow:0 0 0 1.5px var(--hi)}
+.daychip-day{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.daychip-count{flex:none;padding-left:.6rem;border-left:1px solid var(--glass-line);color:var(--hi-2);white-space:nowrap}
+.daychip-go{flex:none;display:inline-flex;align-items:center;gap:.05rem;padding:.32rem .4rem .32rem .7rem;border-radius:999px;background:var(--hi);color:var(--hb);font-weight:750}
+.daychip-go svg{width:.9rem;height:.9rem}
+.hero-pop .hero-date{font-weight:750;letter-spacing:.005em}
+.pop-title{font-size:clamp(2.35rem,1.2rem + 5.4vw,5.2rem);line-height:.94;max-width:15ch;margin:.5rem 0 .85rem;text-wrap:balance}
+.pop-title.is-longer{font-size:clamp(1.95rem,1.15rem + 3.7vw,3.9rem);line-height:.98;max-width:21ch}
+.pop-meta{display:flex;align-items:center;gap:.6rem;margin:0 0 1.25rem;font:650 1rem/1.3 var(--sans);color:var(--hi-2)}
+.pop-meta img{flex:none;width:2.3rem;height:2.3rem;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--glass-line)}
+.hero-pop .hero-actions{padding-bottom:0}
+.hero-pop .btn svg{width:1.15rem;height:1.15rem;margin-left:-.25rem}
+.hero-pop button.btn{border:0;cursor:pointer}
+.chart{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.55rem;margin:clamp(1.2rem,2.6vw,2rem) 0 clamp(.3rem,1.4vw,1rem);padding:0;list-style:none}
+.chart button{display:grid;grid-template-columns:2.2rem minmax(0,1fr);column-gap:.75rem;align-items:center;width:100%;height:100%;padding:.75rem .95rem .75rem .7rem;border:0;border-radius:var(--r-m);background:var(--glass);box-shadow:inset 0 0 0 1px var(--glass-line);color:var(--hi);text-align:left;font:inherit;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .18s var(--ease),background .15s}
+.chart button:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--hi) 20%,transparent)}
+.chart button:active{transform:scale(.98)}
+.chart-n{grid-row:1/3;font:800 2.05rem/1 var(--display);text-align:center}
+.chart-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:700 .97rem/1.22 var(--sans)}
+.chart-m{margin-top:.2rem;font:500 .82rem/1.3 var(--sans);color:var(--hi-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.band-note{margin:-.75rem 0 1.05rem;font:500 .9rem/1.4 var(--sans);color:var(--muted)}
+ol.row{margin:0;padding-left:0;list-style:none}
+.band-top{padding-bottom:calc(var(--space) * .3)}
+.topc-art{position:relative;display:block}
+.topc-img img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;background:var(--mist);box-shadow:0 14px 24px -16px rgba(14,15,20,.55)}
+.topc-n{position:absolute;left:-.3rem;bottom:-.5rem;display:grid;place-items:center;min-width:2.35rem;height:2.35rem;padding:0 .5rem;border-radius:999px;background:var(--ink);color:#fff;font:800 1.12rem/1 var(--display);box-shadow:0 0 0 3px #fff;pointer-events:none}
+.topc-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:.95rem;font:700 .92rem/1.26 var(--sans);text-decoration:none}
+.topc-chart{display:block;margin-top:.18rem;font:600 .78rem/1.3 var(--sans);color:var(--lit-ink)}
+.band-apps{padding-top:calc(var(--space) * .4)}
+.row-apps{grid-auto-columns:6.9rem;gap:1.1rem}
+.appc{display:grid;justify-items:start;gap:.1rem;text-decoration:none}
+.appc-ic{width:5.6rem;height:5.6rem;margin-bottom:.5rem;border-radius:23%;background:var(--mist);box-shadow:0 12px 22px -14px rgba(14,15,20,.6),0 0 0 1px rgba(14,15,20,.06);transition:transform .22s var(--ease)}
+.appc:hover .appc-ic{transform:translateY(-4px)}
+.appc:active .appc-ic{transform:scale(.94)}
+.appc-name{font:700 .9rem/1.2 var(--sans)}
+.appc-kind{font:500 .77rem/1.25 var(--sans);color:var(--muted)}
+.appc-n{font:650 .77rem/1.25 var(--sans);color:var(--lit-ink)}
+.askstrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem 1.6rem;padding:clamp(1.1rem,2.6vw,1.7rem) clamp(1.1rem,2.8vw,2rem);border-radius:var(--r-l);background:var(--lit-tint)}
+.askstrip h2{margin:0;font-size:clamp(1.3rem,1.05rem + .9vw,1.7rem)}
+.askstrip-links{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0}
+.askstrip .btn{background:var(--lit-ink)}
+.band-ask{padding:calc(var(--space) * .2) 0 calc(var(--space) * .5)}
+/* the Apps page */
+.applist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,27rem),1fr));gap:.8rem;margin:0;padding:0;list-style:none}
+.appl{display:grid;grid-template-columns:2rem 4.6rem minmax(0,1fr);column-gap:.9rem;align-items:start;padding:1.05rem 1.1rem 1.05rem .8rem;border-radius:var(--r-l);background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.appl-n{padding-top:.35rem;font:800 1.45rem/1 var(--display);color:var(--muted);text-align:center}
+.appl-ic img{width:4.6rem;height:4.6rem;border-radius:23%;background:var(--mist);box-shadow:0 0 0 1px rgba(14,15,20,.06)}
+.appl-name{margin:0;font:750 1.18rem/1.2 var(--display)}
+.appl-name a{text-decoration:none}
+.appl-meta{margin:.2rem 0 .4rem;font:650 .82rem/1.3 var(--sans);color:var(--lit-ink)}
+.appl-what{margin:0 0 .7rem;font-size:.95rem;line-height:1.42;color:var(--ink-2)}
+.appl-links{display:flex;flex-wrap:wrap;gap:.4rem;margin:0}
+.appl-links .chip{padding:.4rem .75rem;font-size:.8rem}
+.applist-note{margin-top:1.5rem}
+/* the day in its own colour, on the Pray page */
+.band-day{padding-bottom:0}
+.daycard{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.3rem,3.2vw,2.6rem);border-radius:var(--r-xl);color:#fff;background:radial-gradient(120% 130% at 100% 0,var(--g1),transparent 62%),radial-gradient(90% 100% at 0 100%,var(--g2),transparent 62%),var(--hb)}
+.daycard:not(.hero-light){--hi:#fff;--hi-2:rgba(255,255,255,.8);--glass:rgba(255,255,255,.14);--glass-line:rgba(255,255,255,.3)}
+.daycard-title{max-width:18ch;margin:.45rem 0 .8rem;font:800 clamp(2rem,1.3rem + 3.6vw,3.9rem)/.96 var(--display);font-stretch:82%;letter-spacing:-.02em;text-wrap:balance}
+.daycard .hero-actions{flex-wrap:wrap;overflow:visible;margin-inline:0;padding:0}
+/* video plays here, over the page */
+.yt{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:max(1rem,env(safe-area-inset-top)) 1rem 1rem;background:rgba(8,9,14,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.yt-box{width:min(100%,64rem,calc((100dvh - 9rem) * 16 / 9))}
+.yt-frame{position:relative;aspect-ratio:16/9;border-radius:var(--r-m);overflow:hidden;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.85)}
+.yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-bar{display:flex;align-items:center;gap:.6rem;margin-top:.85rem;color:#fff}
+.yt-title{flex:1;min-width:0;margin:0;font:700 1rem/1.3 var(--sans);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.yt-bar a,.yt-bar button{flex:none;padding:.6rem .95rem;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:700 .86rem/1 var(--sans);text-decoration:none;cursor:pointer}
+.yt-bar .yt-close{background:#fff;color:var(--ink)}
+@media (max-width:760px){
+  .daychip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"dot day go" "dot count go";column-gap:.6rem;row-gap:.1rem;align-items:center;padding:.5rem .5rem .5rem .8rem;border-radius:22px;font-size:.84rem}
+  .daychip .swatch{grid-area:dot}
+  .daychip-day{grid-area:day}
+  .daychip-count{grid-area:count;padding-left:0;border-left:0;font-weight:500;font-size:.78rem}
+  .daychip-go{grid-area:go}
+  .pop-meta{font-size:.94rem;margin-bottom:1.05rem}
+  .chart{grid-template-columns:1fr;gap:.45rem}
+  .chart button{padding:.62rem .85rem .62rem .6rem}
+  .chart-n{font-size:1.8rem}
+  .row-apps{grid-auto-columns:5.9rem;gap:.9rem}
+  .appc-ic{width:5rem;height:5rem}
+  .askstrip-links .btn{padding:.7rem 1.05rem}
+  .appl{grid-template-columns:1.5rem 3.8rem minmax(0,1fr);column-gap:.7rem;padding:.9rem .9rem .9rem .6rem}
+  .appl-ic img{width:3.8rem;height:3.8rem}
+  .appl-n{font-size:1.2rem}
+  .yt-bar{flex-wrap:wrap}
+  .yt-title{flex-basis:100%}
 }

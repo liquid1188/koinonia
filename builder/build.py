@@ -18,6 +18,7 @@ import shutil
 import sys
 import time
 import unicodedata
+import urllib.parse
 import urllib.request
 from email.utils import format_datetime
 from pathlib import Path
@@ -49,12 +50,14 @@ SHELF_NAMES = {"SC": "Scripture", "AP": "Apologetics and belief", "PR": "Prayer 
 CURATED_SHELF = {"Start here": "AP", "Scripture and belief": "SC", "Prayer and the inner life": "PR", "Love, family and work": "LF",
                  "Lives": "LV", "Fiction": "FI", "Big ideas": "TH"}
 PODS = json.loads((B / "data/podcasts.json").read_text())
+# the apps Catholics use: App Store id, name, kind, website, what it is
+APPS = [l.split("|") for l in (B / "data/apps.tsv").read_text().splitlines() if l.strip() and not l.startswith("#")]
 DAYS = {k: v for k, v in json.loads((B / "data/days.json").read_text()).items() if not k.startswith("_")}
 PLACES = json.loads((B / "data/places.json").read_text())
 KINDS = [("cathedrals", "Cathedrals", "church"), ("basilicas", "Basilicas", "church"), ("shrines", "National shrines", "pray"), ("churches", "Churches", "church"),
          ("universities", "Universities and colleges", "learn"), ("seminaries", "Seminaries", "learn"), ("schools", "Schools", "learn")]
 # one hue per room: the colour says where you are
-HUES = {"read": 255, "watch": 25, "listen": 300, "pray": 160, "learn": 80, "life": 350, "gather": 200, "serve": 50, "shop": 130, "church": 275, "near": 225, "guide": 185}
+HUES = {"apps": 232, "read": 255, "watch": 25, "listen": 300, "pray": 160, "learn": 80, "life": 350, "gather": 200, "serve": 50, "shop": 130, "church": 275, "near": 225, "guide": 185}
 CHANNEL_SHOW = {"Bishop Robert Barron": "The Word on Fire Show", "Ascension Presents": "The Fr. Mike Schmitz Catholic Podcast", "Jimmy Akin": "The Jimmy Akin Podcast",
                 "Real Life Catholic": "Chris Stefanick Catholic Show", "St. Paul Center": "The Road to Emmaus", "Augustine Institute": "Catholic Bible Study", "EWTN": "Called to Communion"}
 COLLECTIONS = [("New to the faith", "A guide to becoming Catholic, and where to ask your questions.", "learn/becoming-catholic/", "guide"),
@@ -549,6 +552,37 @@ def fetch_liturgy():
 
 
 # ---------------------------------------------------------------- forum
+def fetch_apps():
+    """How many people have rated each listed app on the App Store, with its icon and store page. One public request."""
+    d = get_json("https://itunes.apple.com/lookup?country=us&id=" + ",".join(a[0] for a in APPS), timeout=30)
+    return {str(r["trackId"]): {"n": r.get("userRatingCount") or 0, "stars": round(r.get("averageUserRating") or 0, 1),
+                                "icon": (r.get("artworkUrl100") or "").replace("100x100bb", "200x200bb"),
+                                "store": (r.get("trackViewUrl") or "").split("?")[0]} for r in d.get("results", [])}
+
+
+def fetch_chart():
+    """Apple Podcasts' Christianity chart for the United States, as it stands now: show id to place and name."""
+    d = get_json("https://itunes.apple.com/us/rss/toppodcasts/limit=200/genre=1439/json", timeout=30)
+    return {e["id"]["attributes"]["im:id"]: {"rank": n, "name": e["im:name"]["label"]} for n, e in enumerate(d["feed"]["entry"], 1)}
+
+
+def show_key(name):
+    """A show's name without its host or subtitle, for matching one list against another."""
+    n = re.sub(r"\(.*?\)|\s[-|:]\s.*$", "", name.lower().replace("’", "'"))
+    return re.sub(r"[^a-z0-9]+", " ", n).strip()
+
+
+def count(n):
+    """A big number the short way: 386K, 1.2M."""
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.1f}M"
+    if n >= 10_000:
+        return f"{round(n / 1000)}K"
+    if n >= 1000:
+        return f"{n / 1000:.1f}K".replace(".0K", "K")
+    return str(n)
+
+
 def fetch_discussions():
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
@@ -641,6 +675,41 @@ def build():
     recent_videos = [v for v in feeds["videos"] if (v.get("date") or "") >= week_ago]
     most_watched = sorted(recent_videos, key=lambda v: v["views"], reverse=True)[:10]
 
+    print("What is popular…")
+    # Video: views for each hour since it went up. A video less than a day old is counted as a full day, so a new upload has to earn its place.
+    def heat(v):
+        return v["views"] / max(24.0, (now - dt.datetime.fromisoformat(v["date"])).total_seconds() / 3600)
+    trending = spread(sorted((v for v in recent_videos if v.get("views")), key=heat, reverse=True), 5)
+    # Shows: where each one stands on Apple Podcasts' Christianity chart right now
+    chart, _ = cached("chart", fetch_chart)
+    chart = chart if isinstance(chart, dict) else {}
+    chart_by_name = {show_key(v["name"]): v["rank"] for v in chart.values()}
+    def rank_of(name, url=""):
+        m = re.search(r"/id(\d+)", url or "")
+        if m and m.group(1) in chart:
+            return chart[m.group(1)]["rank"]
+        return chart_by_name.get(show_key(name), 0)
+    pod_url = {p["name"]: p["url"] for p in PODS}
+    pods = by_id["listen"]["cats"][0]["entries"]
+    for e in pods:
+        e["rank"] = rank_of(e["name"], e["url"]) or rank_of(e["name"], pod_url.get(e["name"], ""))
+    # a show can be listed twice, once from its feed and once from the hand list. Keep the one that can be played here.
+    ranked = {}
+    for e in sorted((e for e in pods if e["rank"] and e.get("img")), key=lambda e: e["name"] not in latest_by_show):
+        ranked.setdefault(e["rank"], e)
+    top_shows = [ranked[r] for r in sorted(ranked)][:14]
+    # Apps: how many people have rated each one on the App Store
+    stats, _ = cached("apps", fetch_apps)
+    stats = stats if isinstance(stats, dict) else {}
+    apps = []
+    for aid, name, kind, site, text in APPS:
+        st = stats.get(aid)
+        if st and st.get("icon"):
+            apps.append({"id": aid, "name": name, "kind": kind, "site": site or st["store"], "text": text, "n": st["n"], "count": count(st["n"]),
+                         "stars": st["stars"], "icon": st["icon"], "store": st["store"],
+                         "play": "https://play.google.com/store/search?c=apps&q=" + urllib.parse.quote(name + " Catholic")})
+    apps.sort(key=lambda a: -a["n"])
+
     today = liturgy[0] if liturgy else {
         "title": "Koinonia", "pretty": dt.datetime.now(TZ).strftime("%A, %B %-d, %Y"), "weekday": dt.datetime.now(TZ).strftime("%A"),
         "hex": COLOURS["green"][1], "tint": COLOURS["green"][2], "colour_name": "Green", "colour": "green",
@@ -692,6 +761,7 @@ def build():
 
     ctx = dict(
         day_line=day_line(today), touch=season_touch(today), bod=book_of_day(lib, today),
+        trending=trending, top_shows=top_shows, apps=apps, chart_size=len(chart), count=count, latest=latest_by_show,
         today=today, week=liturgy[1:7], saint=saint, theme=theme, themes_all=THEMES, progress=progress, rosary=rosary_for(today),
         top_ep=next((latest_by_show[n] for n in DAILY_SHOWS if latest_by_show.get(n, {}).get("art")), None) or next((e for e in latest_by_show.values() if e.get("art")), None), sections=sections, by_id=by_id, countries=countries,
         substacks=[s for s in SRC["substacks"] if not s.get("hold")], news=feeds["news"],
@@ -724,6 +794,7 @@ def build():
     for s in sections:
         render(f"{s['id']}/index.html", custom.get(s["id"], "section.html"), s["id"], s["label"], sec=s)
     render("ask/index.html", "ask.html", "learn", "Ask")
+    render("apps/index.html", "apps.html", "apps", "Apps")
     render("learn/becoming-catholic/index.html", "guide-becoming.html", "learn", "Becoming Catholic",
            becoming=next(c for c in by_id["learn"]["cats"] if c["id"] == "becoming"))
     render("directory/index.html", "directory.html", "directory", "Everything")
@@ -742,7 +813,7 @@ def build():
 
     # the not-found page can be served from any depth, so its links are absolute
     (ROOT / "404.html").write_text(env.get_template("404.html").render(**ctx, page="404", title="Page not found", base=SITE_URL + "/"))
-    paths = [""] + [f"{s['id']}/" for s in sections] + ["learn/becoming-catholic/", "read/books/", "browse/", "ask/", "directory/", "near/", "about/", "credits/"] \
+    paths = [""] + [f"{s['id']}/" for s in sections] + ["learn/becoming-catholic/", "read/books/", "browse/", "ask/", "apps/", "directory/", "near/", "about/", "credits/"] \
         + [f"near/{c['slug']}/" for c in countries.values()]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + "".join(f"<url><loc>{SITE_URL}/{x}</loc></url>" for x in paths) + "</urlset>")
