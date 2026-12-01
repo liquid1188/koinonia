@@ -49,7 +49,7 @@
 
 {# A new episode as a cover you can play. #}
 {% macro epcard(e, ago) %}
-<li class="epc">
+<li class="epc" data-t="{{ e.date or '' }}">
   <button class="epc-cover play" type="button" data-audio="{{ e.audio }}" data-title="{{ e.title }}" data-show="{{ e.source }}" data-art="{{ e.art or '' }}" aria-label="Play {{ e.title }}">
     {% if e.art %}<img src="{{ e.art }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300">{% endif %}
     <span class="epc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg></span>
@@ -71,7 +71,7 @@
 
 {# A video that plays in place when tapped. The tile is drawn by the site; the player is the channel's own. #}
 {% macro vidtile(v, ago, views) %}
-<li class="vid" style="--h:{{ v.hue or 25 }}">
+<li class="vid" style="--h:{{ v.hue or 25 }}" data-t="{{ v.date or '' }}">
   <button class="vid-poster" type="button" data-yt="{{ v.vid }}" aria-label="Play {{ v.title }}">
     {% if v.cover %}<img class="vid-bg" src="{{ v.cover }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
     <span class="vid-top">{% if v.cover %}<img class="vid-cover" src="{{ v.cover }}" alt="" loading="lazy" referrerpolicy="no-referrer" width="44" height="44">{% else %}<span class="vid-m" aria-hidden="true">{{ v.m }}</span>{% endif %}<span class="vid-src">{{ v.source }}</span></span>
@@ -84,7 +84,7 @@
 {% endmacro %}
 
 {% macro story(i, ago, big=false, sum=true) %}
-<article class="story{% if big %} story-big{% endif %}" style="--h:{{ i.hue or 245 }}">
+<article class="story{% if big %} story-big{% endif %}" style="--h:{{ i.hue or 245 }}" data-t="{{ i.date or '' }}">
   <span class="src-m" aria-hidden="true">{{ i.m or '+' }}</span>
   <div class="story-text">
     <p class="rubric">{{ i.source }}{% if i.date %}<span class="when">{{ ago(i.date) }}</span>{% endif %}</p>

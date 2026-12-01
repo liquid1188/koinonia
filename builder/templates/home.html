@@ -10,19 +10,30 @@
   <div class="wrap hero-in">
     <p class="hero-date"><span data-greet></span>{{ today.pretty }}</p>
     <h1 class="hero-title{% if today.title | length > 30 %} is-long{% endif %}">{{ today.title }}</h1>
-    {% if today.also %}<p class="hero-also">Also {{ today.also | join(', ') }}</p>{% endif %}
+    {% if day_line %}<p class="hero-line">{{ day_line }}</p>{% endif %}
+    {% if today.also and not day_line.startswith('Also today') %}<p class="hero-also">Also {{ today.also | join(', ') }}</p>{% endif %}
     {% if saint %}<p class="hero-also">Saint of the day: <a href="{{ saint.link }}">{{ saint.name }}</a></p>{% endif %}
     <p class="hero-season">
       <span class="swatch" style="--sw:{{ today.hex }}"></span><span>{{ today.colour_name }}</span>
+      {% if touch and touch.kind == 'advent' %}
+      {# In Advent the wreath takes the place of the week bars: one candle for each week, the third one rose. #}
+      <span class="wreath" role="img" aria-label="Week {{ touch.lit }} of Advent: {{ touch.lit }} of the 4 candles on the wreath are lit">{% for n in range(4) %}<i class="candle{% if n == 2 %} rose{% endif %}{% if n < touch.lit %} lit{% endif %}"></i>{% endfor %}</span>
+      <span class="hero-count" data-until="{{ touch.until }}" data-one="{{ touch.one }}" data-many="{{ touch.many }}">{{ touch.n }} {{ touch.one if touch.n == 1 else touch.many }}</span>
+      {% else %}
       {% if progress %}
       {% if progress.of <= 7 %}<span class="weeks" role="img" aria-label="{{ progress.label }}">{% for n in range(progress.of) %}<i{% if n < progress.n %} class="on"{% endif %}></i>{% endfor %}</span>
       {% else %}<span class="weeks weeks-bar" role="img" aria-label="{{ progress.label }}"><i class="on" style="width:{{ (100 * progress.n / progress.of) | round | int }}%"></i></span>{% endif %}
       <span>{{ progress.label }}</span>
       {% elif today.season %}<span>{{ today.season }}</span>{% endif %}
+      {% if touch and touch.kind == 'count' %}<span class="hero-count" data-until="{{ touch.until }}" data-one="{{ touch.one }}" data-many="{{ touch.many }}">{{ touch.n }} {{ touch.one if touch.n == 1 else touch.many }}</span>{% if touch.note %}<span class="hero-count">{{ touch.note }}</span>{% endif %}
+      {% elif touch and touch.kind == 'day' %}<span class="hero-count">{{ touch.text }}</span>{% endif %}
+      {% endif %}
     </p>
-    <div class="hero-actions">
+    {# The line and the order of the buttons follow the hour on the reader's own clock. Without scripts the three buttons stand as they are. #}
+    <p class="hero-now" data-now-say hidden></p>
+    <div class="hero-actions" data-now data-readings="{{ today.readings }}" data-season="{{ today.season }}" data-rosary="{{ rosary.name }}">
       <a class="btn btn-hero" href="{{ today.readings }}">Mass readings</a>
-      <a class="btn btn-glass" href="https://universalis.com/" data-hours><span class="live" aria-hidden="true"></span><span data-hours-label>Liturgy of the Hours</span></a>
+      <a class="btn btn-glass" href="https://universalis.com/"><span class="live" aria-hidden="true"></span>Liturgy of the Hours</a>
       <a class="btn btn-glass" href="{{ base }}pray/#today">Today's Rosary</a>
     </div>
   </div>
@@ -47,7 +58,24 @@
   </div>
 </section>
 
-{# One switcher holds what is new. Without scripts every panel shows, one after the other. #}
+{# One slot, two states. A first visit gets a way in. A return visit gets what was last opened, kept on the reader's own device. #}
+<section class="band band-you" data-you>
+  <div class="wrap">
+    <div class="you you-new">
+      <h2 class="you-say">New here?</h2>
+      <ul class="you-chips">
+        {% for title, text, href, room in collections[:3] %}<li><a class="chip" href="{{ base }}{{ href }}">{{ title }}</a></li>{% endfor %}
+        <li><a class="chip" href="{{ base }}about/">What Koinonia is</a></li>
+      </ul>
+    </div>
+    <div class="you you-back" data-you-back hidden>
+      <div class="band-head"><h2>Pick up where you left off</h2><button class="more" type="button" data-you-clear>Clear</button></div>
+      <ul class="you-list" data-you-list></ul>
+    </div>
+  </div>
+</section>
+
+{# One switcher holds what is new. Each panel is one block, with links on for the rest. Without scripts every panel shows. #}
 <section class="band band-now">
   <div class="wrap">
     <h2 class="sr-only">New today</h2>
@@ -63,7 +91,7 @@
         <div class="band-head"><h3>New episodes</h3><a class="more" href="{{ base }}listen/">All {{ by_id.listen.cats[0].entries | length }} shows</a></div>
         <div class="listen-top">
           {% if top_ep %}
-          <article class="tcard tcard-art feat">
+          <article class="tcard tcard-art feat" data-t="{{ top_ep.date or '' }}">
             <img class="tcard-bg" src="{{ top_ep.art }}" alt="" referrerpolicy="no-referrer">
             <div class="tcard-head"><img class="tcard-cover" src="{{ top_ep.art }}" alt="" width="72" height="72" referrerpolicy="no-referrer"><p class="tcard-kicker">Newest<span>{{ top_ep.source }}</span></p></div>
             <h4 class="tcard-title"><a href="{{ top_ep.link }}">{{ top_ep.title }}</a></h4>
@@ -72,10 +100,7 @@
           {% endif %}
           <ul class="row row-covers">{% for e in new_eps if not top_ep or e.audio != top_ep.audio %}{{ epcard(e, ago) }}{% endfor %}</ul>
         </div>
-        <div class="panel-more">
-          <div class="band-head"><h3>Shows to follow</h3><a class="more" href="{{ base }}listen/#shows">All shows</a></div>
-          <ul class="row row-pods">{% for e in (themes['Talk and culture'] + themes['Answers and apologetics'] + themes['Bible and catechism'])[:14] %}{{ podcard(e) }}{% endfor %}</ul>
-        </div>
+        <p class="panel-links"><a href="{{ base }}listen/#shows">Shows to follow</a><a href="{{ base }}listen/">Every episode</a></p>
       </div>
 
       {% if watch_front %}
@@ -90,28 +115,26 @@
         <div class="band-head"><h3>Worth reading today</h3><a class="more" href="{{ base }}read/">All writing</a></div>
         <div class="reads">
           {% set lead = front_writing[0] %}
-          <a class="lead-story" href="{{ lead.link }}" style="--h:{{ lead.hue }}">
+          <a class="lead-story" href="{{ lead.link }}" style="--h:{{ lead.hue }}" data-t="{{ lead.date or '' }}">
             <span class="lead-src"><span class="src-m" aria-hidden="true">{{ lead.m }}</span><span class="lead-name">{{ lead.source }}</span><span class="when">{{ ago(lead.date) }}</span></span>
             <span class="lead-title">{{ lead.title }}</span>
             {% if lead.summary %}<span class="lead-sum">{{ lead.summary }}</span>{% endif %}
             <span class="lead-go">Read it</span>
           </a>
-          <div class="reads-list">{% for i in front_writing[1:6] %}{{ story(i, ago, false, false) }}{% endfor %}</div>
+          <div class="reads-list">
+            {% for i in front_writing[1:3] %}{{ story(i, ago, false, false) }}{% endfor %}
+            <p class="reads-label">From the news</p>
+            {% for i in front_news[:3] %}{{ story(i, ago, false, false) }}{% endfor %}
+          </div>
         </div>
-        <div class="panel-more">
-          <div class="band-head"><h3>From the news</h3><a class="more" href="{{ base }}read/#latest-news">More news</a></div>
-          <div class="reads-list reads-cols">{% for i in front_news[:6] %}{{ story(i, ago, false, false) }}{% endfor %}</div>
-        </div>
+        <p class="panel-links"><a href="{{ base }}read/">All writing</a><a href="{{ base }}read/#latest-news">More news</a></p>
       </div>
       {% endif %}
 
       <div class="panel" id="panel-books" role="tabpanel" aria-labelledby="tab-books" data-r="read">
         <div class="band-head"><h3>Books people are reading</h3><a class="more" href="{{ base }}read/books/">All {{ num(lib | length) }} books</a></div>
         <ul class="row row-books">{% for b in lib_now[:14] %}{{ bookcard(b, base) }}{% endfor %}</ul>
-        <div class="panel-more">
-          <div class="band-head"><h3>Fiction</h3><a class="more" href="{{ base }}read/books/?shelf=FI#all">More fiction</a></div>
-          <ul class="row row-books">{% for b in lib_fiction[:14] %}{{ bookcard(b, base) }}{% endfor %}</ul>
-        </div>
+        <p class="panel-links"><a href="{{ base }}read/books/?shelf=now#all">Current writers</a><a href="{{ base }}read/books/?shelf=FI#all">Fiction</a><a href="{{ base }}read/books/?shelf=KD#all">Children and teens</a></p>
       </div>
     </div>
   </div>
@@ -124,8 +147,21 @@
   </div>
 </section>
 
+{# The room freed in the switcher goes to one book a day, beside the Church near you. #}
 <section class="band band-near">
-  <div class="wrap">
+  <div class="wrap duo{% if not bod %} duo-one{% endif %}">
+    {% if bod %}
+    <article class="bod" data-r="read">
+      <a class="bod-cover" href="{{ base }}read/books/book/?id={{ bod.i }}" tabindex="-1" aria-hidden="true"><img src="https://covers.openlibrary.org/b/id/{{ bod.c }}-M.jpg" alt="" width="180" height="270" loading="lazy" decoding="async"></a>
+      <div class="bod-text">
+        <p class="bod-kicker">Book of the day</p>
+        <h2 class="bod-title"><a href="{{ base }}read/books/book/?id={{ bod.i }}">{{ bod.t }}</a></h2>
+        <p class="bod-author">{{ bod.a }}</p>
+        <p class="bod-why">{{ bod.why }}</p>
+        <p class="bod-links"><a class="btn" href="{{ base }}read/books/book/?id={{ bod.i }}">Open the book</a><a class="more" href="{{ base }}read/books/">All {{ num(lib | length) }} books</a></p>
+      </div>
+    </article>
+    {% endif %}
     <div class="near-card" data-near-wrap>
       <div class="near-body" data-near>
         <h2>The Church near you</h2>

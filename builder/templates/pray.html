@@ -27,7 +27,8 @@
     <div class="pray-col rosary">
       <h2>The Rosary today</h2>
       <p class="rubric">The {{ rosary.name }} Mysteries, prayed on {{ rosary.when }}</p>
-      <ol class="mysteries">{% for m in rosary.mysteries %}<li>{{ m }}</li>{% endfor %}</ol>
+      <ol class="mysteries" data-rosary-list>{% for m in rosary.mysteries %}<li><button type="button" data-decade="{{ loop.index0 }}" aria-pressed="false">{{ m }}</button></li>{% endfor %}</ol>
+      <p class="rosary-note" data-rosary-note hidden>Tap a mystery when you have prayed its decade. It is kept on this device for today.</p>
     </div>
   </div>
 </section>

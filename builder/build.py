@@ -17,6 +17,7 @@ import re
 import shutil
 import sys
 import time
+import unicodedata
 import urllib.request
 from email.utils import format_datetime
 from pathlib import Path
@@ -48,6 +49,7 @@ SHELF_NAMES = {"SC": "Scripture", "AP": "Apologetics and belief", "PR": "Prayer 
 CURATED_SHELF = {"Start here": "AP", "Scripture and belief": "SC", "Prayer and the inner life": "PR", "Love, family and work": "LF",
                  "Lives": "LV", "Fiction": "FI", "Big ideas": "TH"}
 PODS = json.loads((B / "data/podcasts.json").read_text())
+DAYS = {k: v for k, v in json.loads((B / "data/days.json").read_text()).items() if not k.startswith("_")}
 PLACES = json.loads((B / "data/places.json").read_text())
 KINDS = [("cathedrals", "Cathedrals", "church"), ("basilicas", "Basilicas", "church"), ("shrines", "National shrines", "pray"), ("churches", "Churches", "church"),
          ("universities", "Universities and colleges", "learn"), ("seminaries", "Seminaries", "learn"), ("schools", "Schools", "learn")]
@@ -362,6 +364,120 @@ def fetch_saint():
     return {"name": clean(e.title, 80), "link": e.link, "date": t.isoformat() if t else "", "source": "Franciscan Media"}
 
 
+# ---------------------------------------------------------------- the day on the home page
+def plain(s):
+    return "".join(c for c in unicodedata.normalize("NFKD", s or "") if not unicodedata.combining(c)).lower()
+
+
+O_ANTIPHONS = {17: "O Wisdom", 18: "O Lord of Israel", 19: "O Root of Jesse", 20: "O Key of David", 21: "O Rising Sun",
+               22: "O King of the Nations", 23: "O Emmanuel"}
+SEASON_LINES = {
+    "Advent": "Advent begins by looking ahead to Christ's coming in glory at the end of time.",
+    "Christmas": "The Church keeps Christmas as a season, until the Baptism of the Lord.",
+    "Lent": "Forty days of prayer, fasting and almsgiving on the way to Easter.",
+    "Easter": "The fifty days of Easter are kept as one long feast, until Pentecost.",
+    "Ordinary Time": "In Ordinary Time the weeks are counted in order and follow the Lord's public ministry.",
+}
+
+
+def line_for(title):
+    t = plain(title)
+    return next((DAYS[k] for k in sorted(DAYS, key=len, reverse=True) if k in t), "")
+
+
+def day_line(day):
+    """One plain line about the day: the feast or saint if we have a line for it, else the season."""
+    d = dt.date.fromisoformat(day["date"]) if day.get("date") else None
+    if day.get("rank") != "ferial":
+        line = line_for(day.get("title", ""))
+        if line:
+            return line
+    for also in day.get("also") or []:
+        line = line_for(also)
+        if line:
+            name = re.sub(r"^saints? ", "", re.sub(r",.*$", "", also), flags=re.I)
+            return f"Also today, St. {name}. {line}" if not also.lower().startswith(("our lady", "the ")) else line
+    if d and day.get("season") == "Advent" and d.month == 12 and d.day in O_ANTIPHONS:
+        return f"Tonight's antiphon at Evening Prayer calls on Christ as {O_ANTIPHONS[d.day]}. It is one of the seven O Antiphons."
+    if d and d.month == 12 and d.day == 24:
+        return "The last day of Advent. Tonight the Church keeps the vigil of Christmas."
+    if day.get("weekday") == "Sunday":
+        return "Sunday is the Lord's Day, the day of the Resurrection."
+    return SEASON_LINES.get(day.get("season"), "")
+
+
+def easter(y):
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = b // 4, b % 4
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    j, k = c // 4, c % 4
+    m = (a + 11 * h) // 319
+    r = (2 * e + 2 * j - k - h + m + 32) % 7
+    month = (h - m + r + 90) // 25
+    return dt.date(y, month, (h - m + r + month + 19) % 32)
+
+
+def season_touch(day):
+    """A small mark of the season in the hero: the Advent wreath, or a count of days."""
+    if not day.get("date"):
+        return None
+    d, season = dt.date.fromisoformat(day["date"]), day.get("season")
+    if season == "Advent":
+        return {"kind": "advent", "lit": max(1, min(4, day.get("week") or 1)), "until": f"{d.year}-12-25", "n": (dt.date(d.year, 12, 25) - d).days,
+                "one": "day to Christmas", "many": "days to Christmas"}
+    if season == "Lent":
+        e = easter(d.year)
+        note = "A day of fasting and abstinence" if (e - d).days in (46, 2) else "A day of abstinence from meat" if d.weekday() == 4 else ""
+        return {"kind": "count", "until": e.isoformat(), "n": (e - d).days, "one": "day to Easter", "many": "days to Easter", "note": note}
+    if season == "Easter":
+        n = (d - easter(d.year)).days + 1
+        return {"kind": "day", "text": f"Day {n} of the fifty days of Easter"} if 1 <= n <= 50 else None
+    if season == "Christmas":
+        n = (d - dt.date(d.year if d.month == 12 else d.year - 1, 12, 25)).days + 1
+        return {"kind": "day", "text": f"The {word_ordinal(n).lower()} day of Christmas"} if 1 <= n <= 12 else None
+    return None
+
+
+SEASON_BOOKS = {"Advent": r"\badvent\b|o come,? emmanuel|^on the incarnation", "Christmas": r"\bchristmas\b|^on the incarnation|infancy narratives",
+                "Lent": r"\blent(en)?\b|way of the cross|stations of the cross|\bfasting\b", "Easter": r"\beaster\b|\bresurrection\b"}
+SAINT_AUTHORS = {"teresa of jesus": "teresa of avila", "therese of the child jesus": "therese of lisieux", "pius of pietrelcina": "pio of pietrelcina",
+                 "john mary vianney": "john vianney", "teresa benedicta of the cross": "edith stein", "alphonsus mary liguori": "alphonsus liguori",
+                 "louis mary de montfort": "louis de montfort", "faustina kowalska": "faustina kowalska", "augustine": "augustine"}
+
+
+def book_of_day(lib, day):
+    """One book for the day: by or about the day's saint when the library has one, else a book for the season, else one from the hand lists."""
+    d = dt.date.fromisoformat(day["date"]) if day.get("date") else dt.date.today()
+    covered = [r for r in lib if r["c"] and r["s"] != "KD"]
+    for title in ([day.get("title", "")] if day.get("rank") != "ferial" else []) + list(day.get("also") or []):
+        m = re.match(r"saints? ([^,]+)", plain(title))
+        if not m:
+            continue
+        name = m.group(1).strip()
+        if len(name) < 6 or name in ("joseph", "thomas", "andrew", "martha", "monica", "justin", "dominic"):
+            continue
+        name = SAINT_AUTHORS.get(name, name)
+        # the author must be the saint, not someone named after him
+        by = [r for r in covered if re.match(r"(st\. |pope |blessed |venerable )?" + re.escape(name) + r"( of [a-z ]+)?$", plain(r["a"]))]
+        about = [r for r in covered if re.search(r"\b(saint|st\.?) " + re.escape(name) + r"\b", plain(r["t"]))]
+        if by or about:
+            pick = (by or about)[0]
+            shown = re.sub(r",.*$", "", title)
+            shown = re.sub(r"^Saints? ", lambda x: "Sts. " if x.group(0).lower().startswith("saints") else "St. ", shown)
+            return {**pick, "why": f"{'By' if by else 'On'} {shown}, whose day this is"}
+    season = day.get("season")
+    if season in SEASON_BOOKS:
+        pool = [r for r in covered if re.search(SEASON_BOOKS[season], plain(r["t"])) and r["p"] >= 3.5 and not r["r"]][:24]
+        if len(pool) >= 6:
+            return {**pool[d.toordinal() % len(pool)], "why": f"A book for {season}"}
+    pool = [r for r in covered if r["p"] >= 15 and not r["r"] and r["s"] != "FI"][:120]
+    if not pool:
+        return None
+    pick = pool[d.toordinal() % len(pool)]
+    return {**pick, "why": f"From the shelf {SHELF_NAMES.get(pick['s'], 'of books')}" if pick.get("s") else "From the library"}
+
+
 # ---------------------------------------------------------------- liturgy
 COLOURS = {
     "violet": ("Violet", "#5B2A86", "#F3EEF8"),
@@ -575,6 +691,7 @@ def build():
     themes = dict(sorted(themes.items(), key=lambda kv: kv[0] != "Featured shows"))
 
     ctx = dict(
+        day_line=day_line(today), touch=season_touch(today), bod=book_of_day(lib, today),
         today=today, week=liturgy[1:7], saint=saint, theme=theme, themes_all=THEMES, progress=progress, rosary=rosary_for(today),
         top_ep=next((latest_by_show[n] for n in DAILY_SHOWS if latest_by_show.get(n, {}).get("art")), None) or next((e for e in latest_by_show.values() if e.get("art")), None), sections=sections, by_id=by_id, countries=countries,
         substacks=[s for s in SRC["substacks"] if not s.get("hold")], news=feeds["news"],

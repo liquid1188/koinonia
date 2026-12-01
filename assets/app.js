@@ -28,13 +28,68 @@
   $$('[data-rooms]').forEach(function (b) { b.addEventListener('click', function () { sheetSet(sheet.hidden, b); }); });
   if (sheet) sheet.addEventListener('click', function (e) { if (e.target === sheet) sheetSet(false); });
 
-  /* ---------- the prayer button follows the clock ---------- */
-  var hb = $('[data-hours]');
-  if (hb) {
-    var hr = new Date().getHours();
-    var pick = (hr >= 20 || hr < 4) ? ['Night Prayer', 'compline'] : hr < 11 ? ['Morning Prayer', 'lauds'] : hr < 16 ? ['Midday Prayer', 'sext'] : ['Evening Prayer', 'vespers'];
-    ($('[data-hours-label]', hb) || hb).textContent = pick[0]; hb.href = 'https://universalis.com/' + pick[1] + '.htm';
+  /* ---------- today's Rosary, decade by decade, kept on this device for the day ---------- */
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var nowD = new Date(), dayKey = nowD.getFullYear() + '-' + pad(nowD.getMonth() + 1) + '-' + pad(nowD.getDate());
+  var rosary = store.get('k-rosary', null);
+  if (!rosary || rosary.d !== dayKey || !rosary.done) rosary = { d: dayKey, done: [] };
+  var rosaryLabel = function () {
+    var n = rosary.done.length;
+    return n >= 5 ? 'Rosary prayed today' : n ? "Today's Rosary, " + n + ' of 5' : "Today's Rosary";
+  };
+  var rl = $('[data-rosary-list]');
+  if (rl) {
+    var rosaryNote = $('[data-rosary-note]');
+    var paintRosary = function () {
+      $$('[data-decade]', rl).forEach(function (b) {
+        var on = rosary.done.indexOf(+b.dataset.decade) > -1;
+        b.setAttribute('aria-pressed', on); b.parentNode.classList.toggle('done', on);
+      });
+      if (rosaryNote) { rosaryNote.hidden = false; if (rosary.done.length >= 5) rosaryNote.textContent = 'All five decades prayed today.'; else if (rosary.done.length) rosaryNote.textContent = rosary.done.length + ' of 5 decades prayed today. Kept on this device.'; }
+    };
+    rl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-decade]'); if (!b) return;
+      var i = +b.dataset.decade, at = rosary.done.indexOf(i);
+      if (at > -1) rosary.done.splice(at, 1); else rosary.done.push(i);
+      store.set('k-rosary', rosary); paintRosary();
+    });
+    paintRosary();
   }
+
+  /* ---------- the hero follows the clock: one line for the hour, and the fitting prayer first ---------- */
+  var nowActs = $('[data-now]');
+  if (nowActs) {
+    var nowHr = nowD.getHours() + nowD.getMinutes() / 60, nowWd = nowD.getDay();
+    var nowHour = (nowHr >= 20 || nowHr < 4) ? ['Night Prayer', 'compline'] : nowHr < 11 ? ['Morning Prayer', 'lauds'] : nowHr < 16 ? ['Midday Prayer', 'sext'] : ['Evening Prayer', 'vespers'];
+    var nowLinks = {
+      readings: ['Mass readings', nowActs.dataset.readings],
+      hours: [nowHour[0], 'https://universalis.com/' + nowHour[1] + '.htm'],
+      rosary: [rosaryLabel(), base + 'pray/#today'],
+      angelus: ['Pray the Angelus', base + 'pray/#pr-angelus'],
+      mass: ['Find a Mass', 'https://www.masstimes.org/']
+    };
+    var nowPlan = nowWd === 0 && nowHr >= 4 && nowHr < 18 ? ["It is the Lord's Day. Find a Mass near you.", 'mass', 'readings', 'hours']
+      : (nowHr >= 20 || nowHr < 4) ? ['Look back over the day, then pray Night Prayer.', 'hours', 'rosary', 'readings']
+      : nowHr < 9 ? ["Begin the day with the Church's morning prayer.", 'hours', 'readings', 'rosary']
+      : nowHr < 11.5 ? ['Hear what the Church reads at Mass today.', 'readings', 'hours', 'rosary']
+      : nowHr < 13 && nowActs.dataset.season !== 'Easter' ? ['It is noon. The Church stops to pray the Angelus.', 'angelus', 'readings', 'rosary']
+      : nowHr < 16 ? ['A good hour for the Rosary. Today, the ' + (nowActs.dataset.rosary || '') + ' Mysteries.', 'rosary', 'readings', 'hours']
+      : ['Evening Prayer gives the day back to God.', 'hours', 'rosary', 'readings'];
+    if (nowPlan[1] === 'rosary' && rosary.done.length >= 5) nowPlan = ['The Rosary is prayed for today.', 'readings', 'hours', 'rosary'];
+    var nowSay = $('[data-now-say]');
+    if (nowSay) { nowSay.textContent = nowPlan[0]; nowSay.hidden = false; }
+    nowActs.textContent = '';
+    nowPlan.slice(1).forEach(function (k, i) {
+      var a = document.createElement('a'); a.className = 'btn ' + (i ? 'btn-glass' : 'btn-hero'); a.href = nowLinks[k][1];
+      if (k === 'hours') { var dot = document.createElement('span'); dot.className = 'live'; dot.setAttribute('aria-hidden', 'true'); a.appendChild(dot); }
+      a.appendChild(document.createTextNode(nowLinks[k][0])); nowActs.appendChild(a);
+    });
+  }
+  /* a count of days is worked out on the reader's own calendar */
+  $$('[data-until]').forEach(function (el) {
+    var u = el.dataset.until.split('-'), n = Math.round((new Date(+u[0], +u[1] - 1, +u[2]) - new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate())) / 864e5);
+    if (n > 0) el.textContent = n + ' ' + (n === 1 ? el.dataset.one : el.dataset.many); else el.hidden = true;
+  });
   var greet = $('[data-greet]');
   if (greet) { var gh = new Date().getHours(); greet.textContent = (gh < 5 ? 'Good evening' : gh < 12 ? 'Good morning' : gh < 18 ? 'Good afternoon' : 'Good evening') + '. '; }
 
@@ -108,6 +163,67 @@
   }
   })();
   rowNav(document);
+
+  /* ---------- new since the last visit: a count on each tab and a dot on each new thing ---------- */
+  var prev = 0;
+  try {
+    var sp = sessionStorage.getItem('k-prev');
+    if (sp === null) { sp = String(store.get('k-visit', 0) || 0); sessionStorage.setItem('k-prev', sp); }
+    prev = +sp || 0;
+  } catch (e) {}
+  if (!store.get('k-first', 0)) store.set('k-first', store.get('k-visit', 0) || Date.now());
+  store.set('k-visit', Date.now());
+  if (prev) {
+    $$('.panel').forEach(function (p) {
+      var n = 0;
+      $$('[data-t]', p).forEach(function (x) { var w = Date.parse(x.dataset.t); if (w && w > prev) { n++; x.classList.add('is-new'); } });
+      var tab = document.querySelector('[aria-controls="' + p.id + '"]');
+      if (n && tab) { var b = document.createElement('span'); b.className = 'seg-n'; b.textContent = n > 9 ? '9+' : n; b.setAttribute('aria-label', n + ' new'); tab.appendChild(b); }
+    });
+  }
+
+  /* ---------- pick up where you left off: the last things opened, kept on this device ---------- */
+  var recent = store.get('k-recent', []) || [];
+  function remember(item) {
+    if (!item || !item.t || !item.u) return;
+    recent = recent.filter(function (x) { return x.u !== item.u; });
+    item.w = Date.now(); recent.unshift(item); recent = recent.slice(0, 12);
+    store.set('k-recent', recent);
+  }
+  window.koinoniaRemember = remember;
+  document.addEventListener('click', function (e) {
+    var y = e.target.closest('[data-yt]');
+    if (y && y.dataset.yt) { remember({ t: (y.getAttribute('aria-label') || '').replace(/^Play /, '').slice(0, 110), u: 'https://www.youtube.com/watch?v=' + y.dataset.yt, r: 'watch' }); return; }
+    var a = e.target.closest('a[href]');
+    if (!a || !a.closest('main') || a.closest('.hero,.near-card,.you,.jump,.sources,.panel-links,.band-head,.bod-links,.book-actions')) return;
+    if (!/^https?:/.test(a.getAttribute('href')) || a.host === location.host || a.classList.contains('btn') || a.classList.contains('more')) return;
+    var card = a.closest('.vid,.epc,.tcard,article,li') || a;
+    var from = a.classList.contains('vid-link') ? $('.vid-name', card) : ($('.lead-title', a) || a);
+    var text = ((from || a).textContent || '').replace(/\s+/g, ' ').trim();
+    if (text.length < 8) return;
+    remember({ t: text.slice(0, 110), u: a.href, r: (a.closest('[data-r]') || document.body).dataset.r || '' });
+  }, true);
+  var you = $('[data-you]');
+  if (you) {
+    var youBack = $('[data-you-back]', you), youList = $('[data-you-list]', you);
+    var ROOM = { read: 'Read', watch: 'Watch', listen: 'Listen', pray: 'Pray', learn: 'Learn', life: 'Life', gather: 'Gather', serve: 'Serve', shop: 'Shop', church: 'Church', near: 'Near you' };
+    var paintYou = function () {
+      var fresh = recent.filter(function (x) { return Date.now() - x.w < 30 * 864e5; }).slice(0, 3);
+      youList.textContent = '';
+      fresh.forEach(function (x) {
+        var li = document.createElement('li'), a = document.createElement('a'), r = document.createElement('span'), tt = document.createElement('span'), w = document.createElement('span');
+        var days = Math.floor((Date.now() - x.w) / 864e5);
+        a.href = x.u; if (x.r) a.dataset.r = x.r;
+        r.className = 'you-room'; r.textContent = ROOM[x.r] || 'Koinonia';
+        tt.className = 'you-t'; tt.textContent = x.t;
+        w.className = 'you-w'; w.textContent = days < 1 ? 'Today' : days < 2 ? 'Yesterday' : days + ' days ago';
+        a.appendChild(r); a.appendChild(tt); a.appendChild(w); li.appendChild(a); youList.appendChild(li);
+      });
+      youBack.hidden = !fresh.length; document.documentElement.classList.toggle('has-recent', fresh.length > 0);
+    };
+    $('[data-you-clear]', you).addEventListener('click', function () { recent = []; store.set('k-recent', recent); paintYou(); });
+    paintYou();
+  }
 
   /* ---------- search over any page ---------- */
   var HUE = { Read: 255, Books: 255, Watch: 25, Listen: 300, Pray: 160, Learn: 80, Life: 350, Gather: 200, Serve: 50, Shop: 130, Church: 275, 'Near you': 225,
@@ -365,6 +481,13 @@
       if (d) { e.preventDefault(); var n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); }
     });
   });
+  /* a prayer can be opened by its address, as the home page does for the Angelus at noon */
+  var openPrayer = function () {
+    if (!/^#pr-/.test(location.hash)) return;
+    var wantTab = tabs.filter(function (x) { return '#' + x.getAttribute('aria-controls') === location.hash; })[0];
+    if (wantTab) { select(wantTab); requestAnimationFrame(function () { (wantTab.closest('.prayers') || wantTab).scrollIntoView({ block: 'start' }); }); }
+  };
+  if (tabs.length) { openPrayer(); window.addEventListener('hashchange', openPrayer); }
 
   /* ---------- intentions (stay on this device) ---------- */
   var form = $('[data-intentions]');

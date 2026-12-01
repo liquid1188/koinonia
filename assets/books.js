@@ -95,6 +95,7 @@
       var back = el('a', 'btn btn-hero', 'Browse all books'); back.href = base + 'read/books/'; main.appendChild(back); return;
     }
     document.title = b[T] + ', by ' + b[A] + ' | Koinonia';
+    if (window.koinoniaRemember) window.koinoniaRemember({ t: b[T], u: location.pathname + location.search, r: 'read' });
     var ol = b[I].indexOf('OL') === 0, find = encodeURIComponent(b[T] + ' ' + b[A].replace(/^(Fr|Sr|St|Bishop|Cardinal|Pope|Blessed|Dom|Archbishop)\.? /, ''));
     var fig = el('div', 'book-cover'); fig.appendChild(cover(b, 'L')); main.appendChild(fig);
     var body = el('div', 'book-body');

@@ -1,10 +1,10 @@
 name: Build Koinonia
 
-# Rebuilds the site from live feeds every three hours (and on demand).
+# Rebuilds the site from live feeds every hour (and on demand), so the day and the feeds are never far behind.
 # Only commits when the generated pages actually changed.
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
