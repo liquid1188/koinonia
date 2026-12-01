@@ -689,10 +689,11 @@ def build():
         if m and m.group(1) in chart:
             return chart[m.group(1)]["rank"]
         return chart_by_name.get(show_key(name), 0)
-    pod_url = {p["name"]: p["url"] for p in PODS}
+    pod_url, pod_art = {p["name"]: p["url"] for p in PODS}, {p["name"]: p["art"] for p in PODS}
     pods = by_id["listen"]["cats"][0]["entries"]
     for e in pods:
         e["rank"] = rank_of(e["name"], e["url"]) or rank_of(e["name"], pod_url.get(e["name"], ""))
+        e["img"] = e.get("img") or pod_art.get(e["name"], "")  # a show kept by hand in the catalog still gets its cover
     # a show can be listed twice, once from its feed and once from the hand list. Keep the one that can be played here.
     ranked = {}
     for e in sorted((e for e in pods if e["rank"] and e.get("img")), key=lambda e: e["name"] not in latest_by_show):
