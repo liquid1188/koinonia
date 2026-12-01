@@ -614,10 +614,10 @@ body.has-player .footer{padding-bottom:7rem}
 }
 
 /* ---------- the library: a browser, and a page for each book ---------- */
-.bk-type{display:flex;flex-direction:column;justify-content:space-between;gap:.5rem;width:100%;aspect-ratio:2/3;padding:.8rem .7rem;border-radius:8px;overflow:hidden;color:#fff;background:linear-gradient(160deg,oklch(.52 .16 var(--h)),oklch(.3 .11 calc(var(--h) - 20)));box-shadow:0 14px 22px -12px rgba(14,15,20,.5),inset 0 0 0 1px rgba(255,255,255,.14),inset 6px 0 0 rgba(255,255,255,.1);transition:transform .22s var(--ease)}
+.bk-type{container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between;gap:.5rem;width:100%;aspect-ratio:2/3;padding:.8rem .7rem;border-radius:8px;overflow:hidden;color:#fff;background:linear-gradient(160deg,oklch(.52 .16 var(--h)),oklch(.3 .11 calc(var(--h) - 20)));box-shadow:0 14px 22px -12px rgba(14,15,20,.5),inset 0 0 0 1px rgba(255,255,255,.14),inset 6px 0 0 rgba(255,255,255,.1);transition:transform .22s var(--ease)}
 .bk:hover .bk-type{transform:translateY(-5px) rotate(-1.2deg)}
-.bk-type-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;font:750 .95rem/1.12 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere}
-.bk-type-a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:600 .68rem/1.25 var(--sans);opacity:.86}
+.bk-type-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;font:750 .95rem/1.12 var(--display);font-size:clamp(.8rem,16cqi,2rem);letter-spacing:-.01em;overflow-wrap:break-word;hyphens:auto}
+.bk-type-a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:600 .68rem/1.25 var(--sans);font-size:clamp(.64rem,9cqi,1rem);opacity:.86}
 .lib-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;max-width:44rem;margin-bottom:1rem}
 .lib-tools input,.lib-tools select{min-width:0;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);padding:.9rem 1.25rem;font:500 1rem/1.3 var(--sans);color:var(--ink)}
 .lib-tools select{padding-right:2.4rem;font-weight:650;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%230E0F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .9rem center/1rem}
@@ -632,8 +632,7 @@ body.has-player .footer{padding-bottom:7rem}
 .book{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:clamp(1.2rem,4vw,3rem);align-items:end;margin-top:1rem}
 .book-cover img,.book-cover .bk-type{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:12px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.25)}
 .book-cover .bk-type{padding:1.2rem 1rem}
-.book-cover .bk-type-t{font-size:1.5rem;-webkit-line-clamp:6}
-.book-cover .bk-type-a{font-size:.9rem}
+.book-cover .bk-type-t{-webkit-line-clamp:6}
 .page-head.book-head .book h1{font-size:clamp(2rem,1.3rem + 3.4vw,3.8rem);line-height:.98;margin:0 0 .35em}
 .book-by{font-size:1.1rem;margin:0;color:rgba(255,255,255,.92)}
 .book-by a{font-weight:700}
