@@ -126,6 +126,22 @@ def monogram(name):
     return m.group(0).upper() if m else "+"
 
 
+# Episodes and videos that name someone on the editor's private skip list are left out.
+# The list is kept as salted hashes, so no names sit in this repo. To add one, hash the
+# lower-case words of the name the same way and add the first 24 hex characters here.
+SKIP_SALT = "koinonia-skip-v1:"
+SKIP = {"181febe96006950d3b5b5510", "275e9fdc951525be21ba0662", "5407abc9b72bacaaf0c19ff7", "bf8c9454c76d455cbdc5fd2a"}
+
+
+def skipped(*texts):
+    words = re.findall(r"[a-z0-9]+", " ".join(t or "" for t in texts).lower())[:1500]
+    for n in (1, 2, 3):
+        for i in range(len(words) - n + 1):
+            if hashlib.sha256((SKIP_SALT + " ".join(words[i:i + n])).encode()).hexdigest()[:24] in SKIP:
+                return True
+    return False
+
+
 def hue_of(name):
     return SOURCE_HUES[int(hashlib.md5(name.encode()).hexdigest()[:6], 16) % len(SOURCE_HUES)]
 
@@ -278,6 +294,9 @@ def read_feed(src, group, limit=8):
             t = when(e)
             if not e.get("title"):
                 continue
+            if group in ("podcasts", "videos") and skipped(e.title, e.get("summary", ""), e.get("description", ""),
+                                                          " ".join(c.get("value", "") for c in e.get("content", []) or [])):
+                continue
             item = {
                 "title": clean(e.title, 160),
                 "link": e.get("link") or src.get("site"),
@@ -320,6 +339,8 @@ def fetch_feeds():
         for (s, g, lim), (name, items, fresh) in zip(jobs, ex.map(lambda j: read_feed(*j), jobs)):
             out[g].extend(items)
             status.append({"name": name, "group": g, "count": len(items), "fresh": fresh})
+    for g in ("podcasts", "videos"):
+        out[g] = [i for i in out[g] if not skipped(i.get("title"), i.get("summary"))]
     for g in out:
         out[g].sort(key=lambda i: i.get("date") or "", reverse=True)
     return out, status

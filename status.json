@@ -1,5 +1,5 @@
 {
- "built": "2026-11-30T23:34:00.209733+00:00",
+ "built": "2026-12-01T01:06:33.322913+00:00",
  "entries": 725,
  "sources": [
   {
@@ -18,73 +18,73 @@
    "name": "Tradition & Renewal",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Lamp",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Matt Fradd's Terrifying Ruminations",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Scandal of Reading",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "SDG's Dailies & Sundays",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Other Feminisms",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Third Space",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Social Catholic",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Chris Damian writes",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Brett Salkeld",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Catholic Manhood",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Catholic Conversations with TCA",
    "group": "substacks",
    "count": 8,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Vatican News",
@@ -192,7 +192,7 @@
    "name": "The Pillar Podcast",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Gospel Simplicity",
@@ -233,7 +233,7 @@
   {
    "name": "The Catholic Talk Show",
    "group": "podcasts",
-   "count": 12,
+   "count": 11,
    "fresh": true
   },
   {
@@ -353,7 +353,7 @@
   {
    "name": "The Catholic Talk Show",
    "group": "videos",
-   "count": 7,
+   "count": 6,
    "fresh": true
   },
   {
