@@ -29,7 +29,7 @@
     li.appendChild(a); return li;
   }
 
-  fetch(base + 'assets/books.json?v=1').then(function (r) { return r.json(); }).then(function (data) {
+  fetch(base + 'assets/books.json?v=2').then(function (r) { return r.json(); }).then(function (data) {
     var books = data.books, shelves = data.shelves;
     books.forEach(function (b) { b.x = plain(b[T] + ' ' + b[A]); });
     if (lib) browser(books, shelves);

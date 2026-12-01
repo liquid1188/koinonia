@@ -1,0 +1,45 @@
+# Catholic publishers whose catalogs enter the library. Each record still passes the checks in builder/books.py.
+# name as Open Library files it | shelf when the subjects do not say | most books to take | bar (open, or strict for long back catalogs) | look-alike publishers to reject
+Ignatius Press|TH|1500|open
+Word on Fire|TH|200|open
+Ascension Press|PR|300|open|order of the ascension|weiser
+Augustine Institute|SC|100|open
+Emmaus Road Publishing|SC|300|open
+Emmaus Academic|TH|50|open
+Catholic Answers|AP|60|open
+Ave Maria Press|PR|600|open
+Our Sunday Visitor|AP|700|open
+Pauline Books & Media|PR|400|open
+Scepter Publishers|PR|300|open
+Loyola Press|PR|350|open
+Franciscan Media|PR|250|open
+Servant Books|PR|200|open
+Word Among Us Press|PR|250|open
+Marian Press|PR|120|open
+Beacon Publishing|PR|130|open|group|house|eagle|universal
+EWTN Publishing|PR|40|open
+Magnificat|PR|60|open
+Midwest Theological Forum|TH|50|open
+ICS Publications|PR|120|open
+Wiseblood Books|FI|40|open
+Cluny Media|TH|40|open
+Bethlehem Books|KD|150|open
+Basilica Press|AP|20|open
+Christendom Press|HI|60|open
+Hillenbrand Books|TH|40|open
+St. Augustine's Press|TH|300|strict
+Sapientia Press|TH|50|open
+Franciscan University Press|TH|50|open
+Image Books|TH|400|strict
+St. Anthony Messenger Press|PR|200|strict
+New City Press|PR|300|strict
+Cistercian Publications|PR|250|strict
+Liturgical Press|TH|800|strict
+Paulist Press|PR|800|strict
+Catholic University of America Press|TH|500|strict
+Liguori Publications|PR|300|strict
+Twenty-Third Publications|PR|200|strict
+Sheed & Ward|TH|400|strict
+Newman Press|TH|250|strict
+Alba House|PR|250|strict
+Catholic Book Publishing|PR|150|strict

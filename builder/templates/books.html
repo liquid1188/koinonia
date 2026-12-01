@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% from "macros.html" import pagehead, bookcard, icon %}
-{% block description %}{{ num(lib | length) }} books Catholics read, by {{ lib_authors }} authors: current writers, the classics, and the novels Catholics love.{% endblock %}
+{% block description %}{{ num(lib | length) }} books Catholics read, by {{ num(lib_authors) }} authors: current writers, the classics, the lists of the Catholic publishers, and the novels Catholics love.{% endblock %}
 {% block main %}
 {% call pagehead(none, 'read') %}
     <p class="crumbs"><a href="{{ base }}read/">Read</a></p>
     <h1>Books</h1>
-    <p class="lede">{{ num(lib | length) }} books by {{ lib_authors }} authors. The writers Catholics read now, the classics, and the novels with a Catholic following. Every book has its own page.</p>
+    <p class="lede">{{ num(lib | length) }} books by {{ num(lib_authors) }} authors. The writers Catholics read now, the classics, the lists of the Catholic publishers, and the novels with a Catholic following. Every book has its own page.</p>
     <nav class="jump" aria-label="On this page"><a href="#now">Being read now</a><a href="#all">All books</a><a href="#shelves">Editor's shelves</a><a href="#publishers">From the publishers</a></nav>
 {% endcall %}
 <section class="band" id="now">
@@ -67,4 +67,4 @@
   </div>
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ base }}assets/books.js?v=1" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ base }}assets/books.js?v=2" defer></script>{% endblock %}

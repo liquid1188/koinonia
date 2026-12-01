@@ -99,6 +99,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .top-saved:hover{background:var(--mist)}
 .top-saved svg{width:1.25rem;height:1.25rem}
 .saved-count{position:absolute;top:.05rem;right:0;min-width:1.05rem;height:1.05rem;padding:0 .25rem;border-radius:999px;background:var(--brand);color:#fff;font:700 .65rem/1.05rem var(--sans);text-align:center}
+[hidden]{display:none!important}
 .saved-count[hidden]{display:none}
 /* over the hero the bar is clear, and takes the hero's ink */
 .at-top .masthead{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
