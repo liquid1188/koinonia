@@ -36,8 +36,11 @@
 </section>
 {% endmacro %}
 
-{% macro bookcard(b) %}
-<li><a class="bk" href="{{ b.url }}"><img src="{{ b.cover }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270"><span class="bk-title">{{ b.title }}</span><span class="bk-author">{{ b.author }}</span></a></li>
+{# One card for any book. Takes a hand-kept shelf record (id, title, author, cover) or a library record (i, t, a, c). #}
+{% macro bookcard(b, base='') %}
+{% set bid = b.i or b.id %}{% set title = b.t or b.title %}{% set author = b.a or b.author %}
+{% set img = ('https://covers.openlibrary.org/b/id/' ~ b.c ~ '-M.jpg') if b.c else b.cover %}
+<li><a class="bk" href="{{ base }}read/books/book/?id={{ bid }}">{% if img %}<img src="{{ img }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="180" height="270">{% else %}<span class="bk-type" style="--h:{{ author | hue }}"><span class="bk-type-t">{{ title }}</span><span class="bk-type-a">{{ author }}</span></span>{% endif %}<span class="bk-title">{{ title }}</span><span class="bk-author">{{ author }}</span></a></li>
 {% endmacro %}
 
 {% macro podcard(e) %}

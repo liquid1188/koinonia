@@ -1,0 +1,118 @@
+# Authors whose books enter the library whole. A book enters only through this list or book_picks.tsv.
+# display | name to search | a known title, to match the right author record | shelf | tier (now or classic) | most books to take
+Scott Hahn|Scott Hahn|The Lamb's Supper|SC|now|40
+Brant Pitre|Brant Pitre|Jesus and the Jewish Roots of the Eucharist|SC|now|20
+John Bergsma|John Bergsma|Bible Basics for Catholics|SC|now|20
+Edward Sri|Edward Sri|A Biblical Walk Through the Mass|SC|now|30
+Jeff Cavins|Jeff Cavins|Walking with God|SC|now|20
+Mary Healy|Mary Healy|The Gospel of Mark|SC|now|12
+Sarah Christmyer|Sarah Christmyer|Becoming Women of the Word|SC|now|10
+Fr. Mitch Pacwa|Mitch Pacwa|Saint Paul on the Power of the Cross|SC|now|15
+Mark Hart|Mark Hart|Blessed Are the Bored in Spirit|SC|now|15
+Marcellino D'Ambrosio|Marcellino D'Ambrosio|When the Church Was Young|SC|now|10
+Gary Michuta|Gary Michuta|Why Catholic Bibles Are Bigger|SC|now|8
+Trent Horn|Trent Horn|Why We're Catholic|AP|now|25
+Jimmy Akin|Jimmy Akin|The Fathers Know Best|AP|now|20
+Tim Staples|Tim Staples|Behold Your Mother|AP|now|10
+Karlo Broussard|Karlo Broussard|Prepare the Way|AP|now|10
+Joe Heschmeyer|Joe Heschmeyer|Pope Peter|AP|now|10
+Patrick Madrid|Patrick Madrid|Where Is That in the Bible?|AP|now|25
+Steve Ray|Stephen K. Ray|Crossing the Tiber|AP|now|10
+Devin Rose|Devin Rose|The Protestant's Dilemma|AP|now|6
+Peter Kreeft|Peter Kreeft|Handbook of Christian Apologetics|AP|now|45
+Matt Fradd|Matt Fradd|Does God Exist?|AP|now|12
+Karl Keating|Karl Keating|Catholicism and Fundamentalism|AP|now|15
+Fr. Robert Spitzer|Robert J. Spitzer|New Proofs for the Existence of God|AP|now|15
+Edward Feser|Edward Feser|The Last Superstition|AP|now|12
+Stephen Barr|Stephen M. Barr|Modern Physics and Ancient Faith|AP|now|5
+Thomas Howard|Thomas Howard|Evangelical Is Not Enough|AP|classic|15
+David Currie|David B. Currie|Born Fundamentalist, Born Again Catholic|AP|now|5
+Christopher Kaczor|Christopher Kaczor|The Seven Big Myths about the Catholic Church|AP|now|12
+Francis Beckwith|Francis J. Beckwith|Return to Rome|AP|now|8
+Fr. Jacques Philippe|Jacques Philippe|Searching for and Maintaining Peace|PR|now|20
+Fr. Timothy Gallagher|Timothy M. Gallagher|The Discernment of Spirits|PR|now|20
+Fr. Michael Gaitley|Michael E. Gaitley|33 Days to Morning Glory|PR|now|12
+Fr. Donald Calloway|Donald H. Calloway|Consecration to St. Joseph|PR|now|15
+Fr. Mark Toups|Mark Toups|Rejoice! Advent Meditations with Mary|PR|now|10
+Fr. Boniface Hicks|Boniface Hicks|Through the Heart of St. Joseph|PR|now|8
+Dan Burke|Dan Burke|Navigating the Interior Life|PR|now|12
+Ralph Martin|Ralph Martin|The Fulfillment of All Desire|PR|now|15
+Matthew Kelly|Matthew Kelly|Rediscover Catholicism|PR|now|30
+Bob Schuchts|Bob Schuchts|Be Healed|PR|now|8
+Sr. Miriam James Heidland|Miriam James Heidland|Loved as I Am|PR|now|8
+Fr. Josh Johnson|Josh Johnson|Broken and Blessed|PR|now|6
+Fr. Gregory Pine|Gregory Pine|Prudence: Choose Confidently, Live Boldly|PR|now|6
+Sr. Theresa Aletheia Noble|Theresa Aletheia Noble|Remember Your Death|PR|now|8
+Fr. Thomas Dubay|Thomas Dubay|Fire Within|PR|classic|15
+Fr. Benedict Groeschel|Benedict J. Groeschel|Arise from Darkness|PR|classic|20
+Fulton Sheen|Fulton J. Sheen|Life of Christ|PR|classic|40
+Fr. Walter Ciszek|Walter J. Ciszek|He Leadeth Me|PR|classic|4
+Henri Nouwen|Henri J. M. Nouwen|The Return of the Prodigal Son|PR|classic|30
+Thomas Merton|Thomas Merton|New Seeds of Contemplation|PR|classic|30
+Bishop Erik Varden|Erik Varden|The Shattering of Loneliness|PR|now|6
+Wilfrid Stinissen|Wilfrid Stinissen|Into Your Hands, Father|PR|classic|10
+Caryll Houselander|Caryll Houselander|The Reed of God|PR|classic|12
+Cardinal Raniero Cantalamessa|Raniero Cantalamessa|Come, Creator Spirit|PR|now|20
+Fr. Thomas Green|Thomas H. Green|When the Well Runs Dry|PR|classic|8
+Chris Stefanick|Chris Stefanick|Living Joy|PR|now|8
+Curtis Martin|Curtis Martin|Made for More|PR|now|5
+Sherry Weddell|Sherry A. Weddell|Forming Intentional Disciples|PR|now|4
+Fr. James Mallon|James Mallon|Divine Renovation|PR|now|4
+Fr. Dave Pivonka|Dave Pivonka|Breath of God|PR|now|6
+Fr. John Riccardo|John Riccardo|Rescued|PR|now|4
+Leah Libresco Sargeant|Leah Libresco|Arriving at Amen|LF|now|6
+Emily Stimpson Chapman|Emily Stimpson|These Beautiful Bones|LF|now|10
+Haley Stewart|Haley Stewart|The Grace of Enough|LF|now|6
+Abigail Favale|Abigail Favale|The Genesis of Gender|LF|now|4
+Erika Bachiochi|Erika Bachiochi|The Rights of Women|LF|now|4
+Kendra Tierney|Kendra Tierney|The Catholic All Year Compendium|LF|now|6
+Danielle Bean|Danielle Bean|Momnipotent|LF|now|10
+Lisa Hendey|Lisa M. Hendey|The Grace of Yes|LF|now|12
+Jennifer Fulwiler|Jennifer Fulwiler|Something Other Than God|LF|now|4
+Kimberly Hahn|Kimberly Hahn|Life-Giving Love|LF|now|10
+Colleen Carroll Campbell|Colleen Carroll Campbell|My Sisters the Saints|LF|now|4
+Mary Eberstadt|Mary Eberstadt|Adam and Eve After the Pill|LF|now|8
+Christopher West|Christopher West|Theology of the Body for Beginners|LF|now|15
+Jason Evert|Jason Evert|Theology of His Body|LF|now|15
+Jackie Francois Angel|Jackie Francois Angel|Forever: A Catholic Devotional for Your Marriage|LF|now|5
+Gregory Popcak|Gregory K. Popcak|For Better... Forever|LF|now|20
+Art Bennett|Art Bennett|The Temperament God Gave You|LF|now|6
+Sarah Swafford|Sarah Swafford|Emotional Virtue|LF|now|3
+Leah Darrow|Leah Darrow|The Other Side of Beauty|LF|now|3
+Lisa Brenninkmeyer|Lisa Brenninkmeyer|Walking with Purpose|LF|now|8
+Meg Hunter-Kilmer|Meg Hunter-Kilmer|Saints Around the World|LF|now|4
+Claire Swinarski|Claire Swinarski|Girl, Arise!|LF|now|4
+Stephanie Gray Connors|Stephanie Gray|Love Unleashes Life|LF|now|4
+Ray Guarendi|Ray Guarendi|Discipline That Lasts a Lifetime|LF|now|12
+Tsh Oxenreider|Tsh Oxenreider|Shadow and Light|LF|now|6
+Simcha Fisher|Simcha Fisher|The Sinner's Guide to Natural Family Planning|LF|now|2
+Joseph Ratzinger (Pope Benedict XVI)|Joseph Ratzinger|Introduction to Christianity|TH|classic|50
+Pope Benedict XVI|Pope Benedict XVI|Jesus of Nazareth|TH|classic|40
+Pope John Paul II|Pope John Paul II|Crossing the Threshold of Hope|TH|classic|30
+Karol Wojtyła (Pope John Paul II)|Karol Wojtyła|Love and Responsibility|TH|classic|10
+Pope Francis|Pope Francis|The Name of God Is Mercy|TH|now|40
+Hans Urs von Balthasar|Hans Urs von Balthasar|Love Alone Is Credible|TH|classic|30
+Henri de Lubac|Henri de Lubac|The Drama of Atheist Humanism|TH|classic|15
+Romano Guardini|Romano Guardini|The Lord|TH|classic|25
+Josef Pieper|Josef Pieper|Leisure, the Basis of Culture|TH|classic|30
+Frank Sheed|F. J. Sheed|Theology and Sanity|TH|classic|15
+Ronald Knox|Ronald Arbuthnott Knox|The Belief of Catholics|TH|classic|15
+Fr. Thomas Joseph White|Thomas Joseph White|The Light of Christ|TH|now|8
+Matthew Levering|Matthew Levering|Engaging the Doctrine of Marriage|TH|now|20
+Luigi Giussani|Luigi Giussani|The Religious Sense|TH|classic|15
+Ralph McInerny|Ralph M. McInerny|A First Glance at St. Thomas Aquinas|TH|classic|15
+Cardinal Avery Dulles|Avery Dulles|Models of the Church|TH|classic|15
+George Weigel|George Weigel|Witness to Hope|TH|now|25
+J. Budziszewski|J. Budziszewski|What We Can't Not Know|TH|now|10
+Fr. James Schall|James V. Schall|Another Sort of Learning|TH|classic|15
+Larry Chapp|Larry Chapp|Confession of a Catholic Worker|TH|now|3
+Robert Fastiggi|Robert L. Fastiggi|The Sacrament of Reconciliation|TH|now|6
+James Likoudis|James Likoudis|The Pope, the Council, and the Mass|TH|classic|10
+Andrew Likoudis|Andrew Likoudis|To His Face|TH|now|10
+Mike Aquilina|Mike Aquilina|The Fathers of the Church|HI|now|30
+Rod Bennett|Rod Bennett|Four Witnesses|HI|now|6
+Steve Weidenkopf|Steve Weidenkopf|The Glory of the Crusades|HI|now|6
+Immaculée Ilibagiza|Immaculée Ilibagiza|Left to Tell|LV|now|8
+Dorothy Day|Dorothy Day|The Long Loneliness|LV|classic|10
+Michael D. O'Brien|Michael D. O'Brien|Father Elijah|FI|now|20
+Louis de Wohl|Louis De Wohl|The Quiet Light|FI|classic|20

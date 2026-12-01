@@ -1,33 +1,70 @@
 {% extends "base.html" %}
 {% from "macros.html" import pagehead, bookcard, icon %}
-{% block description %}{{ books | length }} Catholic books worth reading, from popular authors to the great novels, sorted into shelves.{% endblock %}
+{% block description %}{{ num(lib | length) }} books Catholics read, by {{ lib_authors }} authors: current writers, the classics, and the novels Catholics love.{% endblock %}
 {% block main %}
 {% call pagehead(none, 'read') %}
     <p class="crumbs"><a href="{{ base }}read/">Read</a></p>
     <h1>Books</h1>
-    <p class="lede">{{ books | length }} books Catholics are reading, giving and arguing about, sorted into shelves. Tap a cover to find a copy to buy or borrow.</p>
-    <nav class="jump" aria-label="Shelves">{% for name in shelves if not name.startswith('From ') %}<a href="#{{ name | lower | replace(' ', '-') | replace(',', '') }}">{{ name }}</a>{% endfor %}<a href="#publishers">From the publishers</a></nav>
+    <p class="lede">{{ num(lib | length) }} books by {{ lib_authors }} authors. The writers Catholics read now, the classics, and the novels with a Catholic following. Every book has its own page.</p>
+    <nav class="jump" aria-label="On this page"><a href="#now">Being read now</a><a href="#all">All books</a><a href="#shelves">Editor's shelves</a><a href="#publishers">From the publishers</a></nav>
 {% endcall %}
+<section class="band" id="now">
+  <div class="wrap">
+    <div class="band-head"><h2>Being read now</h2></div>
+    <ul class="row row-books">{% for b in lib_now %}{{ bookcard(b, base) }}{% endfor %}</ul>
+  </div>
+</section>
+
+<section class="band band-tint" id="all" data-lib>
+  <div class="wrap">
+    <div class="band-head"><h2 data-lib-title>All books</h2><p class="lib-count muted small" data-lib-count aria-live="polite">{{ num(lib | length) }} books</p></div>
+    <div class="lib-tools">
+      <label class="sr-only" for="libq">Search books by title or author</label>
+      <input id="libq" type="search" placeholder="Search by title or author" autocomplete="off" data-lib-q>
+      <label class="sr-only" for="libsort">Sort</label>
+      <select id="libsort" data-lib-sort>
+        <option value="popular">Most read</option>
+        <option value="new">Newest</option>
+        <option value="title">Title, A to Z</option>
+        <option value="author">Author, A to Z</option>
+      </select>
+    </div>
+    <div class="filter" role="group" aria-label="Shelf">
+      <button class="chip" type="button" data-lib-shelf="" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-lib-shelf="now" aria-pressed="false">Current writers</button>
+      {% for code, name in shelf_names.items() %}<button class="chip" type="button" data-lib-shelf="{{ code }}" aria-pressed="false">{{ name }}</button>{% endfor %}
+      <button class="chip" type="button" data-lib-shelf="fan" aria-pressed="false">Catholic following</button>
+    </div>
+    <p class="lib-author" data-lib-author hidden></p>
+    <ul class="grid-books" data-lib-grid>{% for b in lib_first %}{{ bookcard(b, base) }}{% endfor %}</ul>
+    <p class="lib-more"><button class="btn btn-quiet" type="button" data-lib-more hidden>Show more books</button></p>
+    <noscript><p class="muted small">The first {{ lib_first | length }} books are shown. Searching and browsing the rest needs scripts turned on.</p></noscript>
+  </div>
+</section>
+
+<div id="shelves">
 {% for name, items in shelves.items() if not name.startswith('From ') %}
-<section class="band{% if loop.index is even %} band-tint{% endif %}" id="{{ name | lower | replace(' ', '-') | replace(',', '') }}">
+<section class="band" id="{{ name | lower | replace(' ', '-') | replace(',', '') }}">
   <div class="wrap">
     <div class="band-head"><h2>{{ name }}</h2></div>
-    <ul class="grid-books">{% for b in items %}{{ bookcard(b) }}{% endfor %}</ul>
+    <ul class="row row-books">{% for b in items %}{{ bookcard(b, base) }}{% endfor %}</ul>
   </div>
 </section>
 {% endfor %}
+</div>
 <section class="band band-tint" id="publishers">
   <div class="wrap">
     <div class="band-head"><h2>From the publishers</h2><a class="more" href="{{ base }}read/#publishers">All publishers</a></div>
     {% for name, items in shelves.items() if name.startswith('From ') %}
     <h3 class="sub">{{ name[5:] }} <span class="n">{{ items | length }}</span></h3>
-    <ul class="row row-books">{% for b in items %}{{ bookcard(b) }}{% endfor %}</ul>
+    <ul class="row row-books">{% for b in items %}{{ bookcard(b, base) }}{% endfor %}</ul>
     {% endfor %}
   </div>
 </section>
 <section class="band">
   <div class="wrap">
-    <p class="muted small">Covers come from <a href="https://openlibrary.org/">Open Library</a>, and each book links to its page there. For shops and publishers, see <a href="{{ base }}read/#booksellers">booksellers</a> and <a href="{{ base }}read/#publishers">publishers</a>.</p>
+    <p class="muted small">Book records and covers come from <a href="https://openlibrary.org/">Open Library</a>. A book with no cover there shows its title instead. For shops and publishers, see <a href="{{ base }}read/#booksellers">booksellers</a> and <a href="{{ base }}read/#publishers">publishers</a>.</p>
   </div>
 </section>
 {% endblock %}
+{% block scripts %}<script src="{{ base }}assets/books.js?v=1" defer></script>{% endblock %}

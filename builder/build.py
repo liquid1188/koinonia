@@ -40,6 +40,13 @@ TAXONOMY = json.loads((B / "data/taxonomy.json").read_text())
 WORLD = json.loads((B / "data/world.json").read_text())
 IMAGES = json.loads((B / "data/images.json").read_text())
 BOOKS = json.loads((B / "data/books.json").read_text())
+# the library: built by builder/books.py from the vetted author and title lists
+LIBRARY = json.loads((B / "data/library.json").read_text()) if (B / "data/library.json").exists() else []
+SHELF_NAMES = {"SC": "Scripture", "AP": "Apologetics and belief", "PR": "Prayer and the spiritual life", "TH": "Theology and ideas",
+               "LF": "Love, family and life", "HI": "Church and history", "LV": "Saints and lives", "FI": "Fiction and poetry",
+               "KD": "Children and teens"}
+CURATED_SHELF = {"Start here": "AP", "Scripture and belief": "SC", "Prayer and the inner life": "PR", "Love, family and work": "LF",
+                 "Lives": "LV", "Fiction": "FI", "Big ideas": "TH"}
 PODS = json.loads((B / "data/podcasts.json").read_text())
 PLACES = json.loads((B / "data/places.json").read_text())
 KINDS = [("cathedrals", "Cathedrals", "church"), ("basilicas", "Basilicas", "church"), ("shrines", "National shrines", "pray"), ("churches", "Churches", "church"),
@@ -546,6 +553,19 @@ def build():
     kinds = [{"id": k, "label": lab, "room": room, "n": sum(len(v) for v in PLACES.get(k, {}).values()), "countries": len(PLACES.get(k, {}))}
              for k, lab, room in KINDS if PLACES.get(k)]
     n_places = sum(k["n"] for k in kinds)
+    # every book, the hand-kept shelves and the library together, has one id and one page on Koinonia
+    lib, have = [dict(r) for r in LIBRARY], {r["i"] for r in LIBRARY}
+    for b in BOOKS:
+        m = re.search(r"/works/(OL\d+W)", b.get("url", ""))
+        b["id"] = m.group(1) if m else "k-" + slugify(b["title"] + " " + b["author"])[:60]
+        if b["id"] not in have:
+            c = re.search(r"/b/id/(\d+)-", b.get("cover", ""))
+            have.add(b["id"])
+            lib.append({"i": b["id"], "t": b["title"], "a": b["author"], "k": slugify(b["author"]), "y": 0, "c": int(c.group(1)) if c else 0,
+                        "s": CURATED_SHELF.get(b["shelf"], ""), "n": 0, "r": "", "p": 14.0})
+    lib.sort(key=lambda r: -r["p"])
+    lib_now = [r for r in lib if r["n"] and r["c"] and r["s"] not in ("FI", "KD")][:18]
+    lib_fiction = [r for r in lib if r["c"] and r["s"] == "FI" and not r["r"]][:18]
     shelves = {}
     for b in BOOKS:
         shelves.setdefault(b["shelf"], []).append(b)
@@ -563,8 +583,9 @@ def build():
         front_episodes=list(latest_by_show.values())[:5], shows=shows, forum=forum,
         videos=spread(feeds["videos"], 24), most_watched=most_watched, watch_front=spread(most_watched, 6), channels=CHANNELS,
         status=status, now=now, total=total, dioceses=dioceses, n_countries=len(countries),
-        world_fetched=WORLD.get("fetched", ""), art=IMAGES["art"], books=BOOKS, shelves=shelves, themes=themes, kinds=kinds, n_places=n_places,
-        everything=total + dioceses + n_places, hues=HUES, collections=COLLECTIONS, new_eps=list(latest_by_show.values())[:14],
+        world_fetched=WORLD.get("fetched", ""), art=IMAGES["art"], books=BOOKS, shelves=shelves, lib=lib, lib_now=lib_now,
+        lib_fiction=lib_fiction, lib_first=lib[:48], shelf_names=SHELF_NAMES, lib_authors=len({r["k"].split("-and-")[0] for r in lib}), themes=themes, kinds=kinds, n_places=n_places,
+        everything=total + dioceses + n_places + len(lib), hues=HUES, collections=COLLECTIONS, new_eps=list(latest_by_show.values())[:14],
         photos=sorted(((c["name"], c["photo"]) for c in countries.values() if c["photo"]), key=lambda x: x[0]),
         updated=now.astimezone(TZ).strftime("%-I:%M %p ET, %B %-d"), year=now.year,
         site_url=SITE_URL, ago=lambda iso: ago(iso, now), views=views, num=lambda n: f"{n:,}",
@@ -573,6 +594,7 @@ def build():
 
     env = Environment(loader=FileSystemLoader(B / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
+    env.filters["hue"] = hue_of
 
     def render(out, tpl, page, title, **extra):
         depth = out.count("/")
@@ -592,6 +614,7 @@ def build():
     render("near/index.html", "near.html", "near", "Near you")
     render("credits/index.html", "credits.html", "about", "Picture credits")
     render("read/books/index.html", "books.html", "read", "Books")
+    render("read/books/book/index.html", "book.html", "read", "Book")
     render("browse/index.html", "browse.html", "browse", "Browse everything")
     render("saved/index.html", "saved.html", "saved", "Saved")
     for c in countries.values():
@@ -629,7 +652,14 @@ def build():
         [[f"The Church in {c['the']}", f"{len(c['dioceses'])} dioceses, the bishops' conference and Catholic life.", f"near/{c['slug']}/", "Near you", c["name"]]
          for c in countries.values()]
         + [[e["name"], e["desc"], e["url"], by_id[e["section"]]["label"], e["places"]] for e in allent]
-        + [[b["title"], f"By {b['author']}.", b["url"], "Books", ""] for b in BOOKS], ensure_ascii=False, separators=(",", ":")))
+        + [[b["title"], f"By {b['author']}.", f"read/books/book/?id={b['id']}", "Books", ""] for b in BOOKS], ensure_ascii=False, separators=(",", ":")))
+    # the library, for the books browser and for search: id, title, author, author slug, year, cover, shelf, flags, rank
+    (ROOT / "assets/books.json").write_text(json.dumps(
+        {"shelves": SHELF_NAMES, "books": [[r["i"], r["t"], r["a"], r["k"], r["y"], r["c"], r["s"], (1 if r["n"] else 0) + (2 if r["r"] else 0), r["p"]] for r in lib]},
+        ensure_ascii=False, separators=(",", ":")))
+    curated = {b["id"] for b in BOOKS}
+    (ROOT / "assets/search-books.json").write_text(json.dumps(
+        [[r["t"], r["a"], r["i"]] for r in lib if r["i"] not in curated], ensure_ascii=False, separators=(",", ":")))
     # the long tail of places loads only when someone searches
     (ROOT / "assets/search-places.json").write_text(json.dumps(
         [[n, lab, u, c["name"]] for c in countries.values() for k, lab, _ in KINDS for n, u in PLACES.get(k, {}).get(c["cc"], [])]

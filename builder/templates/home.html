@@ -106,11 +106,11 @@
       {% endif %}
 
       <div class="panel" id="panel-books" role="tabpanel" aria-labelledby="tab-books" data-r="read">
-        <div class="band-head"><h3>Books people are reading</h3><a class="more" href="{{ base }}read/books/">All {{ books | length }} books</a></div>
-        <ul class="row row-books">{% for b in shelves['Start here'] %}{{ bookcard(b) }}{% endfor %}</ul>
+        <div class="band-head"><h3>Books people are reading</h3><a class="more" href="{{ base }}read/books/">All {{ num(lib | length) }} books</a></div>
+        <ul class="row row-books">{% for b in lib_now[:14] %}{{ bookcard(b, base) }}{% endfor %}</ul>
         <div class="panel-more">
-          <div class="band-head"><h3>Fiction</h3><a class="more" href="{{ base }}read/books/#fiction">More fiction</a></div>
-          <ul class="row row-books">{% for b in shelves['Fiction'] %}{{ bookcard(b) }}{% endfor %}</ul>
+          <div class="band-head"><h3>Fiction</h3><a class="more" href="{{ base }}read/books/?shelf=FI#all">More fiction</a></div>
+          <ul class="row row-books">{% for b in lib_fiction[:14] %}{{ bookcard(b, base) }}{% endfor %}</ul>
         </div>
       </div>
     </div>

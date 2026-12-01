@@ -14,7 +14,7 @@
         <a class="tree-head" href="{{ base }}{{ s.id }}/"><span class="app-ic">{{ icon(s.id) }}</span><span class="tree-name">{{ s.label }}</span><span class="n">{{ s.count }}</span></a>
         <ul>
           {% for cat in s.cats if cat.entries %}<li><a href="{{ base }}{{ s.id }}/#{{ cat.id }}"><span>{{ cat.label }}</span><span class="n">{{ cat.entries | length }}</span></a></li>{% endfor %}
-          {% if s.id == 'read' %}<li><a href="{{ base }}read/books/"><span>Books</span><span class="n">{{ books | length }}</span></a></li>{% endif %}
+          {% if s.id == 'read' %}<li><a href="{{ base }}read/books/"><span>Books</span><span class="n">{{ num(lib | length) }}</span></a></li>{% endif %}
           {% for k in kinds if k.room == s.id %}<li><a href="{{ base }}near/"><span>{{ k.label }}, by country</span><span class="n">{{ num(k.n) }}</span></a></li>{% endfor %}
           {% if s.id == 'church' %}<li><a href="{{ base }}near/"><span>Dioceses, by country</span><span class="n">{{ num(dioceses) }}</span></a></li>{% endif %}
         </ul>

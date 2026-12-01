@@ -170,6 +170,12 @@
           });
           soRender();
         });
+        getJSON('assets/search-books.json').then(function (rows) {
+          (rows.length ? rows : []).forEach(function (r) {
+            index.push({ name: r[0], desc: 'A book by ' + r[1], u: 'read/books/book/?id=' + r[2], room: 'Books', n: r[0].toLowerCase(), q: (r[0] + ' ' + r[1] + ' book').toLowerCase() });
+          });
+          soRender();
+        });
       }
     });
     soq.addEventListener('keydown', function (e) {

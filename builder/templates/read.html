@@ -47,8 +47,8 @@
 
 <section class="band" id="shelf">
   <div class="wrap">
-    <div class="band-head"><h2>Books</h2><a class="more" href="{{ base }}read/books/">All {{ books | length }} books</a></div>
-    <ul class="row row-books">{% for b in shelves['Start here'] + shelves['Fiction'][:5] + shelves['Lives'][:4] %}{{ bookcard(b) }}{% endfor %}</ul>
+    <div class="band-head"><h2>Books</h2><a class="more" href="{{ base }}read/books/">All {{ num(lib | length) }} books</a></div>
+    <ul class="row row-books">{% for b in shelves['Start here'] + shelves['Fiction'][:5] + shelves['Lives'][:4] %}{{ bookcard(b, base) }}{% endfor %}</ul>
   </div>
 </section>
 

@@ -613,6 +613,36 @@ body.has-player .footer{padding-bottom:7rem}
   .sheet .dock-sheet{grid-template-columns:repeat(6,minmax(0,1fr));gap:.9rem .3rem}
 }
 
+/* ---------- the library: a browser, and a page for each book ---------- */
+.bk-type{display:flex;flex-direction:column;justify-content:space-between;gap:.5rem;width:100%;aspect-ratio:2/3;padding:.8rem .7rem;border-radius:8px;overflow:hidden;color:#fff;background:linear-gradient(160deg,oklch(.52 .16 var(--h)),oklch(.3 .11 calc(var(--h) - 20)));box-shadow:0 14px 22px -12px rgba(14,15,20,.5),inset 0 0 0 1px rgba(255,255,255,.14),inset 6px 0 0 rgba(255,255,255,.1);transition:transform .22s var(--ease)}
+.bk:hover .bk-type{transform:translateY(-5px) rotate(-1.2deg)}
+.bk-type-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;font:750 .95rem/1.12 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere}
+.bk-type-a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:600 .68rem/1.25 var(--sans);opacity:.86}
+.lib-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;max-width:44rem;margin-bottom:1rem}
+.lib-tools input,.lib-tools select{min-width:0;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);padding:.9rem 1.25rem;font:500 1rem/1.3 var(--sans);color:var(--ink)}
+.lib-tools select{padding-right:2.4rem;font-weight:650;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%230E0F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .9rem center/1rem}
+.lib-tools input:focus,.lib-tools select:focus{outline:0;box-shadow:inset 0 0 0 2px var(--ink)}
+.lib-count{margin:0;white-space:nowrap}
+.lib-author{margin:0 0 1rem}
+.lib-author[hidden]{display:none}
+.lib-more{margin:1.6rem 0 0;text-align:center}
+[data-lib] .filter{margin-bottom:1.4rem}
+[data-lib] .chip[aria-pressed=false]{background:#fff}
+.book-head .crumbs a:last-child::after{content:none}
+.book{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:clamp(1.2rem,4vw,3rem);align-items:end;margin-top:1rem}
+.book-cover img,.book-cover .bk-type{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:12px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.25)}
+.book-cover .bk-type{padding:1.2rem 1rem}
+.book-cover .bk-type-t{font-size:1.5rem;-webkit-line-clamp:6}
+.book-cover .bk-type-a{font-size:.9rem}
+.page-head.book-head .book h1{font-size:clamp(2rem,1.3rem + 3.4vw,3.8rem);line-height:.98;margin:0 0 .35em}
+.book-by{font-size:1.1rem;margin:0;color:rgba(255,255,255,.92)}
+.book-by a{font-weight:700}
+.book .jump{margin-top:1rem}
+.book-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 0}
+.book-actions .btn[aria-pressed=true]{background:#7CF0A8;color:#06301A}
+.book-desc p{max-width:66ch;font-size:1.06rem;line-height:1.65}
+[data-book-about][hidden],[data-book-by][hidden],[data-book-shelf][hidden]{display:none}
+
 /* ---------- motion: one opening on the hero, a slow drift of light, and feedback under the finger ---------- */
 @media (prefers-reduced-motion:no-preference){
   .glow-1{animation:drift-a 24s ease-in-out infinite alternate}
@@ -697,6 +727,10 @@ body.has-player .footer{padding-bottom:7rem}
   .row-books{grid-auto-columns:120px}
   .chips-scroll{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-inline:-1.25rem;padding-inline:1.25rem;scrollbar-width:none}
   .dock{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem .2rem}
+  .book{grid-template-columns:minmax(0,8.5rem) minmax(0,1fr);align-items:start}
+  .page-head.book-head .book h1{font-size:1.7rem}
+  .book-actions .btn{padding:.7rem 1rem;font-size:.92rem}
+  .lib-tools{grid-template-columns:1fr}
   .dock-home{display:flex;gap:0;max-width:none;overflow-x:auto;margin-inline:-1.25rem;padding:0 2.6rem .2rem 1.25rem;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:1.25rem;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
   .dock-home::-webkit-scrollbar{display:none}
   .dock-home li{flex:0 0 21.4vw;scroll-snap-align:start}

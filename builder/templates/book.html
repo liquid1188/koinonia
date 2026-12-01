@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block description %}A book in the Koinonia library.{% endblock %}
+{% block main %}
+<section class="page-head book-head" data-r="read" data-book>
+  <div class="wrap">
+    <p class="crumbs"><a href="{{ base }}read/">Read</a><a href="{{ base }}read/books/">Books</a></p>
+    <div class="book" data-book-main>
+      <p class="lede" data-book-wait>Finding the book.</p>
+      <noscript><p class="lede">Book pages need scripts turned on. <a href="{{ base }}read/books/">Back to all books</a>.</p></noscript>
+    </div>
+  </div>
+</section>
+<section class="band" data-book-about hidden>
+  <div class="wrap narrow">
+    <h2>About this book</h2>
+    <div class="book-desc" data-book-desc></div>
+    <p class="muted small" data-book-source hidden>Description from <a data-book-ol href="https://openlibrary.org/">Open Library</a>.</p>
+  </div>
+</section>
+<section class="band band-tint" data-book-by hidden>
+  <div class="wrap">
+    <div class="band-head"><h2 data-book-by-title>More by this author</h2><a class="more" data-book-by-all href="{{ base }}read/books/">All by this author</a></div>
+    <ul class="row row-books" data-book-by-row></ul>
+  </div>
+</section>
+<section class="band" data-book-shelf hidden>
+  <div class="wrap">
+    <div class="band-head"><h2 data-book-shelf-title>On the same shelf</h2><a class="more" data-book-shelf-all href="{{ base }}read/books/">The whole shelf</a></div>
+    <ul class="row row-books" data-book-shelf-row></ul>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}assets/books.js?v=1" defer></script>{% endblock %}
