@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T08:01:42.881496+00:00",
+ "built": "2026-12-07T21:50:22.387095+00:00",
  "entries": 727,
  "sources": [
   {
@@ -263,13 +263,13 @@
   {
    "name": "Ascension Presents",
    "group": "videos",
-   "count": 8,
+   "count": 9,
    "fresh": true
   },
   {
    "name": "Pints With Aquinas",
    "group": "videos",
-   "count": 6,
+   "count": 5,
    "fresh": true
   },
   {
@@ -287,7 +287,7 @@
   {
    "name": "The Thomistic Institute",
    "group": "videos",
-   "count": 8,
+   "count": 7,
    "fresh": true
   },
   {
@@ -311,7 +311,7 @@
   {
    "name": "Shameless Popery",
    "group": "videos",
-   "count": 5,
+   "count": 4,
    "fresh": true
   },
   {
@@ -353,7 +353,7 @@
   {
    "name": "The Catholic Talk Show",
    "group": "videos",
-   "count": 6,
+   "count": 7,
    "fresh": true
   },
   {
@@ -365,7 +365,7 @@
   {
    "name": "Godsplaining",
    "group": "videos",
-   "count": 4,
+   "count": 5,
    "fresh": true
   },
   {
@@ -377,7 +377,7 @@
   {
    "name": "Shalom World",
    "group": "videos",
-   "count": 11,
+   "count": 10,
    "fresh": true
   },
   {
@@ -389,7 +389,7 @@
   {
    "name": "EWTN",
    "group": "videos",
-   "count": 7,
+   "count": 8,
    "fresh": true
   }
  ]
