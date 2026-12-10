@@ -1,5 +1,5 @@
 {
- "built": "2026-12-09T20:52:32.860477+00:00",
+ "built": "2026-12-10T09:32:57.261415+00:00",
  "entries": 727,
  "sources": [
   {
@@ -269,7 +269,7 @@
   {
    "name": "Pints With Aquinas",
    "group": "videos",
-   "count": 4,
+   "count": 5,
    "fresh": true
   },
   {
@@ -323,7 +323,7 @@
   {
    "name": "Hallow",
    "group": "videos",
-   "count": 3,
+   "count": 4,
    "fresh": true
   },
   {
@@ -365,7 +365,7 @@
   {
    "name": "Godsplaining",
    "group": "videos",
-   "count": 5,
+   "count": 6,
    "fresh": true
   },
   {
@@ -389,7 +389,7 @@
   {
    "name": "EWTN",
    "group": "videos",
-   "count": 8,
+   "count": 7,
    "fresh": true
   }
  ]
