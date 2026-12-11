@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T09:32:57.261415+00:00",
+ "built": "2026-12-11T03:24:11.522686+00:00",
  "entries": 727,
  "sources": [
   {
@@ -18,73 +18,73 @@
    "name": "Tradition & Renewal",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Lamp",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Matt Fradd's Terrifying Ruminations",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Scandal of Reading",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "SDG's Dailies & Sundays",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Other Feminisms",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Third Space",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Social Catholic",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Chris Damian writes",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Brett Salkeld",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Catholic Manhood",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Catholic Conversations with TCA",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Vatican News",
@@ -192,7 +192,7 @@
    "name": "The Pillar Podcast",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Gospel Simplicity",
@@ -269,7 +269,7 @@
   {
    "name": "Pints With Aquinas",
    "group": "videos",
-   "count": 5,
+   "count": 6,
    "fresh": true
   },
   {
@@ -287,7 +287,7 @@
   {
    "name": "The Thomistic Institute",
    "group": "videos",
-   "count": 8,
+   "count": 7,
    "fresh": true
   },
   {
@@ -347,13 +347,13 @@
   {
    "name": "Real Life Catholic",
    "group": "videos",
-   "count": 5,
+   "count": 4,
    "fresh": true
   },
   {
    "name": "The Catholic Talk Show",
    "group": "videos",
-   "count": 6,
+   "count": 7,
    "fresh": true
   },
   {
@@ -377,7 +377,7 @@
   {
    "name": "Shalom World",
    "group": "videos",
-   "count": 11,
+   "count": 12,
    "fresh": true
   },
   {
@@ -389,7 +389,7 @@
   {
    "name": "EWTN",
    "group": "videos",
-   "count": 7,
+   "count": 5,
    "fresh": true
   }
  ]
