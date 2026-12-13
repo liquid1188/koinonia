@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13T02:51:30.107119+00:00",
+ "built": "2026-12-13T17:33:57.255286+00:00",
  "entries": 727,
  "sources": [
   {
@@ -365,13 +365,13 @@
   {
    "name": "Godsplaining",
    "group": "videos",
-   "count": 6,
+   "count": 5,
    "fresh": true
   },
   {
    "name": "Salt + Light Media",
    "group": "videos",
-   "count": 5,
+   "count": 4,
    "fresh": true
   },
   {
@@ -389,7 +389,7 @@
   {
    "name": "EWTN",
    "group": "videos",
-   "count": 3,
+   "count": 2,
    "fresh": true
   }
  ]
