@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16T12:21:03.095352+00:00",
+ "built": "2026-12-16T21:41:54.449136+00:00",
  "entries": 727,
  "sources": [
   {
@@ -269,7 +269,7 @@
   {
    "name": "Pints With Aquinas",
    "group": "videos",
-   "count": 6,
+   "count": 7,
    "fresh": true
   },
   {
@@ -311,7 +311,7 @@
   {
    "name": "Shameless Popery",
    "group": "videos",
-   "count": 4,
+   "count": 3,
    "fresh": true
   },
   {
@@ -383,13 +383,13 @@
   {
    "name": "St. Paul Center",
    "group": "videos",
-   "count": 3,
+   "count": 4,
    "fresh": true
   },
   {
    "name": "EWTN",
    "group": "videos",
-   "count": 4,
+   "count": 5,
    "fresh": true
   }
  ]
