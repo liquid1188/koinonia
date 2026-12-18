@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T00:31:26.354780+00:00",
+ "built": "2026-12-18T06:32:44.648902+00:00",
  "entries": 727,
  "sources": [
   {
@@ -258,19 +258,19 @@
    "name": "Bishop Robert Barron",
    "group": "videos",
    "count": 14,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Ascension Presents",
    "group": "videos",
    "count": 5,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Pints With Aquinas",
    "group": "videos",
    "count": 7,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Breaking In The Habit",
@@ -282,7 +282,7 @@
    "name": "Vatican News",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Thomistic Institute",
@@ -294,19 +294,19 @@
    "name": "Gospel Simplicity",
    "group": "videos",
    "count": 14,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Reason & Theology",
    "group": "videos",
    "count": 11,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Counsel of Trent",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Shameless Popery",
@@ -318,7 +318,7 @@
    "name": "Divine Mercy",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Hallow",
@@ -330,13 +330,13 @@
    "name": "Catholic Productions",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Augustine Institute",
    "group": "videos",
    "count": 14,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "FOCUS",
@@ -348,49 +348,49 @@
    "name": "Real Life Catholic",
    "group": "videos",
    "count": 4,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Catholic Talk Show",
    "group": "videos",
    "count": 6,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Jimmy Akin",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Godsplaining",
    "group": "videos",
    "count": 7,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Salt + Light Media",
    "group": "videos",
    "count": 4,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Shalom World",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "St. Paul Center",
    "group": "videos",
    "count": 4,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "EWTN",
    "group": "videos",
    "count": 4,
-   "fresh": true
+   "fresh": false
   }
  ]
 }
