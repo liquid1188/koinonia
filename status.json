@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T13:50:12.738435+00:00",
+ "built": "2026-12-18T18:51:57.215788+00:00",
  "entries": 727,
  "sources": [
   {
@@ -18,73 +18,73 @@
    "name": "Tradition & Renewal",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Lamp",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Matt Fradd's Terrifying Ruminations",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Scandal of Reading",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "SDG's Dailies & Sundays",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Other Feminisms",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Third Space",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Social Catholic",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Chris Damian writes",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Brett Salkeld",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Catholic Manhood",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Catholic Conversations with TCA",
    "group": "substacks",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Vatican News",
@@ -192,7 +192,7 @@
    "name": "The Pillar Podcast",
    "group": "podcasts",
    "count": 12,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Gospel Simplicity",
@@ -269,7 +269,7 @@
   {
    "name": "Pints With Aquinas",
    "group": "videos",
-   "count": 7,
+   "count": 8,
    "fresh": true
   },
   {
@@ -311,7 +311,7 @@
   {
    "name": "Shameless Popery",
    "group": "videos",
-   "count": 4,
+   "count": 3,
    "fresh": true
   },
   {
@@ -347,7 +347,7 @@
   {
    "name": "Real Life Catholic",
    "group": "videos",
-   "count": 4,
+   "count": 3,
    "fresh": true
   },
   {
@@ -365,7 +365,7 @@
   {
    "name": "Godsplaining",
    "group": "videos",
-   "count": 7,
+   "count": 6,
    "fresh": true
   },
   {
