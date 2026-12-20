@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T00:55:30.608457+00:00",
+ "built": "2026-12-20T06:15:47.940702+00:00",
  "entries": 727,
  "sources": [
   {
@@ -258,7 +258,7 @@
    "name": "Bishop Robert Barron",
    "group": "videos",
    "count": 14,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Ascension Presents",
@@ -276,7 +276,7 @@
    "name": "Breaking In The Habit",
    "group": "videos",
    "count": 2,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Vatican News",
@@ -288,25 +288,25 @@
    "name": "The Thomistic Institute",
    "group": "videos",
    "count": 6,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Gospel Simplicity",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Reason & Theology",
    "group": "videos",
    "count": 11,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Counsel of Trent",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Shameless Popery",
@@ -318,13 +318,13 @@
    "name": "Divine Mercy",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Hallow",
    "group": "videos",
    "count": 4,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Catholic Productions",
@@ -354,7 +354,7 @@
    "name": "The Catholic Talk Show",
    "group": "videos",
    "count": 6,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Jimmy Akin",
@@ -366,7 +366,7 @@
    "name": "Godsplaining",
    "group": "videos",
    "count": 7,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Salt + Light Media",
@@ -378,13 +378,13 @@
    "name": "Shalom World",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "St. Paul Center",
    "group": "videos",
    "count": 4,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "EWTN",
