@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T14:58:12.967494+00:00",
+ "built": "2026-12-22T20:50:23.962673+00:00",
  "entries": 727,
  "sources": [
   {
@@ -263,7 +263,7 @@
   {
    "name": "Ascension Presents",
    "group": "videos",
-   "count": 6,
+   "count": 7,
    "fresh": true
   },
   {
@@ -347,7 +347,7 @@
   {
    "name": "Real Life Catholic",
    "group": "videos",
-   "count": 4,
+   "count": 5,
    "fresh": true
   },
   {
@@ -389,7 +389,7 @@
   {
    "name": "EWTN",
    "group": "videos",
-   "count": 8,
+   "count": 9,
    "fresh": true
   }
  ]
