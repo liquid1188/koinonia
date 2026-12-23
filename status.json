@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T16:35:26.446810+00:00",
+ "built": "2026-12-23T21:55:34.299865+00:00",
  "entries": 727,
  "sources": [
   {
@@ -263,7 +263,7 @@
   {
    "name": "Ascension Presents",
    "group": "videos",
-   "count": 7,
+   "count": 9,
    "fresh": true
   },
   {
@@ -389,7 +389,7 @@
   {
    "name": "EWTN",
    "group": "videos",
-   "count": 9,
+   "count": 8,
    "fresh": true
   }
  ]
