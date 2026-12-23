@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T08:44:50.591780+00:00",
+ "built": "2026-12-23T16:35:26.446810+00:00",
  "entries": 727,
  "sources": [
   {
@@ -347,7 +347,7 @@
   {
    "name": "Real Life Catholic",
    "group": "videos",
-   "count": 5,
+   "count": 6,
    "fresh": true
   },
   {
@@ -389,7 +389,7 @@
   {
    "name": "EWTN",
    "group": "videos",
-   "count": 8,
+   "count": 9,
    "fresh": true
   }
  ]
