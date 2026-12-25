@@ -1,5 +1,5 @@
 {
- "built": "2026-12-25T17:42:31.059397+00:00",
+ "built": "2026-12-25T22:50:25.114359+00:00",
  "entries": 727,
  "sources": [
   {
@@ -287,7 +287,7 @@
   {
    "name": "The Thomistic Institute",
    "group": "videos",
-   "count": 7,
+   "count": 6,
    "fresh": true
   },
   {
@@ -365,7 +365,7 @@
   {
    "name": "Godsplaining",
    "group": "videos",
-   "count": 6,
+   "count": 5,
    "fresh": true
   },
   {
@@ -389,7 +389,7 @@
   {
    "name": "EWTN",
    "group": "videos",
-   "count": 6,
+   "count": 5,
    "fresh": true
   }
  ]
