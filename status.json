@@ -1,5 +1,5 @@
 {
- "built": "2026-12-27T07:09:58.474454+00:00",
+ "built": "2026-12-27T14:30:36.970715+00:00",
  "entries": 727,
  "sources": [
   {
@@ -258,31 +258,31 @@
    "name": "Bishop Robert Barron",
    "group": "videos",
    "count": 14,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Ascension Presents",
    "group": "videos",
    "count": 9,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Pints With Aquinas",
    "group": "videos",
    "count": 9,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Breaking In The Habit",
    "group": "videos",
    "count": 2,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Vatican News",
    "group": "videos",
    "count": 15,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Thomistic Institute",
@@ -294,7 +294,7 @@
    "name": "Gospel Simplicity",
    "group": "videos",
    "count": 15,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Reason & Theology",
@@ -306,37 +306,37 @@
    "name": "The Counsel of Trent",
    "group": "videos",
    "count": 15,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Shameless Popery",
    "group": "videos",
    "count": 3,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Divine Mercy",
    "group": "videos",
    "count": 15,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Hallow",
    "group": "videos",
    "count": 6,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Catholic Productions",
    "group": "videos",
    "count": 15,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Augustine Institute",
    "group": "videos",
    "count": 14,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "FOCUS",
@@ -347,14 +347,14 @@
   {
    "name": "Real Life Catholic",
    "group": "videos",
-   "count": 7,
-   "fresh": false
+   "count": 6,
+   "fresh": true
   },
   {
    "name": "The Catholic Talk Show",
    "group": "videos",
    "count": 5,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Jimmy Akin",
@@ -366,31 +366,31 @@
    "name": "Godsplaining",
    "group": "videos",
    "count": 5,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "Salt + Light Media",
    "group": "videos",
-   "count": 6,
-   "fresh": false
+   "count": 7,
+   "fresh": true
   },
   {
    "name": "Shalom World",
    "group": "videos",
    "count": 15,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "St. Paul Center",
    "group": "videos",
    "count": 5,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "EWTN",
    "group": "videos",
    "count": 5,
-   "fresh": false
+   "fresh": true
   }
  ]
 }
