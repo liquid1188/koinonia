@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T10:47:24.914365+00:00",
+ "built": "2026-12-31T18:41:52.393621+00:00",
  "entries": 727,
  "sources": [
   {
@@ -263,7 +263,7 @@
   {
    "name": "Ascension Presents",
    "group": "videos",
-   "count": 8,
+   "count": 7,
    "fresh": true
   },
   {
@@ -311,7 +311,7 @@
   {
    "name": "Shameless Popery",
    "group": "videos",
-   "count": 2,
+   "count": 3,
    "fresh": true
   },
   {
@@ -347,7 +347,7 @@
   {
    "name": "Real Life Catholic",
    "group": "videos",
-   "count": 5,
+   "count": 4,
    "fresh": true
   },
   {
@@ -365,7 +365,7 @@
   {
    "name": "Godsplaining",
    "group": "videos",
-   "count": 7,
+   "count": 6,
    "fresh": true
   },
   {
@@ -389,7 +389,7 @@
   {
    "name": "EWTN",
    "group": "videos",
-   "count": 10,
+   "count": 9,
    "fresh": true
   }
  ]
