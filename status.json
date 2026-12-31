@@ -1,5 +1,5 @@
 {
- "built": "2026-12-30T21:19:19.830804+00:00",
+ "built": "2026-12-31T02:38:48.313056+00:00",
  "entries": 727,
  "sources": [
   {
@@ -228,7 +228,7 @@
    "name": "Catholic Answers Focus",
    "group": "podcasts",
    "count": 12,
-   "fresh": false
+   "fresh": true
   },
   {
    "name": "The Catholic Talk Show",
@@ -264,7 +264,7 @@
    "name": "Ascension Presents",
    "group": "videos",
    "count": 8,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Pints With Aquinas",
@@ -282,7 +282,7 @@
    "name": "Vatican News",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "The Thomistic Institute",
@@ -312,19 +312,19 @@
    "name": "Shameless Popery",
    "group": "videos",
    "count": 2,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Divine Mercy",
    "group": "videos",
    "count": 15,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Hallow",
    "group": "videos",
    "count": 7,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Catholic Productions",
@@ -336,7 +336,7 @@
    "name": "Augustine Institute",
    "group": "videos",
    "count": 14,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "FOCUS",
@@ -366,13 +366,13 @@
    "name": "Godsplaining",
    "group": "videos",
    "count": 6,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Salt + Light Media",
    "group": "videos",
    "count": 7,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "Shalom World",
@@ -384,13 +384,13 @@
    "name": "St. Paul Center",
    "group": "videos",
    "count": 6,
-   "fresh": true
+   "fresh": false
   },
   {
    "name": "EWTN",
    "group": "videos",
    "count": 11,
-   "fresh": true
+   "fresh": false
   }
  ]
 }
